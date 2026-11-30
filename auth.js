@@ -69,6 +69,44 @@ function moduleStats(k){
   return { done: done, total: ids.length, pct: ids.length ? Math.round(done * 100 / ids.length) : 0 };
 }
 
+
+/* ---------- catching up, and NEW material ---------- */
+// The day this learner started: account creation when signed in, otherwise the first visit on this device.
+function since(){
+  if(state.user && state.user.created_at) return String(state.user.created_at).slice(0, 10);
+  try { var f = localStorage.getItem('tm-first-seen'); if(!f){ f = new Date().toISOString().slice(0, 10); localStorage.setItem('tm-first-seen', f); } return f; } catch(e){ return '9999'; }
+}
+// every required id with its module, title and the date it was added (modules-data.js: added:'YYYY-MM-DD')
+function catalog(){
+  var out = [];
+  (TM.SEQ || []).forEach(function(k){ var m = TM.BYK[k];
+    (m.items || []).forEach(function(it){ if(it.url && it.id && !it.optional) out.push({ k: k, id: it.id, t: it.short || it.title, added: it.added || '' }); });
+    if(m.quiz) out.push({ k: k, id: m.quiz.id, t: 'Quiz', quiz: true, added: m.quiz.added || '' });
+  });
+  return out;
+}
+// NEW: added after this learner started, and not done yet
+function isNew(id){ var c = catalog().filter(function(x){ return x.id === id; })[0]; return !!(c && c.added && !state.done[id] && c.added > since()); }
+function moduleNew(k){ return catalog().some(function(x){ return x.k === k && isNew(x.id); }); }
+// what is still open behind the learner: anything in modules before the furthest one they have started (skipped items,
+// quizzes, new material), plus any quiz whose resources are all done but which has not been passed yet
+function behind(){
+  var seq = TM.SEQ || [], far = -1;
+  seq.forEach(function(k, i){ if(moduleStats(k).done > 0) far = i; });
+  var cat = catalog();
+  // a module whose resources are all done but whose quiz is not passed also counts, even when it is the last one
+  function ready(k){ return cat.every(function(x){ return x.k !== k || x.quiz || state.done[x.id]; }); }
+  return cat.filter(function(x){ return !state.done[x.id] && (seq.indexOf(x.k) < far || (x.quiz && ready(x.k) && seq.indexOf(x.k) <= far)); });
+}
+var NEWTAG = '<span class="new-tag">New</span>';
+function catchupHTML(){
+  var b = behind(); if(!b.length) return '';
+  var rows = b.map(function(x){ var m = TM.BYK[x.k];
+    return '<li><a href="modules#mod-' + x.k + '"><span class="cu-mod">Module ' + (+m.n) + ' · ' + esc(m.name) + '</span><b>' + esc(x.quiz ? 'Module ' + (+m.n) + ' quiz' : x.t) + '</b>' + (isNew(x.id) ? NEWTAG : '') + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>';
+  }).join('');
+  return '<div class="ab-catch"><p class="cu-h"><b>Still to do from earlier modules</b><span>' + b.length + (b.length === 1 ? ' item' : ' items') + ' needed for the certificate</span></p><ul>' + rows + '</ul></div>';
+}
+
 /* ---------- progress ---------- */
 async function loadRemote(){
   var r = await sb.from('progress').select('item_id,done_at');
@@ -242,7 +280,7 @@ function bannerHTML(){
     return '<div class="ab-ico" aria-hidden="true">' + ring(s.pct, 54) + '<b>' + s.pct + '%</b></div>' +
       '<div class="ab-txt"><p class="ab-k">Free account</p><h3>Create a free account to track your progress' + (CFG.certificates ? ' and earn a certificate of completion' : '') + '</h3>' +
       '<p>Every lecture, reading and lab you open is checked off automatically' + (CFG.certificates ? ', and when you complete all the Lean House modules you get a certificate of completion' : '') + '. Your progress is saved to your account, so you can pick up on any device.' +
-      (local ? ' <b>You have already opened ' + local + ' resource' + (local > 1 ? 's' : '') + ' on this device. Create an account to keep ' + (local > 1 ? 'them' : 'it') + '.</b>' : '') + '</p>' + contentHTML() + '</div>' +
+      (local ? ' <b>You have already opened ' + local + ' resource' + (local > 1 ? 's' : '') + ' on this device. Create an account to keep ' + (local > 1 ? 'them' : 'it') + '.</b>' : '') + '</p>' + catchupHTML() + contentHTML() + '</div>' +
       '<div class="ab-act"><button type="button" class="btn btn-primary" data-acct="signup">Create free account</button><button type="button" class="ab-link" data-acct="signin">I already have an account</button>' + (s.pct === 100 ? FEEDBACK : '') + '</div>';
   }
   var name = firstName();
@@ -256,7 +294,7 @@ function bannerHTML(){
       : (s.pct === 100 ? '<button type="button" class="btn btn-primary" data-acct="cert">Get my certificate</button>' : '<p class="ab-lock">Your certificate unlocks when you complete all ' + s.total + ' resources.</p>');
   }
   return '<div class="ab-ico" aria-hidden="true">' + ring(s.pct, 54) + '<b>' + s.pct + '%</b></div>' +
-    '<div class="ab-txt"><p class="ab-k">Your progress</p><h3>' + (name ? 'Hi ' + esc(name) + ', ' : '') + 'you have completed ' + s.done + ' of ' + s.total + ' resources</h3><ul class="ab-mods">' + mods + '</ul>' + contentHTML() + '</div>' +
+    '<div class="ab-txt"><p class="ab-k">Your progress</p><h3>' + (name ? 'Hi ' + esc(name) + ', ' : '') + 'you have completed ' + s.done + ' of ' + s.total + ' resources</h3><ul class="ab-mods">' + mods + '</ul>' + catchupHTML() + contentHTML() + '</div>' +
     '<div class="ab-act">' + cert + (s.pct === 100 ? FEEDBACK : '') + '</div>';
 }
 // the box above the Lean House folds into a slim bar and opens again; it starts open, and folding is
@@ -348,7 +386,26 @@ function paintRing(el, w, heard){
   var fg = $('.wr-fg', el);
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ fg.style.strokeDasharray = w + ' 100'; }); });
 }
+function paintNew(){
+  $$('[data-item],[data-quiz]').forEach(function(el){
+    var id = el.getAttribute('data-item'), qk = el.getAttribute('data-quiz');
+    if(!id && qk && TM.BYK[qk] && TM.BYK[qk].quiz) id = TM.BYK[qk].quiz.id;
+    var on = !!id && isNew(id), tag = el.querySelector(':scope > .new-corner');
+    el.classList.toggle('is-new', on);
+    if(on && !tag){ tag = document.createElement('span'); tag.className = 'new-tag new-corner'; tag.textContent = 'New'; el.appendChild(tag); }
+    else if(!on && tag) el.removeChild(tag);
+  });
+  $$('.step-chip[data-k]').forEach(function(ch){ ch.classList.toggle('has-new', moduleNew(ch.getAttribute('data-k'))); });
+  $$('#house .hz[data-k]').forEach(function(g){
+    var k = g.getAttribute('data-k'), on = (TM.SEQ || []).indexOf(k) > -1 && moduleNew(k), t = g.querySelector('.hz-new');
+    if(on && !t){ var s = g.querySelector('.sh'); if(!s) return; var bb = s.getBBox(), NS = 'http://www.w3.org/2000/svg';
+      t = document.createElementNS(NS, 'g'); t.setAttribute('class', 'hz-new'); t.setAttribute('transform', 'translate(' + (bb.x + bb.width - 4) + ' ' + (bb.y + 4) + ')');
+      t.innerHTML = '<rect x="-46" y="-12" width="50" height="24" rx="12"/><text x="-21" y="5" text-anchor="middle">NEW</text>'; g.appendChild(t); }
+    else if(!on && t) g.removeChild(t);
+  });
+}
 function paintChips(){
+  paintNew();
   $$('.step-chip[data-k]').forEach(function(ch){
     var k = ch.getAttribute('data-k'); if(!TM.BYK || !TM.BYK[k] || (TM.SEQ || []).indexOf(k) < 0) return;
     var ms = moduleStats(k), tag = $('.chip-prog', ch);
@@ -515,7 +572,7 @@ function boot(){
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
 window.TMAuth = {
-  client: sb, config: CFG, enabled: ON, state: state, stats: stats, moduleStats: moduleStats,
+  client: sb, config: CFG, enabled: ON, state: state, stats: stats, moduleStats: moduleStats, isNew: isNew, behind: behind,
   markDone: markDone, unmark: unmark, watchGet: watchGet, watchSet: watchSet, watchClear: watchClear, watched: watchedPct, signOut: signOut, openSignIn: function(){ openDialog('signin'); },
   onChange: function(fn){ listeners.push(fn); if(state.ready) fn(state); }, repaint: paint
 };

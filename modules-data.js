@@ -1,5 +1,8 @@
 /* Shared learning-module data and helpers, used by index.html (Lean House) and modules.html (Learning Modules).
-   To add or change a resource, edit it here once. */
+   To add or change a resource, edit it here once.
+   NEW material: give a resource (or a quiz) added:'YYYY-MM-DD' when you add it to a module. Learners whose account
+   (or first visit, when not signed in) is older than that date see a NEW tag on it, its house element and its module
+   until they complete it. */
 window.TM = (function(){
 'use strict';
 var TYPES = {
@@ -24,7 +27,7 @@ var M = [
     {id:'people.video360.mass-production-run', step:4, verb:'experience', type:'video360', title:'Mass Production Run', src:'360° video with students · YouTube', url:'https://www.youtube.com/watch?v=21cAO-YCuek'}
   ],
   // end-of-module quiz (quiz.js): unlocks once every resource above is done; passing counts as a required item
-  quiz:{id:'people.quiz', pass:8, q:[
+  quiz:{added:'2026-11-03', id:'people.quiz', pass:8, q:[
     {t:'mc', q:'What are the three generations of manufacturing, in order?',
      o:['Mass production → Job shop → Lean production','Job shop → Mass production → Lean production','Job shop → Lean production → Mass production','Craft guilds → Job shop → Mass production'], a:1,
      e:'The first factory design was the job shop, where water-wheel-driven shafts ran all the machines on belts. The second was mass production, Henry Ford’s Model T line. The third is lean production, the Toyota Production System (TPS).'},
@@ -62,7 +65,7 @@ var M = [
     {id:'std.reading.clean-house-with-lean-5s', step:3, verb:'explore', type:'reading', title:'Clean House with Lean 5S', src:'Reading · Auburn Box', url:'https://auburn.box.com/s/qvshzp1efxd6098ybub9e7bj2e7w5ivx'},
     {id:'std.lab.5s-lab-activity', step:4, verb:'apply',   type:'lab',     title:'5S Lab Activity', src:'Lab activity · 3DVista 360°', url:'https://cloud.3dvista.com/hosting/8253122/4/index.htm'}
   ],
-  quiz:{id:'std.quiz', pass:8, q:[
+  quiz:{added:'2026-11-03', id:'std.quiz', pass:8, q:[
     {t:'mc', q:'Taiichi Ohno said, “Where there is no standard, there can be no improvement.” What does the lecturer say Ohno really meant?',
      o:['Every operation needs a written work instruction posted at the station','Without a consistent standard there is no “control group,” so you can’t test a change and trust the result','Standards should be rewritten every time someone finds a better method','Only management can make improvements'], a:1,
      e:'A valid experiment needs a control group. In a factory, the standard process plays that role. If people do the job differently from shift to shift or station to station, you can’t tell whether a change actually worked or whether the result was just random variation.'},
@@ -100,7 +103,7 @@ var M = [
     {id:'jidoka.lecture.jidoka', step:1, verb:'learn',   type:'lecture', title:'Jidoka', src:'Video lecture · YouTube', url:'https://youtu.be/3QxSfRsfVeM?si=gDBQsAAIxs1qQs_6'},
     {id:'jidoka.reading.jidoka', step:2, verb:'explore', type:'reading', title:'Jidoka', src:'Reading · kaizen.com', url:'https://kaizen.com/insights/jidoka-automation-human-touch/'}
   ], empty:{apply:'Coming in Spring 2027'},
-  quiz:{id:'jidoka.quiz', pass:8, q:[
+  quiz:{added:'2026-11-03', id:'jidoka.quiz', pass:8, q:[
     {t:'mc', q:'What is the difference between error proofing and mistake proofing?',
      o:['They mean the same thing','Error proofing makes the defect impossible to make; mistake proofing lets the defect happen but exposes it in the station','Error proofing uses inspectors; mistake proofing uses machines','Mistake proofing makes the defect impossible; error proofing only warns the operator'], a:1,
      e:'Error proofing redesigns the product or process so the failure can never happen again. Mistake proofing doesn’t stop the defect from being made, but it makes the defect obvious in the station where it happened, so it isn’t passed forward. Both count as jidoka. Error proofing is the higher level.'},
@@ -143,7 +146,7 @@ var M = [
     {id:'jit.reading.just-in-time-jit', step:8, verb:'explore', type:'reading', title:'Just in Time (JIT)', short:'JIT reading', src:'Reading · 6sigma.us', url:'https://www.6sigma.us/manufacturing/just-in-time-production-system-jit/'},
     {id:'jit.video360.lean-production-run', step:9, verb:'experience', type:'video360', title:'Lean Production Run', src:'360° video with students · YouTube', url:'https://www.youtube.com/watch?v=OlPsvqmmc_A'}
   ],
-  quiz:{id:'jit.quiz', pass:8, q:[
+  quiz:{added:'2026-11-03', id:'jit.quiz', pass:8, q:[
     {t:'mc', q:'What is takt time?',
      o:['The time it takes an operator to finish all their work elements','The rate at which the customer pulls product from the facility','The time it takes one part to travel through the entire value stream','The time between the last good part and the first good part during a changeover'], a:1,
      e:'Takt time represents customer demand. Cycle time (A) is how long an operator takes to complete their work, and it’s usually faster than takt because companies try to run as fast as they can. Lead time (C) is how long one part takes to flow through all the inventory to the truck. Option D is the definition of changeover time.'},
@@ -187,7 +190,7 @@ var M = [
     {id:'ci.reading.continuous-improvement', step:4, verb:'explore', type:'reading', title:'Continuous Improvement', src:'Reading · kaizen.com', url:'https://kaizen.com/insights/continuous-improvement-operational-excellence/'},
     {id:'ci.video360.kaizen-production-run', step:5, verb:'experience', type:'video360', title:'Kaizen Production Run', src:'360° video with students · YouTube', url:'https://www.youtube.com/watch?v=BlooJxLysDA'}
   ], empty:{apply:'Coming in Spring 2027'},
-  quiz:{id:'ci.quiz', pass:8, q:[
+  quiz:{added:'2026-11-03', id:'ci.quiz', pass:8, q:[
     {t:'mc', q:'The name “TIM WOOD” is a memory aid for the seven wastes. Which list matches it?',
      o:['Time, Inventory, Material, Waiting, Output, Overtime, Delays','Transportation, Inventory, Motion, Waiting, Overproduction, Overprocessing, Defects','Transportation, Inspection, Maintenance, Waiting, Overtime, Organization, Downtime','Tools, Inventory, Motion, Workload, Overproduction, Operators, Defects'], a:1,
      e:'Taiichi Ohno created seven “buckets” that every non-value-added activity can be sorted into. None of these activities positively transforms the product, and the customer isn’t willing to pay for them. Once you can name a waste, you can go after it: eliminate it if possible, or minimize it if you can’t.'},
