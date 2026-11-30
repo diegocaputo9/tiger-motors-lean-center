@@ -1,3 +1,6 @@
+/* Fallback fonts sized to match the web fonts, so the header does not shift when IBM Plex Sans and Archivo arrive */
+@font-face{font-family:'Plex Fallback';src:local('Arial'),local('ArialMT'),local('Helvetica');size-adjust:101.7%}
+@font-face{font-family:'Archivo Fallback';src:local('Arial'),local('ArialMT'),local('Helvetica');size-adjust:93.9%}
 /* =========================================================
    Tiger Motors Lean Education Center
    Design tokens. Photo slots: search for "PHOTO SLOT".
@@ -12,8 +15,8 @@
   --paper:#EDF0F3; --paper-2:#E2E7EC; --ink:#0C1B2E; --ink-2:#26313F; --ink-3:#26313F; --paper-line:rgba(12,35,64,.13);
   --green:#3FB68B; --amber:#F2B233; --red:#E5484D;
   --r:16px; --r-sm:10px;
-  --f-display:'Archivo','Arial Narrow',system-ui,sans-serif;
-  --f-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --f-display:'Archivo','Archivo Fallback','Arial Narrow',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans','Plex Fallback',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --f-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --f-label:var(--f-body);   /* labels, buttons, captions; mono is kept for numbers, codes and diagram labels */
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -2117,3 +2120,10 @@ a.am-prog:active{background:rgba(232,119,34,.18)}
 .cursor-tip{position:fixed;left:0;top:0;z-index:9999;padding:6px 11px;border-radius:999px;background:rgba(12,35,64,.85);color:#fff;font:600 12.5px var(--f-body);white-space:nowrap;pointer-events:none;opacity:0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 6px 18px rgba(0,0,0,.3);transition:opacity .15s}
 .cursor-tip.on{opacity:1}
 .acct-menu a.am-prog{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;padding:10px;font-size:12.5px;color:var(--text-2)}
+/* header slots keep a fixed size from the first paint: the account button and language switch are filled in by script
+   later, and reserving their space stops the menu from sliding across when they arrive */
+.nav-in>.acct-nav{width:104px;display:flex;justify-content:center}
+.nav-in>.lang-sw{flex:none;min-width:42px;min-height:42px}
+.nav-in>.acct-nav .acct-skel{width:98px}
+/* the wordmark keeps its final width while the display font loads, so nothing beside it moves */
+@media (min-width:901px){.nav-in>.brand{flex:none}.nav-in .brand-txt{width:183px}}
