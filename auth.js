@@ -254,8 +254,7 @@ function paintNav(){
   var ini = (fn.charAt(0) + ln.charAt(0)).toUpperCase();
   box.innerHTML = '<button type="button" class="acct-btn signed" aria-haspopup="true" aria-expanded="false" data-acct="menu">' + ring(s.pct, 30) + '<b class="acct-ini">' + esc(ini) + '</b><span class="acct-pct">' + s.pct + '%</span></button>' +
     '<div class="acct-menu" role="menu"><div class="am-head"><b>' + esc(((state.profile && (state.profile.first_name + ' ' + state.profile.last_name)) || '').trim() || state.user.email) + '</b><small>' + esc(state.user.email) + '</small></div>' +
-    '<div class="am-prog"><span>Lean House progress</span><b>' + s.done + ' / ' + s.total + ' · ' + s.pct + '%</b><i><em style="width:' + s.pct + '%"></em></i></div>' +
-    '<a role="menuitem" href="modules">Continue in the Learning Modules</a>' +
+    '<a role="menuitem" class="am-prog" href="/#lean-house" data-tip="Continue the Lean House" aria-label="Lean House progress: continue the Lean House"><span>Lean House progress</span><b>' + s.done + ' / ' + s.total + ' · ' + s.pct + '%</b><i><em style="width:' + s.pct + '%"></em></i></a>' +
     (CFG.certificates ? (state.cert ? '<a role="menuitem" href="certificate?id=' + encodeURIComponent(state.cert.id) + '">View my certificate</a>' : (s.pct === 100 ? '<button type="button" role="menuitem" data-acct="cert">Get my certificate</button>' : '<span class="am-lock">Certificate unlocks at 100%</span>')) : '') +
     '<button type="button" role="menuitem" data-acct="signout">Sign out</button></div>';
 }
@@ -396,6 +395,8 @@ function paintNew(){
     else if(!on && tag) el.removeChild(tag);
   });
   $$('.step-chip[data-k]').forEach(function(ch){ ch.classList.toggle('has-new', moduleNew(ch.getAttribute('data-k'))); });
+  var any = (TM.SEQ || []).some(moduleNew);
+  $$('header a[href$="#lean-house"]:not([role="menuitem"]), .nav a[href$="#lean-house"]:not([role="menuitem"])').forEach(function(l){ l.classList.toggle('nav-new', any); });
   $$('#house .hz[data-k]').forEach(function(g){
     var k = g.getAttribute('data-k'), on = (TM.SEQ || []).indexOf(k) > -1 && moduleNew(k), t = g.querySelector('.hz-new');
     if(on && !t){ var s = g.querySelector('.sh'); if(!s) return; var bb = s.getBBox(), NS = 'http://www.w3.org/2000/svg';
@@ -421,6 +422,23 @@ function paintChips(){
   });
   var all = stats(); house.classList.toggle('house-done', all.total > 0 && all.pct === 100);
 }
+
+/* ---------- pointer label: follows the mouse over elements with data-tip ---------- */
+(function(){
+  var tip = null;
+  function show(el, e){
+    if(!tip){ tip = document.createElement('div'); tip.className = 'cursor-tip'; tip.setAttribute('aria-hidden', 'true'); document.body.appendChild(tip); }
+    var t = el.getAttribute('data-tip'); t = window.TMI18n && TMI18n.t ? TMI18n.t(t) : t;
+    if(tip.textContent !== t) tip.textContent = t;
+    tip.style.transform = 'translate(' + (e.clientX + 14) + 'px,' + (e.clientY + 16) + 'px)'; tip.classList.add('on');
+  }
+  document.addEventListener('pointermove', function(e){
+    if(e.pointerType && e.pointerType !== 'mouse'){ return; }
+    var el = e.target.closest && e.target.closest('[data-tip]');
+    if(el) show(el, e); else if(tip) tip.classList.remove('on');
+  }, { passive: true });
+  document.addEventListener('pointerdown', function(){ if(tip) tip.classList.remove('on'); }, { passive: true });
+})();
 
 /* ---------- events ---------- */
 document.addEventListener('click', function(e){

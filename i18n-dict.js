@@ -5520,4 +5520,6 @@ window.TM_I18N = {
 "NEW": ["NUEVO", "NEU", "NUOVO"],
 "Still to do from earlier modules": ["Pendiente de módulos anteriores", "Noch offen aus früheren Modulen", "Ancora da fare nei moduli precedenti"],
 "re:^(\\d+) items? needed for the certificate$": ["$1 pendiente(s) para el certificado", "$1 noch für das Zertifikat nötig", "$1 necessari per il certificato"],
+"Continue the Lean House": ["Continuar la Casa Lean", "Mit dem Lean House weitermachen", "Continua la Lean House"],
+"Lean House progress: continue the Lean House": ["Progreso en la Casa Lean: continuar la Casa Lean", "Fortschritt im Lean House: weitermachen", "Progressi nella Lean House: continua la Lean House"],
 };

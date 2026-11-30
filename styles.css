@@ -2073,14 +2073,23 @@ html[data-mode="light"] .house-call{background:rgba(255,255,255,.7)}
 .news-quiet:hover{color:#9A460C;gap:9px}
 
 /* NEW material: a small orange tag on resources, quizzes, step chips and house elements added after the learner started */
-.new-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:var(--orange);color:#1A0C02;font:700 12px/1.3 var(--f-label);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 2px 10px rgba(232,119,34,.35)}
+:root{--new:#5CC8FF;--new-ink:#03223A;--new-glow:rgba(92,200,255,.55)}
+html[data-mode="light"]{--new:#0A84FF;--new-ink:#FFFFFF;--new-glow:rgba(10,132,255,.4)}
+.new-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:var(--new);color:var(--new-ink);font:700 12px/1.3 var(--f-label);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 10px var(--new-glow);animation:newGlow 2.8s ease-in-out infinite}
 .is-new{position:relative}
-.new-corner{position:absolute;top:-9px;right:-8px;z-index:3;pointer-events:none;animation:newIn .5s var(--ease) both}
+.new-corner{position:absolute;top:-9px;right:-8px;z-index:3;pointer-events:none;animation:newIn .5s var(--ease) both,newGlow 2.8s ease-in-out .5s infinite}
 .step-chip.has-new{position:relative}
-.step-chip.has-new::after{content:"";position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px var(--bg),0 0 10px rgba(232,119,34,.6)}
+.step-chip.has-new::after{content:"";position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:var(--new);box-shadow:0 0 0 3px var(--bg),0 0 10px var(--new-glow);animation:newDot 2.8s ease-in-out infinite}
 .hz-new{pointer-events:none}
-.hz-new rect{fill:var(--orange)}
-.hz-new text{fill:#1A0C02;font:700 12px var(--f-label);letter-spacing:.08em}
+.hz-new rect{fill:var(--new);filter:drop-shadow(0 0 5px var(--new-glow));animation:newGlowSvg 2.8s ease-in-out infinite}
+.hz-new text{fill:var(--new-ink);font:700 12px var(--f-label);letter-spacing:.08em}
+/* the soft breathing of the light: a very small change in glow, slow, so it reads as a status light and not an alarm */
+@keyframes newGlow{0%,100%{box-shadow:0 0 8px var(--new-glow)}50%{box-shadow:0 0 15px var(--new-glow)}}
+@keyframes newGlowSvg{0%,100%{filter:drop-shadow(0 0 3px var(--new-glow))}50%{filter:drop-shadow(0 0 8px var(--new-glow))}}
+@keyframes newDot{0%,100%{box-shadow:0 0 0 3px var(--bg),0 0 7px var(--new-glow);transform:scale(1)}50%{box-shadow:0 0 0 3px var(--bg),0 0 14px var(--new-glow);transform:scale(1.08)}}
+/* top bar: a small light on the Lean House link while a module has new material */
+a.nav-new{position:relative}
+a.nav-new::before{content:"";position:absolute;top:3px;right:2px;width:7px;height:7px;border-radius:50%;background:var(--new);box-shadow:0 0 8px var(--new-glow);animation:newDot 2.8s ease-in-out infinite;pointer-events:none}
 @keyframes newIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 /* catch-up list in the progress box: what is still open in modules before the one the learner is on */
 .ab-catch{margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(232,119,34,.08);border:1px solid rgba(232,119,34,.3)}
@@ -2096,4 +2105,13 @@ html[data-mode="light"] .house-call{background:rgba(255,255,255,.7)}
 .ab-catch svg{width:16px;height:16px;color:var(--text-2)}
 html[data-mode="light"] .ab-catch a:hover{background:rgba(12,35,64,.05)}
 @media (max-width:600px){.ab-catch a{grid-template-columns:1fr auto auto}.cu-mod{grid-column:1/-1}}
-@media (prefers-reduced-motion:reduce){.new-corner{animation:none}}
+@media (prefers-reduced-motion:reduce){.new-corner,.new-tag,.step-chip.has-new::after,.hz-new rect,a.nav-new::before{animation:none}}
+
+/* account menu: the progress row is the link back to the Lean House */
+a.am-prog{color:var(--text-2);text-decoration:none;border-radius:10px;cursor:pointer;transition:background .2s,box-shadow .2s}
+a.am-prog:hover,a.am-prog:focus-visible{background:rgba(232,119,34,.12);box-shadow:inset 0 0 0 1px rgba(232,119,34,.35)}
+a.am-prog:active{background:rgba(232,119,34,.18)}
+/* label that follows the mouse (data-tip) */
+.cursor-tip{position:fixed;left:0;top:0;z-index:9999;padding:6px 11px;border-radius:999px;background:rgba(12,35,64,.85);color:#fff;font:600 12.5px var(--f-body);white-space:nowrap;pointer-events:none;opacity:0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 6px 18px rgba(0,0,0,.3);transition:opacity .15s}
+.cursor-tip.on{opacity:1}
+.acct-menu a.am-prog{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;padding:10px;font-size:12.5px;color:var(--text-2)}
