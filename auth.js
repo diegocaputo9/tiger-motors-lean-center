@@ -86,7 +86,16 @@ function catalog(){
   return out;
 }
 // NEW: added after this learner started, and not done yet
-function isNew(id){ var c = catalog().filter(function(x){ return x.id === id; })[0]; return !!(c && c.added && !state.done[id] && c.added > since()); }
+// once a learner opens a NEW item (starts a quiz, launches a resource) the tag goes away; the item itself stays
+// unfinished in the panel and the house until it is completed
+function seenNew(){ try { return JSON.parse(localStorage.getItem('tm-new-seen') || '{}') || {}; } catch(e){ return {}; } }
+function markSeen(id){ var s = seenNew(); if(s[id]) return; s[id] = 1; try { localStorage.setItem('tm-new-seen', JSON.stringify(s)); } catch(e){} setTimeout(paint, 0); }
+function isNew(id){ var c = catalog().filter(function(x){ return x.id === id; })[0]; return !!(c && c.added && !state.done[id] && !seenNew()[id] && c.added > since()); }
+document.addEventListener('click', function(e){
+  var q = e.target.closest && e.target.closest('[data-quiz-open]'), it = e.target.closest && e.target.closest('[data-item]');
+  if(q){ var k = q.getAttribute('data-quiz-open'); if(TM.BYK[k] && TM.BYK[k].quiz) markSeen(TM.BYK[k].quiz.id); }
+  if(it) markSeen(it.getAttribute('data-item'));
+}, true);
 function moduleNew(k){ return catalog().some(function(x){ return x.k === k && isNew(x.id); }); }
 // what is still open behind the learner: anything in modules before the furthest one they have started (skipped items,
 // quizzes, new material), plus any quiz whose resources are all done but which has not been passed yet

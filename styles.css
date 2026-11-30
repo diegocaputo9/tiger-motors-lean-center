@@ -1625,25 +1625,25 @@ html[data-mode="light"] .grant figcaption{background:rgba(7,18,31,.92);color:#E9
 .mini.mq .q-go{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:var(--orange-2);white-space:nowrap}
 .mini.mq.is-done .q-go{color:var(--text-2)}
 html.qz-open{overflow:hidden}
-.qz{width:min(720px,94vw);max-width:none;max-height:92vh;padding:0;border:1px solid rgba(160,185,212,.3);border-radius:18px;background:#07121F;color:#EAF0F7;box-shadow:0 40px 100px -30px rgba(0,0,0,.8);overflow:hidden}
+.qz{width:min(760px,94vw);max-width:none;max-height:92vh;padding:0;border:1px solid rgba(160,185,212,.3);border-radius:18px;background:#07121F;color:#EAF0F7;box-shadow:0 40px 100px -30px rgba(0,0,0,.8);overflow:hidden}
 .qz[open]{display:flex}
 .qz::backdrop{background:rgba(3,8,15,.82);backdrop-filter:blur(3px)}
 .qz-in{display:flex;flex-direction:column;width:100%;max-height:92vh;overflow:auto}
 .qz-head{position:sticky;top:0;z-index:2;background:#07121F;padding-bottom:6px}
 .qz-bar{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 22px}
-.qz-k{margin-right:auto;font:600 12px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#FF9B4D}
+.qz-k{margin-right:auto;font:600 13px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#FF9B4D}
 .qz-x{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(201,214,228,.45);background:transparent;color:#EAF0F7;display:grid;place-items:center;cursor:pointer}
 .qz-x:hover,.qz-x:focus-visible{border-color:#FF9B4D;color:#FF9B4D}
 .qz-prog{height:5px;margin:0 22px;border-radius:3px;background:rgba(160,185,212,.18);overflow:hidden}
 .qz-prog i{display:block;height:100%;width:0;border-radius:3px;background:#E87722;transition:width .45s cubic-bezier(.22,1,.36,1)}
 .qz-body{padding:22px 22px 26px}
-.qz-n{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:600 12px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#D6DFE9;margin:0 0 12px}
-.qz-q{font:600 21px/1.4 "IBM Plex Sans",system-ui,sans-serif;margin:0 0 18px;color:#F4F7FA}
+.qz-n{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:600 13px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#D6DFE9;margin:0 0 12px}
+.qz-q{font:600 23px/1.4 "IBM Plex Sans",system-ui,sans-serif;margin:0 0 18px;color:#F4F7FA}
 .qz-opts{display:grid;gap:10px}
 .qz-opts.qz-tf{grid-template-columns:1fr 1fr}
-.qz-o{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;width:100%;padding:13px 16px;border-radius:12px;border:1px solid rgba(201,214,228,.35);background:rgba(255,255,255,.03);color:#EAF0F7;font:500 15.5px/1.45 "IBM Plex Sans",system-ui,sans-serif;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.qz-o{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;width:100%;padding:13px 16px;border-radius:12px;border:1px solid rgba(201,214,228,.35);background:rgba(255,255,255,.03);color:#EAF0F7;font:500 17px/1.45 "IBM Plex Sans",system-ui,sans-serif;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
 .qz-tf .qz-o{grid-template-columns:1fr;text-align:center;font-weight:600}
-.qz-o i{font:700 12px "IBM Plex Mono",ui-monospace,monospace;font-style:normal;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(160,185,212,.14);color:#EAF0F7}
+.qz-o i{font:700 13px "IBM Plex Mono",ui-monospace,monospace;font-style:normal;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(160,185,212,.14);color:#EAF0F7}
 .qz-o:not(:disabled):hover,.qz-o:not(:disabled):focus-visible{border-color:#FF9B4D;background:rgba(232,119,34,.08)}
 .qz-o:disabled{cursor:default}
 .qz-o.ok{border-color:#3FB68B;background:rgba(63,182,139,.18);color:#F4F7FA}
@@ -1654,8 +1654,8 @@ html.qz-open{overflow:hidden}
 .qz-fb{margin-top:18px;padding:16px 18px;border-radius:14px;background:rgba(160,185,212,.08);border:1px solid rgba(160,185,212,.2);animation:qzIn .35s ease}
 .qz-v{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:700 13px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
 .qz-v.ok{color:#7FE0B8}.qz-v.bad{color:#FFB0B2}
-.qz-e{margin:0 0 16px;font:400 15px/1.6 "IBM Plex Sans",system-ui,sans-serif;color:#D6DFE9}
-.qz-l{margin:-6px 0 16px;padding-left:22px;display:grid;gap:6px;font:400 15px/1.55 "IBM Plex Sans",system-ui,sans-serif;color:#D6DFE9}
+.qz-e{margin:0 0 16px;font:400 16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;color:#D6DFE9}
+.qz-l{margin:-6px 0 16px;padding-left:22px;display:grid;gap:6px;font:400 16.5px/1.55 "IBM Plex Sans",system-ui,sans-serif;color:#D6DFE9}
 .qz-l li::marker{color:#FF9B4D;font-weight:700}
 .qz-next{justify-content:center}
 .qz-res{display:grid;justify-items:center;text-align:center;gap:6px;padding:8px 0 4px;animation:qzIn .4s ease}
@@ -1663,7 +1663,7 @@ html.qz-open{overflow:hidden}
 .qz-res.ok .qz-score{border-color:#3FB68B;background:rgba(63,182,139,.12)}
 .qz-score b{font:700 30px "IBM Plex Mono",ui-monospace,monospace;color:#F4F7FA}
 .qz-res h3{font:650 24px/1.25 "IBM Plex Sans",system-ui,sans-serif;margin:0;color:#F4F7FA}
-.qz-res p{margin:0;max-width:46ch;font:400 15px/1.6 "IBM Plex Sans",system-ui,sans-serif;color:#D6DFE9}
+.qz-res p{margin:0;max-width:46ch;font:400 16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;color:#D6DFE9}
 .qz-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
 .qz .btn-ghost{background:rgba(255,255,255,.04);border-color:rgba(201,214,228,.45);color:#EAF0F7}
 .qz .btn-ghost:hover{border-color:#D6DFE9;background:rgba(255,255,255,.08)}
@@ -1767,6 +1767,8 @@ html[data-mode="light"] .cta-note{color:#8A3E0A}
   html.fit-wide .hero{min-height:calc(92vh / var(--z))}
   html.fit-wide .pdlg{max-width:min(1040px,calc(100vw / var(--z) - 32px));max-height:calc(100svh / var(--z) - 48px)}
   html.fit-wide .pdlg-in{max-height:calc(100svh / var(--z) - 48px)}
+  html.fit-wide .qz{zoom:var(--z);width:min(760px,calc(94vw / var(--z)));max-height:calc(92vh / var(--z))}
+  html.fit-wide .qz-in{max-height:calc(92vh / var(--z))}
 }
 
 /* learning module games: open by default, the corner arrow folds a game down to its title */
