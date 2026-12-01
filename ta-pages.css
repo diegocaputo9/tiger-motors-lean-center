@@ -133,6 +133,7 @@ html[data-mode="light"] .mode .i-moon{display:block}
 .fl>input,.fl>textarea,.fl>em,.fl>.drop,.fl>.thumbs,.fl>.count{display:block;margin-top:8px}
 .fl>.drop{display:grid}.fl>.thumbs{display:grid}.fl>.count{text-align:right}
 .fl .req{color:var(--orange)}
+.fl .opt{font-size:12px;font-weight:400;opacity:.65;letter-spacing:0;text-transform:none}
 .fl em{font-style:normal;text-transform:none;letter-spacing:0;font:400 13.5px/1.45 var(--f-body);color:var(--ink-2)}
 .fl .drop{text-transform:none;letter-spacing:0;font:400 14.5px/1.45 var(--f-body)}
 .tf input[type=text],.tf input[type=email],.tf input[type=url],.tf textarea{font:400 16px/1.5 var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--line-2);border-radius:8px;padding:11px 12px;width:100%;text-transform:none;letter-spacing:0}

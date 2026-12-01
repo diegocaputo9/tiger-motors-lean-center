@@ -26,7 +26,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..500;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="ta-pages.css?v=ece79853">
+<link rel="stylesheet" href="ta-pages.css?v=bf4b9229">
 <script src="i18n.js?v=db09bbe4" defer></script>
 <script src="feedback.js?v=4b0bf6d6" defer></script>
 <style>/* legal pages row at the bottom of the footer */.foot-legal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}.legal{display:flex;flex-wrap:wrap;gap:6px 22px}.legal a{font-size:13px;color:inherit;opacity:.7;text-decoration:none;transition:opacity .2s}.legal a:hover{opacity:1}.foot-legal .site-rev{margin-top:0}</style>
@@ -62,7 +62,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
       </div>
       <label class="fl">Email <span class="req">*</span><em>Only so we can contact you. It is never shown on the website.</em><input type="email" name="email" autocomplete="email" maxlength="200" required></label>
       <label class="fl">When were you a TA? <span class="req">*</span><input type="text" name="years" maxlength="120" placeholder="e.g. Fall 2019 – Spring 2021" required></label>
-      <label class="fl">LinkedIn profile <span class="req">*</span><input type="url" name="linkedin" maxlength="300" placeholder="linkedin.com/in/your-name" autocomplete="url" required></label>
+      <label class="fl">LinkedIn profile <small class="opt">(optional)</small><input type="url" name="linkedin" maxlength="300" placeholder="linkedin.com/in/your-name" autocomplete="url"></label>
     </fieldset>
 
     <fieldset class="fs">
@@ -112,7 +112,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
     <a href="/">tigermotorslean.com</a>
     <button type="button" class="fbk-open" data-feedback>We want to hear your feedback</button>
   </div>
-  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated November 30, 2026 · Revision 226</p></div>
+  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated November 30, 2026 · Revision 227</p></div>
 </footer>
 <script>
 (function(){
@@ -169,7 +169,7 @@ function shrink(f, max){
   }).catch(function(){ return f; }); // a format the browser cannot open (HEIC in Chrome) is sent as it is
 }
 
-/* required fields: name, email, years, LinkedIn, headshot and permission */
+/* required fields: name, email, years, headshot and permission */
 function bad(el, msg){ el.classList.add('bad'); el.focus && el.focus(); err.textContent = T(msg); return false; }
 function check(){
   [].forEach.call(form.querySelectorAll('.bad'), function(e){ e.classList.remove('bad'); });
@@ -178,7 +178,7 @@ function check(){
   if(!f.last.value.trim()) return bad(f.last, 'Please enter your first and last name.');
   if(!/^[^@\s<>,;]+@[^@\s<>,;]+\.[a-z]{2,}$/i.test(f.email.value.trim())) return bad(f.email, 'Please enter a valid email address.');
   if(!f.years.value.trim()) return bad(f.years, 'Please tell us when you were a TA.');
-  if(!/^(https?:\/\/)?([a-z0-9-]+\.)*linkedin\.com\/\S+$/i.test(f.linkedin.value.trim())) return bad(f.linkedin, 'Please paste the link to your LinkedIn profile.');
+  if(f.linkedin.value.trim() && !/^(https?:\/\/)?([a-z0-9-]+\.)*linkedin\.com\/\S+$/i.test(f.linkedin.value.trim())) return bad(f.linkedin, 'Please paste the link to your LinkedIn profile.');
   if(!head.length){ var d = document.getElementById('dropHead'); d.classList.add('bad'); d.scrollIntoView({ block: 'center' }); err.textContent = T('Please add a headshot.'); return false; }
   if(!f.consent.checked){ document.getElementById('consentRow').classList.add('bad'); f.consent.focus(); err.textContent = T('Please confirm that we may feature your information on the website.'); return false; }
   return true;

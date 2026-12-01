@@ -38,8 +38,8 @@ Deno.serve(async (req) => {
   if (!v.first_name || !v.last_name) return fail("Please enter your first and last name.");
   if (!EMAIL_RE.test(v.email)) return fail("Please enter a valid email address.");
   if (!v.years) return fail("Please tell us when you were a TA.");
-  if (!/^(https?:\/\/)?([a-z0-9-]+\.)*linkedin\.com\/\S+$/i.test(v.linkedin)) return fail("Please paste the link to your LinkedIn profile.");
-  if (!v.linkedin.startsWith("http")) v.linkedin = "https://" + v.linkedin;
+  if (v.linkedin && !/^(https?:\/\/)?([a-z0-9-]+\.)*linkedin\.com\/\S+$/i.test(v.linkedin)) return fail("Please paste the link to your LinkedIn profile.");
+  if (v.linkedin && !v.linkedin.startsWith("http")) v.linkedin = "https://" + v.linkedin;
   if (fd.get("consent") !== "yes") return fail("Please confirm that we may feature your information on the website.");
 
   const files: { file: File; kind: string }[] = [];
@@ -82,7 +82,7 @@ Deno.serve(async (req) => {
 
   const full = v.first_name + " " + v.last_name;
   const rows: [string, string][] = [
-    ["Name", full], ["Email", v.email], ["Years as a TA", v.years], ["LinkedIn", v.linkedin],
+    ["Name", full], ["Email", v.email], ["Years as a TA", v.years], ["LinkedIn", v.linkedin || "(not given)"],
     ["Where they are now", v.now_role], ["Projects in the lab", v.projects], ["How the lab changed them", v.testimony],
     ["Bio", v.bio], ["Other links", v.links], ["About the photos", v.photo_notes],
   ];
