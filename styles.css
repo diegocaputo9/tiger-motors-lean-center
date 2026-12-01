@@ -2159,6 +2159,11 @@ a.am-prog:active{background:rgba(232,119,34,.18)}
 .lab::after{content:"";position:absolute;left:50%;top:0;width:min(520px,60%);height:40px;transform:translate(-50%,-50%);z-index:1;pointer-events:none;background:radial-gradient(closest-side,rgba(232,119,34,.16),transparent);filter:blur(4px)}
 
 /* partners: link to the Train your team page */
-.pt-why{margin-left:22px;text-decoration:none}
+.pt-why{margin-left:0;text-decoration:none}
 .pt-why svg{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
 .pt-why:hover svg{transform:translateX(4px)}
+/* partners head: title centred against the text block; View all partners in quiet grey so the orange link leads */
+.partners-head{align-items:center}
+.partners-head .partners-h{margin-top:0}
+.pt-all:not(.pt-why){color:rgba(160,175,195,.72);margin-right:18px}
+.pt-all:not(.pt-why):hover{color:var(--text)}

@@ -250,7 +250,7 @@ html[data-mode="light"] .share .err{color:#B42318}
 html[data-mode="light"] .share .done .ok{color:#1C7A55}
 @media (prefers-reduced-motion:reduce){mark{transition:none;background-size:100% 100%}.q{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
-<script src="i18n.js?v=7c3c2f30" defer></script>
+<script src="i18n.js?v=b6696eb8" defer></script>
 <script src="feedback.js?v=4b0bf6d6" defer></script>
 <style>/* legal pages row at the bottom of the footer */.foot-legal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}.legal{display:flex;flex-wrap:wrap;gap:6px 22px}.legal a{font-size:13px;color:inherit;opacity:.7;text-decoration:none;transition:opacity .2s}.legal a:hover{opacity:1}.foot-legal .site-rev{margin-top:0}</style>
 <style>
@@ -271,41 +271,33 @@ html[data-mode="light"] .share .done .ok{color:#1C7A55}
 </head>
 <style>
 /* ---------- Train your team ---------- */
-.t-hero{padding:clamp(40px,7vw,96px) 0 clamp(20px,3vw,40px)}
-.t-hero h1{font:400 clamp(40px,6.2vw,86px)/1 var(--f-display);letter-spacing:-.025em;margin-top:16px;max-width:15ch}
-.t-hero h1 em,.sec-h em,.cta h2 em{font-style:italic;color:var(--orange)}
-.t-lede{margin-top:22px;font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:var(--ink-2);max-width:60ch}
-.t-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.pill{transition:background .25s,color .25s,border-color .25s,transform .45s cubic-bezier(.34,1.56,.64,1)}
-.pill:hover{transform:translateY(-2px)}
-.pill svg{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
-.pill:hover svg{transform:translateX(4px)}
-.t-proof{list-style:none;padding:0;margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;
-  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.t-proof li{padding:22px 22px 20px;display:grid;gap:6px;align-content:start}
-.t-proof li+li{border-left:1px solid var(--line)}
-.t-proof b{font:400 clamp(30px,3vw,42px)/1 var(--f-display);color:var(--ink)}
-.t-proof b small{font-size:.5em;color:var(--orange)}
-.t-proof span{font-size:14px;line-height:1.45;color:var(--ink-2)}
-.t-sec{padding:clamp(56px,8vw,110px) 0 0}
-.t-split{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
-.t-split .sec-h{max-width:18ch}
-/* audience switch: a glass track with a sliding pill */
-.aud{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:999px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.aud-b{position:relative;z-index:1;min-width:130px;padding:11px 20px;border:0;border-radius:999px;background:none;color:var(--ink-2);font:600 13px var(--f-label);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:color .3s}
-.aud-b[aria-selected="true"]{color:#1A0C02}
-.aud-pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--orange-2);box-shadow:0 8px 24px -8px rgba(232,119,34,.7),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
-.aud[data-on="edu"] .aud-pill{transform:translateX(100%)}
-.why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
-.why[hidden]{display:none}
-.why-c{position:relative;padding:26px 22px 24px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
-  animation:whyIn .6s cubic-bezier(.2,.8,.2,1) both;transition:border-color .3s,transform .45s cubic-bezier(.34,1.56,.64,1)}
-.why-c:nth-child(2){animation-delay:.06s}.why-c:nth-child(3){animation-delay:.12s}.why-c:nth-child(4){animation-delay:.18s}
-.why-c:hover{border-color:rgba(232,119,34,.45);transform:translateY(-4px)}
-.why-n{font:500 13px var(--f-mono);color:var(--orange)}
-.why-c h3{margin-top:18px;font:500 21px/1.2 var(--f-body);color:var(--ink)}
-.why-c p{margin-top:10px;font-size:15px;line-height:1.6;color:var(--ink-2)}
-@keyframes whyIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.t-sec{padding:clamp(56px,8vw,100px) 0 0}
+/* article */
+.art-head{max-width:820px;padding:clamp(40px,6vw,80px) 0 0}
+.art-head h1{font:400 clamp(38px,5.4vw,70px)/1.04 var(--f-display);letter-spacing:-.022em;margin-top:16px}
+.art-dek{margin-top:22px;font-size:clamp(18px,1.6vw,21px);line-height:1.6;color:var(--ink-2)}
+.art-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;color:var(--ink-3);opacity:.8}
+.art-meta span+span::before{content:"·";margin-right:22px;color:var(--orange)}
+.art-hero{margin-top:clamp(28px,4vw,48px)}
+.art-hero img{display:block;width:100%;height:clamp(300px,52vw,640px);object-fit:cover;object-position:50% 40%;border-radius:22px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.art-hero figcaption,.art-trio figcaption{margin-top:12px;font-size:13.5px;color:var(--ink-3);opacity:.8}
+.art-body{max-width:720px;padding-top:clamp(36px,5vw,60px)}
+.art-body>p{margin-top:20px;font-size:18px;line-height:1.72;color:var(--ink-2)}
+.art-body>p.lead{font-size:clamp(20px,1.8vw,23px);line-height:1.6;color:var(--ink)}
+.art-body h2{margin-top:clamp(44px,5vw,60px);font:400 clamp(28px,3vw,38px)/1.12 var(--f-display);letter-spacing:-.012em}
+.art-list{margin-top:18px;padding-left:0;list-style:none;display:grid;gap:10px}
+.art-list li{position:relative;padding-left:24px;font-size:17.5px;line-height:1.6;color:var(--ink-2)}
+.art-list li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--orange)}
+.art-list b,.art-q b{color:var(--ink);font-weight:600}
+.art-q{margin-top:22px;padding:0;list-style:none;counter-reset:q;display:grid;gap:12px}
+.art-q li{counter-increment:q;position:relative;padding:18px 20px 18px 66px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01));box-shadow:inset 0 1px 0 rgba(255,255,255,.07);font-size:16.5px;line-height:1.6;color:var(--ink-2)}
+.art-q li::before{content:counter(q);position:absolute;left:20px;top:17px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--orange-2);color:#1A0C02;font:600 14px/1 var(--f-mono)}
+.art-q b{display:block;margin-bottom:2px}
+.art-trio{margin:clamp(36px,4vw,52px) 0 0;display:grid;grid-template-columns:1.1fr .8fr 1.1fr;gap:10px;width:min(1180px,100vw - 32px);position:relative;left:50%;transform:translateX(-50%)}
+.art-trio img{width:100%;height:clamp(200px,26vw,340px);object-fit:cover;border-radius:16px}
+.art-trio figcaption{grid-column:1/-1;margin-top:2px}
+.art-body .flow3,.art-body .who,.art-body .press{margin-top:26px}
+.kick{color:var(--orange)}
 /* three steps */
 .flow3{list-style:none;padding:0;margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
 .flow3::before{content:"";position:absolute;left:8%;right:8%;top:19px;height:2px;background:repeating-linear-gradient(90deg,var(--orange) 0 10px,transparent 10px 18px);opacity:.55;animation:march 1.2s linear infinite}
@@ -349,10 +341,10 @@ html[data-mode="light"] .share .done .ok{color:#1C7A55}
 .cta-f button{justify-self:start;cursor:pointer;margin-top:4px}
 .cta-note{font-size:13px;color:var(--ink-3);opacity:.8}
 html[data-mode="light"] .cta-f input,html[data-mode="light"] .cta-f select,html[data-mode="light"] .cta-f textarea{background:#fff}
-@media (max-width:980px){.t-proof{grid-template-columns:repeat(2,1fr)}.t-proof li:nth-child(3){border-left:0}.t-proof li:nth-child(n+3){border-top:1px solid var(--line)}
-  .why{grid-template-columns:repeat(2,1fr)}.fmt,.cta{grid-template-columns:1fr}}
-@media (max-width:700px){.why,.flow3{grid-template-columns:1fr}.flow3{gap:28px}.flow3::before{display:none}.row2{grid-template-columns:1fr}.aud-b{min-width:0}}
-@media (prefers-reduced-motion:reduce){.why-c,.flow3::before{animation:none}.aud-pill,.pill,.pill svg{transition:none}}
+@media (max-width:980px){.fmt,.cta{grid-template-columns:1fr}}
+@media (max-width:700px){.flow3{grid-template-columns:1fr;gap:28px}.flow3::before{display:none}.row2{grid-template-columns:1fr}.art-trio{grid-template-columns:1fr 1fr}.art-trio img:first-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.flow3::before{animation:none}.pill,.pill svg{transition:none}}
+.cta-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin-bottom:26px}
 </style>
 <body>
 <header class="top">
@@ -369,62 +361,83 @@ html[data-mode="light"] .cta-f input,html[data-mode="light"] .cta-f select,html[
   </div>
 </header>
 <main>
-  <!-- hero -->
-  <section class="wrap t-hero">
-    <p class="mono kick">For industry and institutions</p>
-    <h1>Train your team where Lean is <em>built</em>, not just explained.</h1>
-    <p class="t-lede">Your people run a real assembly plant at Auburn University: three production cells, kanban, a Heijunka box and a Tier 1 supplier. They feel the waste, fix it, and watch the numbers move. Then they bring that back to your floor.</p>
-    <div class="t-acts">
-      <a class="pill solid" href="#plan">Plan a group training <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="pill" href="#why">Why they trained with us</a>
-    </div>
-    <ul class="t-proof" aria-label="At a glance">
-      <li><b>21</b><span>organizations have trained with us</span></li>
-      <li><b>4,000 <small>sq ft</small></b><span>integrated manufacturing facility</span></li>
-      <li><b>3</b><span>production cells, one connected value stream</span></li>
-      <li><b>NSF</b><span>funded Lean education research</span></li>
-    </ul>
-  </section>
+  <article class="art">
+    <header class="wrap art-head">
+      <p class="mono kick">For industry and institutions</p>
+      <h1>The Business Case for Hands-On Lean Training</h1>
+      <p class="art-dek">Lean improvement lasts when the people doing the work understand it, not only a few specialists. This article looks at why classroom Lean often fades, what changes when a team learns inside a working plant, and how to make the case for training to leadership.</p>
+      <p class="art-meta mono"><span>Tiger Motors Lean Education Center</span><span>4 min read</span></p>
+    </header>
+    <figure class="wrap art-hero">
+      <img src="train-photos/t2.jpg" alt="A group of Honda engineers after their Lean training in the Tiger Motors Lab" width="1600" height="1200">
+      <figcaption>Honda engineers after a day of production rounds in the Tiger Motors Lab, Auburn University.</figcaption>
+    </figure>
 
-  <!-- audience switch -->
-  <section class="wrap t-sec" id="why">
-    <div class="sec-k mono">Why they trained with us</div>
-    <div class="t-split">
-      <h2 class="sec-h">Built for the people who have to <em>make it work</em> on Monday.</h2>
-      <div class="aud" role="tablist" aria-label="Who is training">
-        <button type="button" role="tab" class="aud-b" data-aud="ind" aria-selected="true">Industry</button>
-        <button type="button" role="tab" class="aud-b" data-aud="edu" aria-selected="false">Institutions</button>
-        <span class="aud-pill" aria-hidden="true"></span>
+    <div class="wrap art-body">
+      <p class="lead">Have you ever sent a team to a Lean course and watched the ideas fade within a month? The slides made sense. The tools were clear. But back on the floor, the old way of working returned, because nobody had felt the difference for themselves.</p>
+      <p>The question is rarely whether a process could be better. It is whether the people who run it believe that a better way exists, and know how to get there.</p>
+
+      <h2>Why does Lean stall after the classroom?</h2>
+      <p>Lean is learned by doing. Waste, flow and pull are easy to define and hard to see until you are standing in the middle of them. When training stays on paper, it tends to stay with a small group of specialists, and improvement depends on them alone.</p>
+      <p>Improvement lasts when operators, engineers, supervisors and managers share the same tools and the same words for problems. That shared understanding is what training needs to build.</p>
+
+      <h2>What changes in a learning factory?</h2>
+      <p>The Tiger Motors Lab is a 4,000-square-foot assembly plant inside Auburn University's Industrial and Systems Engineering department. Three production cells are connected by supermarkets and kanban cards, leveled by a Heijunka box and fed by a Tier 1 supplier.</p>
+      <p>Your team runs it. The day starts in mass production: inventory piles up, people wait, and orders run late. Round by round, the group adds Lean tools and measures what happens to throughput, inventory and lead time. The gain is not a promise on a slide; it is a number the team produced themselves.</p>
+
+      <figure class="art-trio">
+        <img src="train-photos/t5.jpg" alt="An instructor coaching a participant at a station on the line" loading="lazy" width="1600" height="1200">
+        <img src="train-photos/t6.jpg" alt="A participant assembling a product at her station" loading="lazy" width="1600" height="900">
+        <img src="train-photos/t9.jpg" alt="Industry participants working together at the line" loading="lazy" width="1600" height="1066">
+        <figcaption>Production rounds: participants build, measure and improve their own line.</figcaption>
+      </figure>
+
+      <h2>What business problems does it help address?</h2>
+      <p>Training is most useful when it starts from a condition leadership already recognizes:</p>
+      <ul class="art-list">
+        <li><b>Long lead times</b> and orders that wait between steps.</li>
+        <li><b>Excess inventory</b> that hides problems and ties up cash.</li>
+        <li><b>Rework and defects</b> found late, far from where they started.</li>
+        <li><b>Workarounds</b> that depend on a few experienced people.</li>
+        <li><b>Improvement projects</b> that do not last after the champion moves on.</li>
+      </ul>
+      <p>Not every challenge is a process problem. But when one is, a team that has already fixed it once, in the lab, knows where to look on its own floor.</p>
+
+      <h2>How does a group training run?</h2>
+      <ol class="flow3">
+        <li><span class="f3-k mono">Before</span><h3>Online foundations</h3><p>Each participant gets the learning modules, so the group arrives with the same basics.</p></li>
+        <li class="hot"><span class="f3-k mono">In the lab</span><h3>Hands-on rounds</h3><p>Production rounds in the plant. Each round adds a tool: standard work, pull with kanban, leveling, quick changeover and error proofing.</p></li>
+        <li><span class="f3-k mono">After</span><h3>Back to your floor</h3><p>The group maps one real process from their own operation and leaves with first improvements to try.</p></li>
+      </ol>
+
+      <h2>How should you make the case to leadership?</h2>
+      <p>Leaders care less about tool names than about results. A stronger case answers five questions:</p>
+      <ol class="art-q">
+        <li><b>What business condition needs to improve?</b> Name it in terms of cost, capacity, quality, delivery or safety.</li>
+        <li><b>Why now?</b> Show what keeping the current state costs the operation.</li>
+        <li><b>Who needs to learn it?</b> Improvement lasts when every level shares the same language, from the floor to management.</li>
+        <li><b>What will improvement look like?</b> Agree on the measures to watch: lead time, inventory, first-pass quality.</li>
+        <li><b>How will it be sustained?</b> Plan the follow-up: online modules, a first project and a sponsor who owns it.</li>
+      </ol>
+
+      <h2>For universities and institutions</h2>
+      <p>The same lab serves education. Classes from universities in the United States and Germany, and military education programs, have trained here. The online Lean House modules cover People, Standardization, Jidoka, Just in Time and Continuous Improvement, and the platform is part of NSF-funded research on experiential Lean education. We welcome visits, joint courses and research collaborations.</p>
+
+      <h2>Who has trained here</h2>
+      <ul class="who" id="who"><li>Honda<small>Automotive</small></li><li>GE Aerospace<small>Aerospace</small></li><li>Brose<small>Automotive</small></li><li>Hartzell Aviation<small>Aerospace</small></li><li>Nashville Wire Products<small>Manufacturing</small></li><li>Air University<small>U.S. Air Force</small></li><li>THWS<small>Higher education</small></li><li>Autocar<small>Commercial vehicles</small></li><li>Pinson Valley Heat Treating<small>Heat treating</small></li><li>Continental Aerospace Technologies<small>Aerospace</small></li><li>Borbet Alabama<small>Automotive</small></li><li>University of Texas at Arlington<small>Higher education</small></li><li>University of Kentucky<small>Higher education</small></li><li>Back Forty Brewery<small>Food &amp; beverage</small></li><li>Steelcase<small>Manufacturing</small></li><li>Viscofan<small>Food packaging</small></li><li>Benteler<small>Automotive</small></li><li>Velcon<small>Manufacturing</small></li><li>Hoerbiger<small>Industrial</small></li><li>Arkal Automotive<small>Automotive</small></li><li>CoachComm<small>Manufacturing</small></li></ul>
+      <div class="press">
+        <a href="https://eng.auburn.edu/news/2025/05/honda-returns-to-auburn-for-lean-manufacturing-training.html" target="_blank" rel="noopener">Honda returns to Auburn for Lean Manufacturing training <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="https://eng.auburn.edu/news/2024/04/hartzell-engine-tech-elevates-manufacturing-practices-through-tiger-motors-training.html" target="_blank" rel="noopener">Hartzell Engine Tech elevates manufacturing practices through Tiger Motors training <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="testimonials">Read what participants say <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-    </div>
-    <div class="why" data-show="ind">
-      <article class="why-c"><span class="why-n">01</span><h3>Learn on a line, not on slides</h3><p>Teams build products in a working plant. They see bottlenecks, inventory and waiting with their own hands, so Lean stops being a theory.</p></article>
-      <article class="why-c"><span class="why-n">02</span><h3>Before and after, measured</h3><p>The day starts in mass production and ends running Lean. Throughput, inventory and lead time are measured in each round, so the gain is visible to everyone.</p></article>
-      <article class="why-c"><span class="why-n">03</span><h3>One language, every level</h3><p>Operators, engineers, supervisors and managers train side by side. They leave with the same tools and the same words for problems.</p></article>
-      <article class="why-c"><span class="why-n">04</span><h3>It sticks after the visit</h3><p>Online modules before and after the lab keep the learning going, with quizzes and a certificate when each learner finishes.</p></article>
-    </div>
-    <div class="why" data-show="edu" hidden>
-      <article class="why-c"><span class="why-n">01</span><h3>A lab your students can visit</h3><p>Bring a class to a full-scale learning factory with cells, kanban and a supplier, and let students run it themselves.</p></article>
-      <article class="why-c"><span class="why-n">02</span><h3>A curriculum ready to use</h3><p>The Lean House modules cover People, Standardization, Jidoka, Just in Time and Continuous Improvement, with videos, simulations and quizzes.</p></article>
-      <article class="why-c"><span class="why-n">03</span><h3>Built on research</h3><p>The platform is part of an NSF-funded effort on experiential Lean education at Auburn's Industrial and Systems Engineering department.</p></article>
-      <article class="why-c"><span class="why-n">04</span><h3>Partner with us</h3><p>Universities and military education programs already train here. We welcome joint courses, visits and research collaborations.</p></article>
-    </div>
-  </section>
 
-  <!-- how it runs -->
-  <section class="wrap t-sec">
-    <div class="sec-k mono">How a group training runs</div>
-    <h2 class="sec-h">Three steps, one <em>connected</em> experience.</h2>
-    <ol class="flow3">
-      <li><span class="f3-k mono">Before</span><h3>Online foundations</h3><p>Each participant gets access to the learning modules, so the group arrives with the same basics.</p></li>
-      <li class="hot"><span class="f3-k mono">In the lab</span><h3>Hands-on rounds</h3><p>Production rounds in the Tiger Motors plant. Each round adds a Lean tool: standard work, pull with kanban, leveling, quick changeover and error proofing.</p></li>
-      <li><span class="f3-k mono">After</span><h3>Back to your floor</h3><p>The group maps one real process from their own operation and leaves with first improvements to try. Learners keep the modules and earn the certificate.</p></li>
-    </ol>
-  </section>
+      <h2>From one training to lasting capability</h2>
+      <p>The strongest case for Lean training starts with the results your organization needs, not with the method. When a team has seen those results with its own hands, improvement becomes part of how it works.</p>
+    </div>
+  </article>
 
-  <!-- formats -->
   <section class="wrap t-sec">
-    <div class="sec-k mono">Ways to train</div>
+    <p class="mono kick">Ways to train</p>
     <div class="fmt">
       <article class="fmt-c main"><span class="mono">Most requested</span><h3>In-person group training</h3><p>Your team at our lab in the Shelby Center, Auburn University. One or more days, planned around your goals and group size.</p><a class="pill solid" href="#plan">Request dates</a></article>
       <article class="fmt-c"><span class="mono">Anywhere</span><h3>Online learning platform</h3><p>The Lean House modules, 3D lab and simulations for a whole workforce or class, at each learner's pace.</p><a class="pill" href="/#lean-house">See the modules</a></article>
@@ -432,24 +445,12 @@ html[data-mode="light"] .cta-f input,html[data-mode="light"] .cta-f select,html[
     </div>
   </section>
 
-  <!-- proof -->
-  <section class="wrap t-sec">
-    <div class="sec-k mono">Who has trained here</div>
-    <h2 class="sec-h">From automotive to aerospace to <em>higher education</em>.</h2>
-    <ul class="who" id="who"><li>Honda<small>Automotive</small></li><li>GE Aerospace<small>Aerospace</small></li><li>Brose<small>Automotive</small></li><li>Hartzell Aviation<small>Aerospace</small></li><li>Nashville Wire Products<small>Manufacturing</small></li><li>Air University<small>U.S. Air Force</small></li><li>THWS<small>Higher education</small></li><li>Autocar<small>Commercial vehicles</small></li><li>Pinson Valley Heat Treating<small>Heat treating</small></li><li>Continental Aerospace Technologies<small>Aerospace</small></li><li>Borbet Alabama<small>Automotive</small></li><li>University of Texas at Arlington<small>Higher education</small></li><li>University of Kentucky<small>Higher education</small></li><li>Back Forty Brewery<small>Food &amp; beverage</small></li><li>Steelcase<small>Manufacturing</small></li><li>Viscofan<small>Food packaging</small></li><li>Benteler<small>Automotive</small></li><li>Velcon<small>Manufacturing</small></li><li>Hoerbiger<small>Industrial</small></li><li>Arkal Automotive<small>Automotive</small></li><li>CoachComm<small>Manufacturing</small></li></ul>
-    <div class="press">
-      <a href="https://eng.auburn.edu/news/2025/05/honda-returns-to-auburn-for-lean-manufacturing-training.html" target="_blank" rel="noopener">Honda returns to Auburn for Lean Manufacturing training <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a href="https://eng.auburn.edu/news/2024/04/hartzell-engine-tech-elevates-manufacturing-practices-through-tiger-motors-training.html" target="_blank" rel="noopener">Hartzell Engine Tech elevates manufacturing practices through Tiger Motors training <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a href="testimonials">Read what participants say <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </section>
-
-  <!-- call to action -->
   <section class="wrap t-sec" id="plan">
     <div class="cta">
       <div class="cta-txt">
+        <img class="cta-img" src="train-photos/t1.jpg" alt="Honda training group in the Tiger Motors Lab, 2025" loading="lazy" width="1600" height="900">
         <p class="mono kick">Plan a group training</p>
-        <h2>Bring your team to the <em>Tiger Motors</em> lab.</h2>
+        <h2>Bring your team to the Tiger Motors lab.</h2>
         <p>Tell us a little about your group. The Lean team will reply to plan dates, length and focus with you.</p>
         <p class="cta-mail">Or write to us: <a href="mailto:contact@tigermotorslean.com">contact@tigermotorslean.com</a></p>
       </div>
@@ -481,16 +482,11 @@ html[data-mode="light"] .cta-f input,html[data-mode="light"] .cta-f select,html[
     <a href="/">tigermotorslean.com</a>
     <button type="button" class="fbk-open" data-feedback>We want to hear your feedback</button>
   </div>
-  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 1, 2026 · Revision 231</p></div>
+  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 1, 2026 · Revision 232</p></div>
 </footer>
 <script>
 (function(){
 'use strict';
-// audience switch: Industry / Institutions
-var aud=document.querySelector('.aud');
-aud.addEventListener('click',function(e){ var b=e.target.closest('.aud-b'); if(!b) return; var k=b.getAttribute('data-aud'); aud.setAttribute('data-on',k);
-  aud.querySelectorAll('.aud-b').forEach(function(x){ x.setAttribute('aria-selected', x===b?'true':'false'); });
-  document.querySelectorAll('.why').forEach(function(w){ w.hidden = w.getAttribute('data-show')!==k; }); });
 // request: opens the visitor's email app with the request written out
 var f=document.getElementById('planForm');
 f.addEventListener('submit',function(e){ e.preventDefault(); var ok=true;
