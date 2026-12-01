@@ -2127,3 +2127,28 @@ a.am-prog:active{background:rgba(232,119,34,.18)}
 .nav-in>.acct-nav .acct-skel{width:98px}
 /* the wordmark keeps its final width while the display font loads, so nothing beside it moves */
 @media (min-width:901px){.nav-in>.brand{flex:none}.nav-in .brand-txt{width:183px}}
+
+/* hero buttons: the arrow slides out to the right and springs back in from the left */
+.hero-cta .btn{transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .25s,border-color .25s,box-shadow .35s}
+.hero-cta .btn:hover{transform:translateY(-2px) scale(1.025)}
+.hero-cta .btn:active{transform:scale(.97);transition-duration:.15s}
+.hero-cta .btn svg{overflow:hidden;transition:none}
+.hero-cta .btn:hover svg{transform:none}
+.hero-cta .btn svg use{transform-box:fill-box}
+.hero-cta .btn:hover svg use{animation:ctaArrow .75s cubic-bezier(.3,0,.2,1) both}
+@keyframes ctaArrow{
+  0%{transform:translateX(0);opacity:1}
+  30%{transform:translateX(140%);opacity:0;animation-timing-function:step-end}
+  31%{transform:translateX(-140%);opacity:0;animation-timing-function:cubic-bezier(.34,1.7,.5,1)}
+  100%{transform:translateX(0);opacity:1}
+}
+@media (prefers-reduced-motion:reduce){.hero-cta .btn:hover svg use{animation:none}.hero-cta .btn,.hero-cta .btn:hover{transform:none}}
+/* facility facts: four equal squares */
+@media (min-width:901px){
+  .intro-grid .facts{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;width:100%;max-width:520px;justify-self:end}
+  .intro-grid .fact{aspect-ratio:1/1;align-content:center;padding:26px}
+  .intro-grid .fact{padding:24px 22px}
+  .intro-grid .fact b{font-size:clamp(20px,1.75vw,27px);white-space:nowrap}
+}
+/* Lean House step numbers: optically centred */
+.step-chip b{line-height:1;padding:1px 0 0 .5px;box-sizing:border-box}
