@@ -37,7 +37,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=343d3d3b">
+<link rel="stylesheet" href="styles.css?v=773580af">
 
 <script src="i18n.js?v=d27ca406" defer></script>
 <script src="feedback.js?v=4b0bf6d6" defer></script>
@@ -764,7 +764,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
       <a href="#lab">Explore the Lab</a><a href="#lean-house">Lean House</a><a href="modules">Modules</a><a href="#project">About</a><a href="testimonials">Testimonials</a><a href="#contact">Contact</a><a href="#install" class="fl-inst" data-install><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M12 7.5v6M9.3 10.8L12 13.5l2.7-2.7M8.5 20.5h7"/></svg>Install the app</a><button type="button" class="fl-reset" data-reset-progress hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5v4h4"/></svg>Reset my progress</button>
     </div>
   </div>
-  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 2, 2026 · Revision 239</p></div>
+  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 2, 2026 · Revision 240</p></div>
 </footer>
 
 <dialog class="bdlg" id="bioDlg" aria-labelledby="bdlg-h">
@@ -1381,11 +1381,11 @@ var nav = document.getElementById('nav');
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('is-off',!e.isIntersecting); }); },{rootMargin:'150px 0px'});
   document.querySelectorAll('main>section, body>section, .grid-run>section, #lab .plan, footer').forEach(function(el){ io.observe(el); });
 })();
-/* power: after a minute with no mouse, touch, scroll or keys, everything that loops takes a rest; any input wakes it */
+/* power: after two minutes with no mouse, touch, scroll or keys, everything that loops takes a rest; any input wakes it */
 (function(){
-  var IDLE=60000, tm=0, root=document.documentElement;
+  var IDLE=120000, tm=0, root=document.documentElement;
   function sleep(){ window.TM_IDLE=true; root.classList.add('tm-idle');
-    document.querySelectorAll('svg').forEach(function(s){ if(s.closest('.plan')) return; if(s.pauseAnimations&&s.animationsPaused&&!s.animationsPaused()){ s.pauseAnimations(); s.__idle=1; } });
+    document.querySelectorAll('svg').forEach(function(s){ if(s.pauseAnimations&&s.animationsPaused&&!s.animationsPaused()){ s.pauseAnimations(); s.__idle=1; } });
     document.querySelectorAll('video').forEach(function(v){ if(!v.paused){ v.pause(); v.__idle=1; } }); }
   function wake(){ clearTimeout(tm); tm=setTimeout(sleep,IDLE); if(!window.TM_IDLE) return;
     window.TM_IDLE=false; root.classList.remove('tm-idle');
@@ -1858,7 +1858,7 @@ if('IntersectionObserver' in window && !reduce){
     if(shuttle){ var sy=REST; for(var h=0;h<hops.length;h++){ if(g>=hops[h].t){ var py=h?hops[h-1].y:REST; sy=g<hops[h].t+MOVE?py+(hops[h].y-py)*ease((g-hops[h].t)/MOVE):hops[h].y; } } shuttle.setAttribute('y',sy.toFixed(1)); }
     var on={}; links.forEach(function(l){ if(g>=l.a&&g<l.b) on[l.id]=1; });
     links.forEach(function(l){ if(l.el) l.el.classList.toggle('on',!!on[l.id]); });
-    if(!visible){ raf=0; return; }   // keeps running while idle: the flow diagram is meant to be watched
+    if(window.TM_IDLE||!visible){ raf=0; return; }
     raf=requestAnimationFrame(frame);
   }
   var el0=0, paused=false, playBtn=document.getElementById('kbPlay');
