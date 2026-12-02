@@ -129,6 +129,7 @@ function tick(){
   paintW();
 }
 function startWatch(a, id, kind, audioEl){
+  var A0 = auth(); if(A0 && A0.startItem) A0.startItem(id);   // the server notes when it was opened (it counts after half its length)
   var prev = getW(id);
   W = { id: id, kind: kind, player: null, max: prev.m || 0, dur: prev.d || 0, done: isDone(id), wall: Date.now(), saved: Date.now(), timer: 0 };
   dlg.classList.add('vw-lec');

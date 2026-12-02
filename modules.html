@@ -32,13 +32,13 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=773580af">
+<link rel="stylesheet" href="styles.css?v=50e7dc91">
 <style>.back-link{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--f-label);letter-spacing:.1em;text-transform:uppercase;color:#9A460C;text-decoration:none;margin-bottom:6px}.back-link:hover{color:var(--ink)}main>.sec:first-child{padding-top:calc(var(--nav-h) + 44px)}</style>
 <link rel="stylesheet" href="flow-lesson.css?v=dd776d12">
 <script type="importmap">{"imports":{"three":"./lab3d/vendor/three.module.js","three/addons/":"./lab3d/vendor/jsm/"}}</script>
-<script src="i18n.js?v=d27ca406" defer></script>
+<script src="i18n.js?v=1b8598d2" defer></script>
 <script src="feedback.js?v=4b0bf6d6" defer></script>
-<script src="viewer.js?v=3de2fb27" defer></script>
+<script src="viewer.js?v=25e1b16d" defer></script>
 <script type="application/ld+json" id="ld-courses">{"@context":"https://schema.org","@type":"ItemList","name":"Lean Manufacturing Learning Modules","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Course","name":"Lean Manufacturing: People","description":"The People element of the Lean House, taught through 4 lectures, readings, 360° videos and lab activities from the Tiger Motors lean manufacturing lab at Auburn University.","url":"https://tigermotorslean.com/modules#mod-people","provider":{"@type":"EducationalOrganization","@id":"https://tigermotorslean.com/#org","name":"Tiger Motors Lean Education Center","url":"https://tigermotorslean.com/"},"isAccessibleForFree":true,"inLanguage":"en","hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT1H"},"offers":{"@type":"Offer","price":0,"priceCurrency":"USD","category":"Free"}}},{"@type":"ListItem","position":2,"item":{"@type":"Course","name":"Lean Manufacturing: Standardization","description":"The Standardization element of the Lean House, taught through 4 lectures, readings, 360° videos and lab activities from the Tiger Motors lean manufacturing lab at Auburn University.","url":"https://tigermotorslean.com/modules#mod-std","provider":{"@type":"EducationalOrganization","@id":"https://tigermotorslean.com/#org","name":"Tiger Motors Lean Education Center","url":"https://tigermotorslean.com/"},"isAccessibleForFree":true,"inLanguage":"en","hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT1H"},"offers":{"@type":"Offer","price":0,"priceCurrency":"USD","category":"Free"}}},{"@type":"ListItem","position":3,"item":{"@type":"Course","name":"Lean Manufacturing: Jidoka","description":"The Jidoka element of the Lean House, taught through 2 lectures, readings, 360° videos and lab activities from the Tiger Motors lean manufacturing lab at Auburn University.","url":"https://tigermotorslean.com/modules#mod-jidoka","provider":{"@type":"EducationalOrganization","@id":"https://tigermotorslean.com/#org","name":"Tiger Motors Lean Education Center","url":"https://tigermotorslean.com/"},"isAccessibleForFree":true,"inLanguage":"en","hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT1H"},"offers":{"@type":"Offer","price":0,"priceCurrency":"USD","category":"Free"}}},{"@type":"ListItem","position":4,"item":{"@type":"Course","name":"Lean Manufacturing: Just in Time","description":"The Just in Time element of the Lean House, taught through 9 lectures, readings, 360° videos and lab activities from the Tiger Motors lean manufacturing lab at Auburn University.","url":"https://tigermotorslean.com/modules#mod-jit","provider":{"@type":"EducationalOrganization","@id":"https://tigermotorslean.com/#org","name":"Tiger Motors Lean Education Center","url":"https://tigermotorslean.com/"},"isAccessibleForFree":true,"inLanguage":"en","hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT1H"},"offers":{"@type":"Offer","price":0,"priceCurrency":"USD","category":"Free"}}},{"@type":"ListItem","position":5,"item":{"@type":"Course","name":"Lean Manufacturing: Continuous Improvement","description":"The Continuous Improvement element of the Lean House, taught through 5 lectures, readings, 360° videos and lab activities from the Tiger Motors lean manufacturing lab at Auburn University.","url":"https://tigermotorslean.com/modules#mod-ci","provider":{"@type":"EducationalOrganization","@id":"https://tigermotorslean.com/#org","name":"Tiger Motors Lean Education Center","url":"https://tigermotorslean.com/"},"isAccessibleForFree":true,"inLanguage":"en","hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT1H"},"offers":{"@type":"Offer","price":0,"priceCurrency":"USD","category":"Free"}}}]}</script>
 </head>
 <body>
@@ -144,10 +144,10 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
       <a href="/#lab">Explore the Lab</a><a href="/#lean-house">Lean House</a><a href="modules">Modules</a><a href="/#project">About</a><a href="testimonials">Testimonials</a><a href="/#contact">Contact</a>
     </div>
   </div>
-  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 2, 2026 · Revision 240</p></div>
+  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 2, 2026 · Revision 241</p></div>
 </footer>
 <div class="toast" id="toast" role="status"><i></i><span>Opening 360° experience</span></div>
-<script src="modules-data.js?v=390e4c40"></script>
+<script src="modules-data.js?v=5b49a574"></script>
 <script>
 (function(){
 "use strict";
@@ -218,6 +218,10 @@ lib.innerHTML = LIB_ORDER.map(function(k){
   var extra = m.items.filter(function(it){return !it.step;});
   var total = stepped.length;
   var cards = stepped.map(function(it){return card(it,total);}).concat(extra.map(function(it){return card(it,total);}));
+  // Module 1 starts with the Lean House quick tour, tracked like the resources
+  if(m.intro) cards.unshift('<article class="rc rc-intro" data-type="tour" data-item="'+esc(m.intro.id)+'"><div class="rc-top"><span class="badge t-tour">'+icon('eye')+'Quick tour</span><span class="rc-step">Start here</span></div>'+
+    '<div><h4>'+esc(m.intro.title)+'</h4><p>'+esc(m.intro.src)+'</p><p class="tour-note" data-tour-note>Tracked · counts toward your certificate</p></div>'+
+    '<a class="rc-act" data-item="'+esc(m.intro.id)+'" href="'+esc(m.intro.url)+'">Start the tour'+icon('arrow')+'</a></article>');
   if(m.empty) Object.keys(m.empty).forEach(function(v){cards.push(noneCard(m.empty[v], v));});
   if(m.quiz) cards.push('<article class="rc rc-quiz" data-type="quiz" data-quiz="'+k+'"></article>');   // filled in by quiz.js
   var vis = k==='jit'?'<div class="jit-flow" data-flow-lesson data-open></div>':PLAYS[k]?'<div class="play" data-play="'+k+'"></div>':k==='sqdcm'?sqdcmBand():k==='ci'?ciWastes():'';
@@ -333,8 +337,8 @@ if(location.hash && /^#mod-/.test(location.hash)){
 <script src="modules-play.js?v=4f6a4b24"></script>
 <script type="module" src="flow-lesson.js?v=53c945b6"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="auth.js?v=8d89d8a6"></script>
-<script src="quiz.js?v=a0a8dd9b"></script>
+<script src="auth.js?v=1400963f"></script>
+<script src="quiz.js?v=bf855d11"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7c29d6c7d06f4afba228776982c5e17a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

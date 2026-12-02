@@ -37,12 +37,12 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=773580af">
+<link rel="stylesheet" href="styles.css?v=50e7dc91">
 
-<script src="i18n.js?v=d27ca406" defer></script>
+<script src="i18n.js?v=1b8598d2" defer></script>
 <script src="feedback.js?v=4b0bf6d6" defer></script>
 <script src="install.js?v=cb9719a8" defer></script>
-<script src="viewer.js?v=3de2fb27" defer></script>
+<script src="viewer.js?v=25e1b16d" defer></script>
 </head>
 <body>
 <script>try{var m=localStorage.getItem('tm-mode');if(m==='light')document.documentElement.setAttribute('data-mode','light');}catch(e){}</script>
@@ -764,7 +764,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
       <a href="#lab">Explore the Lab</a><a href="#lean-house">Lean House</a><a href="modules">Modules</a><a href="#project">About</a><a href="testimonials">Testimonials</a><a href="#contact">Contact</a><a href="#install" class="fl-inst" data-install><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M12 7.5v6M9.3 10.8L12 13.5l2.7-2.7M8.5 20.5h7"/></svg>Install the app</a><button type="button" class="fl-reset" data-reset-progress hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5v4h4"/></svg>Reset my progress</button>
     </div>
   </div>
-  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 2, 2026 · Revision 240</p></div>
+  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 2, 2026 · Revision 241</p></div>
 </footer>
 
 <dialog class="bdlg" id="bioDlg" aria-labelledby="bdlg-h">
@@ -779,7 +779,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
 <div class="toast" id="toast" role="status"><i></i><span>Opening 360° experience</span></div>
 
 <script src="news-data.js?v=0"></script>
-<script src="modules-data.js?v=390e4c40"></script>
+<script src="modules-data.js?v=5b49a574"></script>
 <script>
 (function(){
 "use strict";
@@ -834,6 +834,9 @@ function renderPanel(k){
   var idx = SEQ.indexOf(k);
   var kicker = idx>=0 ? 'Module '+(+m.n)+' of 5 · '+m.role : m.role;
   var h = '<div class="p-head"><span class="p-kicker">'+esc(kicker)+'</span><h3>'+esc(m.name)+'</h3><p>'+esc(countsText(m))+'</p></div><div class="p-groups">';
+  // Module 1 starts with the Lean House quick tour, a tracked element like the resources below it
+  if(m.intro) h += '<div class="p-group p-intro"><div class="p-verb"><b>START HERE</b></div><div class="p-list"><a class="mini" data-item="'+esc(m.intro.id)+'" data-tour href="#lean-house">'+
+    '<span class="ic">'+icon('eye')+'</span><span><b>'+esc(m.intro.title)+'</b><small class="tour-note" data-tour-note>Tracked · counts toward your certificate</small></span>'+icon('arrow','go')+'</a></div></div>';
   if(m.seq){
     var ord = m.items.filter(function(it){return it.step;}).sort(function(a,b){return a.step-b.step;}).concat(m.items.filter(function(it){return !it.step;}));
     h += '<div class="p-group"><div class="p-verb"><b>SEQUENCE</b></div><div class="p-list">'+ord.map(mini).join('')+'</div></div>';
@@ -1641,6 +1644,7 @@ if('IntersectionObserver' in window && !reduce){
   // finishing the tour lands on People, the first module, with the refresher typing itself in under the house
   function next(){ if(!STEPS[idx].last){ go(idx+1); return; }
     var firstTime=!toured(); markDone(); close();
+    if(window.TMAuth&&TMAuth.markDone) TMAuth.markDone(TMAuth.tourId);   // the tour is a tracked element of Module 1
     var p=document.querySelector(Z('people')); if(p) p.dispatchEvent(new MouseEvent('click',{bubbles:true}));
     var h=document.getElementById('lean-house'); if(h) h.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});
     if(firstTime) typeRefresh();   // types itself in only the first time the tour is finished; after that it just sits there
@@ -1662,6 +1666,7 @@ if('IntersectionObserver' in window && !reduce){
   function onResize(){ if(!openT) return; clearTimeout(rzT); rzT=setTimeout(function(){place(false);},120); }
   function open(welcome){
     if(openT) return; openT=true; opener=document.activeElement; idx=0; moves=0; document.documentElement.classList.add('tour-on'); sync();
+    if(window.TMAuth&&TMAuth.startItem) TMAuth.startItem(TMAuth.tourId);
     STEPS[0] = welcome===true ? WELCOME : HELLO;
     if(!layer) build();
     layer.style.display=''; spot.style.display=''; card.style.display=''; card.classList.remove('keys-still');
@@ -1679,6 +1684,8 @@ if('IntersectionObserver' in window && !reduce){
     if(opener&&opener.focus) opener.focus({preventScroll:true});
   }
   document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-tour]'); if(b){ e.preventDefault(); open(false); } });
+  // the quick tour card on the learning modules page links here with ?tour=1
+  if(/[?&]tour=1\b/.test(location.search)){ try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} setTimeout(function(){ open(false); },600); }
 
   // The Lean House tour is required once before the training opens: until a visitor finishes it, the materials box beside
   // the house is covered by a lock that starts the tour. Learners who already have progress on their account skip the lock.
@@ -1947,8 +1954,8 @@ if('IntersectionObserver' in window && !reduce){
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="auth.js?v=8d89d8a6"></script>
-<script src="quiz.js?v=a0a8dd9b"></script>
+<script src="auth.js?v=1400963f"></script>
+<script src="quiz.js?v=bf855d11"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7c29d6c7d06f4afba228776982c5e17a"}'></script><!-- End Cloudflare Web Analytics -->
 <script>
 /* dialogs open from where they were clicked: the open animation scales from that point */

@@ -3,7 +3,9 @@
    locked and greyed out until every resource of the module is done, then "Take the quiz". Questions come one at a
    time with the explanation (and an optional list, q.l) after each answer. Passing (module.quiz.pass correct answers) marks the quiz done
    through auth.js like any other resource, so it counts toward the module and the certificate. The best score is
-   kept on this device and, when signed in, in the account. */
+   kept on this device and, when signed in, in the account.
+   The answer key is on the server: each answer is checked with check_answer, and a signed-in learner's attempt is graded
+   and stored by submit_quiz. Signed out, the answers are kept on this device and graded when an account is created. */
 (function(){
 'use strict';
 var TM = window.TM; if(!TM || !TM.BYK) return;
@@ -96,7 +98,7 @@ function build(){
 function open(k, opener){
   var m = TM.BYK[k]; if(!m || !m.quiz) return;
   if(!dlg) build();
-  run = { k: k, m: m, qz: m.quiz, i: 0, score: 0, answered: false, opener: opener };
+  run = { k: k, m: m, qz: m.quiz, i: 0, score: 0, answers: [], answered: false, opener: opener };
   dlg.querySelector('.qz-k').textContent = 'Module ' + (+m.n) + ' quiz · ' + m.name;
   question();
   document.documentElement.classList.add('qz-open');
@@ -114,12 +116,32 @@ function question(){
   var f = dlg.querySelector('.qz-o'); if(f) setTimeout(function(){ f.focus({ preventScroll: true }); }, 30);
 }
 function answer(j){
-  if(run.answered) return;
+  if(run.answered || run.checking) return;
+  // the server holds the answer key: it says whether the choice is right and which option is correct
+  var A = auth(), sb = A && A.client, r0 = run, i0 = run.i;
+  if(!sb){ checkFail(); return; }
+  run.checking = true;
+  dlg.querySelectorAll('.qz-o').forEach(function(b, n){ b.disabled = true; if(n === j) b.classList.add('wait'); });
+  sb.rpc('check_answer', { p_quiz_id: run.qz.id, p_index: run.i, p_choice: j }).then(function(r){
+    if(run !== r0 || run.i !== i0) return;
+    run.checking = false;
+    if(r.error || !r.data){ checkFail(); return; }
+    show(j, r.data.answer);
+  }, function(){ if(run === r0){ run.checking = false; checkFail(); } });
+}
+function checkFail(){
+  dlg.querySelectorAll('.qz-o').forEach(function(b){ b.disabled = false; b.classList.remove('wait'); });
+  var fb = dlg.querySelector('.qz-fb');
+  fb.innerHTML = '<p class="qz-v bad"><b>We could not check your answer.</b></p><p class="qz-e">Check your internet connection and choose your answer again.</p>';
+  fb.hidden = false;
+}
+function show(j, a){
   run.answered = true;
-  var q = run.qz.q[run.i], ok = j === q.a; if(ok) run.score++;
+  var q = run.qz.q[run.i], ok = j === a; if(ok) run.score++;
+  run.answers[run.i] = j;
   dlg.querySelectorAll('.qz-o').forEach(function(b, n){
-    b.disabled = true;
-    if(n === q.a) b.classList.add('ok'); else if(n === j) b.classList.add('bad'); else b.classList.add('dim');
+    b.disabled = true; b.classList.remove('wait');
+    if(n === a) b.classList.add('ok'); else if(n === j) b.classList.add('bad'); else b.classList.add('dim');
     if(n === j) b.setAttribute('aria-pressed', 'true');
   });
   setProg(run.i + 1);
@@ -136,13 +158,28 @@ function explList(q){
   return '<' + tag + ' class="qz-l">' + q.l.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</' + tag + '>';
 }
 function result(){
-  var qz = run.qz, total = qz.q.length, pass = run.score >= qz.pass;
-  saveBest(qz.id, run.score);
-  if(pass && window.TMAuth) TMAuth.markDone(qz.id);
+  var qz = run.qz, total = qz.q.length, A = auth(), r0 = run;
   setProg(total);
-  body('<div class="qz-res ' + (pass ? 'ok' : 'bad') + '"><div class="qz-score"><b>' + run.score + '/' + total + '</b></div>' +
+  if(A && A.state.user && A.submitQuiz){
+    // signed in: the server grades the whole attempt, stores it, and issues the certificate when everything is done
+    body('<div class="qz-res"><p class="qz-wait">Saving your result…</p></div>');
+    A.submitQuiz(qz.id, run.answers.slice()).then(function(d){ if(run === r0) outcome(d.score, d.passed); },
+      function(e){ if(run !== r0) return;
+        body('<div class="qz-res bad"><h3>We could not save your result</h3><p>' + esc((e && e.message) || 'Please check your connection.') + '</p>' +
+          '<div class="qz-row"><button type="button" class="btn btn-primary" data-resubmit><span>Try again</span></button></div></div>'); });
+    return;
+  }
+  // signed out: the answers stay on this device and are graded again by the server when an account is created
+  var pass = run.score >= qz.pass;
+  if(pass && A && A.quizPassedLocal) A.quizPassedLocal(qz.id, run.answers.slice());
+  outcome(run.score, pass);
+}
+function outcome(score, pass){
+  var qz = run.qz, total = qz.q.length;
+  saveBest(qz.id, score);
+  body('<div class="qz-res ' + (pass ? 'ok' : 'bad') + '"><div class="qz-score"><b>' + score + '/' + total + '</b></div>' +
     '<h3>' + (pass ? 'You passed!' : 'Not passed yet') + '</h3>' +
-    '<p>You scored ' + run.score + ' out of ' + total + '.</p>' +
+    '<p>You scored ' + score + ' out of ' + total + '.</p>' +
     '<p>' + (pass ? 'This module now counts as complete.' : 'You need at least ' + qz.pass + ' of ' + total + ' to pass. Read the explanations and try again as many times as you like.') + '</p>' +
     '<div class="qz-row"><button type="button" class="btn ' + (pass ? 'btn-ghost' : 'btn-primary') + '" data-again><span>' + (pass ? 'Retake quiz' : 'Try again') + '</span></button>' +
     '<button type="button" class="btn ' + (pass ? 'btn-primary' : 'btn-ghost') + '" data-done><span>Close</span></button></div></div>');
@@ -153,7 +190,8 @@ function body(html){ var b = dlg.querySelector('.qz-body'); b.innerHTML = html; 
 function onBody(e){
   var o = e.target.closest('.qz-o'); if(o){ answer(+o.getAttribute('data-o')); return; }
   if(e.target.closest('[data-next]')){ if(run.i < run.qz.q.length - 1){ run.i++; question(); } else result(); return; }
-  if(e.target.closest('[data-again]')){ run.i = 0; run.score = 0; question(); return; }
+  if(e.target.closest('[data-again]')){ run.i = 0; run.score = 0; run.answers = []; question(); return; }
+  if(e.target.closest('[data-resubmit]')){ result(); return; }
   if(e.target.closest('[data-done]')) dlg.close();
 }
 

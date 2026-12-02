@@ -2175,3 +2175,14 @@ a.am-prog:active{background:rgba(232,119,34,.18)}
 .pt-why-btn:hover svg{transform:translateX(4px)}
 .partners-head{align-items:flex-start}
 
+
+/* Lean House quick tour: the first, tracked element of Module 1 */
+.badge.t-tour{background:rgba(232,119,34,.13);color:#9A460C}
+.tour-note{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--f-label,inherit);letter-spacing:.02em;color:#1E6B3A}
+.tour-note:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.tour-note.opt{color:var(--text-3,#5A6676)}
+.rc-intro .tour-note{margin-top:6px}
+.mini .tour-note{display:flex}
+/* quiz answers are checked by the server: a short wait state on the chosen option */
+.qz-o.wait{opacity:.75;cursor:progress;border-color:rgba(232,119,34,.6)}
+.qz-wait{font:500 16px "IBM Plex Sans",system-ui,sans-serif;color:#C9D6E4;text-align:center;padding:24px 0}

@@ -19,13 +19,18 @@ try {
 var ON = CFG.enabled || PREVIEW || window.TM_ACCOUNTS_FORCE === true;
 
 var TM = window.TM || {};
-var REQUIRED = TM.REQUIRED || [];
+var BASE_REQUIRED = TM.REQUIRED || [];
+var TOUR_ID = 'intro.tour.lean-house';
 var LOCAL_KEY = 'tm-progress-local';
+// Progress is written only by the server's functions (start_item, complete_item, submit_quiz, claim_local_progress).
+// An item counts once a minimum time has passed since it was opened; signed out, this device keeps the same rules.
+var STARTS_KEY = 'tm-progress-starts', PENDING_KEY = 'tm-progress-pending', QANS_KEY = 'tm-quiz-answers';
+var MIN_LOCAL = { reading: 120, lab: 300, video360: 120, immersive: 120, tour: 30, lecture: 0, podcast: 0 };
 var sb = (window.supabase && window.supabase.createClient)
   ? window.supabase.createClient(CFG.url, CFG.key, { auth: { flowType: 'implicit', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } })
   : null;
 
-var state = { ready: false, user: null, profile: null, done: {}, cert: null, watch: {} };
+var state = { ready: false, user: null, profile: null, done: {}, cert: null, watch: {}, req: null, min: {} };
 var listeners = [];
 var lastUid = undefined;
 
@@ -57,14 +62,22 @@ function saveLocal(o){ try { localStorage.setItem(LOCAL_KEY, JSON.stringify(o));
 function firstName(){ return (state.profile && state.profile.first_name) || ''; }
 function redirectUrl(){ return location.origin + location.pathname; }
 
+// the items this learner needs: from the server when signed in (the tour only for newer accounts), else the full list
+function required(){ return (state.user && state.req) ? state.req : [TOUR_ID].concat(BASE_REQUIRED); }
+function isRequired(id){ return required().indexOf(id) > -1; }
+function moduleOf(id){
+  if(id === TOUR_ID) return 'people';
+  var k = ''; (TM.SEQ || []).forEach(function(m){ var x = TM.BYK[m];
+    if((x.quiz && x.quiz.id === id) || (x.items || []).some(function(it){ return it.id === id; })) k = m; });
+  return k;
+}
 function stats(){
-  var done = REQUIRED.filter(function(id){ return state.done[id]; }).length, total = REQUIRED.length;
+  var req = required(), done = req.filter(function(id){ return state.done[id]; }).length, total = req.length;
   return { done: done, total: total, pct: total ? Math.round(done * 100 / total) : 0 };
 }
 function moduleStats(k){
   var m = TM.BYK && TM.BYK[k]; if(!m) return { done: 0, total: 0, pct: 0 };
-  var ids = (m.items || []).filter(function(it){ return it.url && it.id && !it.optional; }).map(function(it){ return it.id; });
-  if(m.quiz) ids.push(m.quiz.id);   // the module quiz counts once it is passed
+  var ids = required().filter(function(id){ return moduleOf(id) === k; });   // resources, the tour (Module 1) and the quiz
   var done = ids.filter(function(id){ return state.done[id]; }).length;
   return { done: done, total: ids.length, pct: ids.length ? Math.round(done * 100 / ids.length) : 0 };
 }
@@ -80,6 +93,7 @@ function since(){
 function catalog(){
   var out = [];
   (TM.SEQ || []).forEach(function(k){ var m = TM.BYK[k];
+    if(m.intro && isRequired(m.intro.id)) out.push({ k: k, id: m.intro.id, t: m.intro.title, added: '' });
     (m.items || []).forEach(function(it){ if(it.url && it.id && !it.optional) out.push({ k: k, id: it.id, t: it.short || it.title, added: it.added || '' }); });
     if(m.quiz) out.push({ k: k, id: m.quiz.id, t: 'Quiz', quiz: true, added: m.quiz.added || '' });
   });
@@ -117,23 +131,121 @@ function catchupHTML(){
 }
 
 /* ---------- progress ---------- */
+// Signed in, the server is the record: progress rows can only be written by its functions, which check that the item
+// exists and that its minimum time has passed since it was opened, grade quizzes, and issue the certificate.
+function lsGet(k){ try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch(e){ return {}; } }
+function lsSet(k, o){ try { localStorage.setItem(k, JSON.stringify(o)); } catch(e){} }
 async function loadRemote(){
   var r = await sb.from('progress').select('item_id,done_at');
   if(r.error) throw r.error;
-  var d = {}; r.data.forEach(function(x){ d[x.item_id] = x.done_at; }); return d;
+  var d = {}; r.data.forEach(function(x){ d[x.item_id] = x.done_at; });
+  // the learner's own required list, minimum times, quiz results and certificate
+  var c = await sb.rpc('my_course');
+  if(!c.error && c.data){
+    state.req = []; state.min = {};
+    (c.data.items || []).forEach(function(it){
+      state.req.push(it.id); state.min[it.id] = it.min_seconds;
+      if(it.kind === 'quiz' && !it.done) delete d[it.id];
+    });
+    if(c.data.certificate) state.cert = c.data.certificate;
+  }
+  return d;
 }
+// what was completed on this device before signing in is copied into the account; the server checks each item
 async function mergeLocal(){
-  var loc = loadLocal(), ids = Object.keys(loc).filter(function(k){ return !state.done[k]; });
+  var loc = loadLocal(), starts = lsGet(STARTS_KEY), qa = lsGet(QANS_KEY);
+  var ids = Object.keys(loc).filter(function(k){ return !state.done[k]; });
   if(!ids.length){ saveLocal({}); return; }
-  var r = await sb.from('progress').upsert(ids.map(function(id){ return { item_id: id, done_at: loc[id] }; }), { onConflict: 'user_id,item_id', ignoreDuplicates: true });
-  if(!r.error){ ids.forEach(function(id){ state.done[id] = loc[id]; }); saveLocal({}); }
+  var items = ids.slice(0, 60).map(function(id){
+    var o = { id: id, done_at: loc[id] };
+    if(starts[id]) o.started_at = starts[id];
+    if(qa[id] && qa[id].answers) o.answers = qa[id].answers;
+    return o;
+  });
+  var r = await sb.rpc('claim_local_progress', { p_items: items });
+  if(r.error){ console.warn('copy progress', r.error.message); return; }   // kept on this device; tried again at the next sign-in
+  state.done = await loadRemote();
+  saveLocal({}); lsSet(QANS_KEY, {});
+  var n = (r.data && r.data.copied || []).length;
+  if(n) toast(n === 1 ? '1 item you completed on this device was added to your account.' : n + ' items you completed on this device were added to your account.');
+  if(r.data && r.data.certificate) issued(r.data.certificate);
 }
+function itemKind(id){ if(id === TOUR_ID) return 'tour'; return itemType(id) || (/\.quiz$/.test(id) ? 'quiz' : ''); }
+function minFor(id){
+  if(state.user && state.min[id] != null) return state.min[id];
+  var k = itemKind(id); return MIN_LOCAL[k] != null ? MIN_LOCAL[k] : 0;
+}
+// opening an item: the server (signed out: this device) notes the time
+function startItem(id){
+  if(!id || state.done[id] || itemKind(id) === 'quiz') return;
+  var st = lsGet(STARTS_KEY); if(!st[id]){ st[id] = new Date().toISOString(); lsSet(STARTS_KEY, st); }
+  if(state.user && sb) sb.rpc('start_item', { p_item_id: id }).then(function(r){ if(r.error) console.warn('start', r.error.message); });
+}
+// readings, labs and 360 videos have no player to follow: they count by themselves once their minimum time has passed
+var timers = {};
+function startTimed(id){
+  if(!id || state.done[id]) return;
+  startItem(id);
+  var p = lsGet(PENDING_KEY); p[id] = 1; lsSet(PENDING_KEY, p);
+  var sec = minFor(id);
+  schedule(id, sec);
+  if(sec >= 60){ var m = Math.round(sec / 60); toast(m === 1 ? 'This counts toward your progress after 1 minute.' : 'This counts toward your progress after ' + m + ' minutes.'); }
+}
+function schedule(id, sec){ clearTimeout(timers[id]); timers[id] = setTimeout(function(){ markDone(id); }, Math.max(0, sec) * 1000 + 800); }
+function localWait(id){
+  var st = lsGet(STARTS_KEY)[id]; if(!st) return 0;
+  return Math.ceil(minFor(id) - (Date.now() - Date.parse(st)) / 1000);
+}
+// finishing an item (a lecture played to the end, the tour, or a timed resource): the server decides if it counts yet
 function markDone(id){
   if(!id || state.done[id]) return;
-  var t = new Date().toISOString(); state.done[id] = t;
-  if(state.user && sb){ sb.from('progress').insert({ item_id: id }).then(function(r){ if(r.error && r.error.code !== '23505') console.warn('progress', r.error.message); }); }
-  else { var l = loadLocal(); l[id] = t; saveLocal(l); }
+  if(state.user && sb){
+    sb.rpc('complete_item', { p_item_id: id }).then(function(r){
+      if(r.error){
+        if(/not started/.test(r.error.message || '')){ startItem(id); schedule(id, minFor(id)); }
+        else console.warn('progress', r.error.message);
+        return;
+      }
+      var d = r.data || {};
+      if(!d.done){ schedule(id, d.wait_seconds || 30); return; }
+      finished(id);
+      if(d.certificate) issued(d.certificate);
+    });
+    return;
+  }
+  var w = localWait(id);
+  if(w > 0){ schedule(id, w); return; }
+  var l = loadLocal(); l[id] = new Date().toISOString(); saveLocal(l);
+  finished(id);
+}
+function finished(id){
+  state.done[id] = state.done[id] || new Date().toISOString();
+  var p = lsGet(PENDING_KEY); if(p[id]){ delete p[id]; lsSet(PENDING_KEY, p); }
+  clearTimeout(timers[id]);
   emit();
+}
+// items opened earlier that are still waiting for their minimum time (after a reload, or on coming back to the tab)
+function resumePending(){
+  var p = lsGet(PENDING_KEY);
+  Object.keys(p).forEach(function(id){ if(state.done[id]) delete p[id]; else schedule(id, state.user ? 0 : Math.max(0, localWait(id))); });
+  lsSet(PENDING_KEY, p);
+}
+document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible' && state.ready) resumePending(); });
+// quizzes: graded and stored by the server when signed in
+function submitQuiz(id, answers){
+  return sb.rpc('submit_quiz', { p_quiz_id: id, p_answers: answers }).then(function(r){
+    if(r.error) throw r.error;
+    var d = r.data || {};
+    if(d.passed) finished(id);
+    if(d.certificate) issued(d.certificate);
+    return d;
+  });
+}
+// signed out: a pass is kept on this device with its answers, and graded again when an account is created
+function quizPassedLocal(id, answers){
+  var q = lsGet(QANS_KEY), t = new Date().toISOString(); q[id] = { answers: answers, done_at: t }; lsSet(QANS_KEY, q);
+  var l = loadLocal(); l[id] = t; saveLocal(l);
+  finished(id);
 }
 function unmark(id){
   if(!id || !state.done[id]) return;
@@ -190,14 +302,15 @@ async function onSession(session){
       await mergeLocal();
       state.watch = await loadWatchRemote();
       await mergeWatch();
-      if(CFG.certificates){ var c = await sb.from('certificates').select('*').eq('kind', 'lean-house').maybeSingle(); state.cert = c.data || null; }
+      if(CFG.certificates && !state.cert){ var c = await sb.from('certificates').select('*').eq('kind', 'lean-house').maybeSingle(); state.cert = c.data || null; }
     } catch(e){ console.warn('account load', e); }
     if(cameFromLink){ cameFromLink = false; toast('Welcome' + (firstName() ? ', ' + firstName() : '') + '! You are signed in, and your progress is saved to your account.'); }
   } else {
-    state.profile = null; state.cert = null; state.done = loadLocal(); state.watch = loadWatchLocal();
+    state.profile = null; state.cert = null; state.req = null; state.min = {}; state.done = loadLocal(); state.watch = loadWatchLocal();
   }
   state.ready = true;
   emit();
+  resumePending();
 }
 if(sb){
   sb.auth.onAuthStateChange(function(ev, session){ setTimeout(function(){ onSession(session); }, 0); });
@@ -211,14 +324,90 @@ if(/access_token=|error_code=|error=access_denied/.test(hash)){
 async function signOut(){ if(sb) await sb.auth.signOut(); toast('You are signed out. Sign in again any time with your email.'); }
 
 /* ---------- certificate ---------- */
+// The server issues the certificate by itself the moment the last item is complete (and emails the PDF).
+// "Get my certificate" only opens a certificate that already exists.
 async function getCertificate(){
   if(!CFG.certificates || !state.user) return;
-  if(!state.cert){
-    var r = await sb.rpc('issue_certificate', { p_required: REQUIRED });
-    if(r.error){ toast('We could not issue the certificate yet: ' + r.error.message); return; }
-    state.cert = r.data;
-  }
+  if(!state.cert){ var c = await sb.rpc('my_course'); if(!c.error && c.data && c.data.certificate) state.cert = c.data.certificate; }
+  if(!state.cert){ toast('Your certificate is issued automatically as soon as every item is complete.'); return; }
   location.href = 'certificate?id=' + encodeURIComponent(state.cert.id);
+}
+function issued(cert){
+  if(!cert || !cert.id) return;
+  state.cert = cert; emit();
+  if(CFG.certificates) showCertificate(cert);
+}
+var CERT_CSS = '' +
+'.cert-dlg{border:0;padding:16px;background:transparent;max-width:min(680px,100vw);width:100%;color:#0C1B2E;overflow:visible}' +
+'.cert-dlg::backdrop{background:rgba(8,16,28,.66);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}' +
+'.cd-in{position:relative;border-radius:28px;padding:clamp(22px,4vw,34px);background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(244,247,250,.93));' +
+  '-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);border:1px solid rgba(255,255,255,.7);' +
+  'box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(12,27,46,.06),0 40px 90px -30px rgba(0,0,0,.65);max-height:calc(100svh - 32px);overflow:auto;' +
+  'animation:cdIn .62s cubic-bezier(.2,1.25,.35,1) both}' +
+'.cd-x{position:absolute;right:14px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(12,27,46,.07);color:#0C1B2E;font-size:22px;line-height:1;cursor:pointer}' +
+'.cd-k{display:inline-flex;align-items:center;gap:8px;font:600 12px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#9A460C;margin:0}' +
+'.cd-k i{width:8px;height:8px;border-radius:50%;background:#E8611F;box-shadow:0 0 0 0 rgba(232,97,31,.5);animation:cdDot 1.8s ease-out infinite}' +
+'.cd-in h3{font:800 clamp(24px,3.4vw,32px)/1.15 Archivo,system-ui,sans-serif;font-stretch:108%;margin:8px 0 6px}' +
+'.cd-p{font:400 15px/1.55 "IBM Plex Sans",system-ui,sans-serif;color:#26313F;margin:0 0 18px}' +
+'.cd-cert{position:relative;background:#fff;border-radius:6px;padding:26px 22px 18px;text-align:center;box-shadow:0 1px 0 rgba(12,27,46,.06),0 22px 44px -26px rgba(12,27,46,.55);' +
+  'outline:1.4px solid #0C1B2E;outline-offset:-9px;animation:cdCert .8s .12s cubic-bezier(.2,1.2,.35,1) both}' +
+'.cd-cert:before,.cd-cert:after{content:"";position:absolute;width:22px;height:22px;border:3px solid #E8611F;pointer-events:none}' +
+'.cd-cert:before{left:9px;top:9px;border-right:0;border-bottom:0}.cd-cert:after{right:9px;bottom:9px;border-left:0;border-top:0}' +
+'.cd-cert img{display:block;margin:0 auto;width:46px;height:46px;border-radius:50%}' +
+'.cd-t{font:700 clamp(18px,2.6vw,24px) Archivo,system-ui,sans-serif;margin:6px 0 2px}' +
+'.cd-bar{display:block;width:44px;height:2px;background:#E8611F;margin:6px auto 10px}' +
+'.cd-s{font:400 12px "IBM Plex Sans",system-ui,sans-serif;color:#5A6676;margin:0}' +
+'.cd-n{font:700 clamp(20px,3.4vw,28px)/1.2 Archivo,system-ui,sans-serif;margin:4px 0 6px;overflow-wrap:anywhere}' +
+'.cd-c{font:500 13px/1.45 "IBM Plex Sans",system-ui,sans-serif;color:#26313F;margin:0}' +
+'.cd-f{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:10px;border-top:1px solid #E2E7EC;text-align:left}' +
+'.cd-f span{font:500 12px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;color:#5A6676}.cd-f b{display:block;font:600 13px "IBM Plex Sans",system-ui,sans-serif;letter-spacing:0;color:#0C1B2E}' +
+'.cd-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}' +
+'.cd-b{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:600 14px "IBM Plex Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;' +
+  'border:1px solid rgba(12,27,46,.14);background:rgba(255,255,255,.7);color:#0C1B2E;transition:transform .25s cubic-bezier(.2,1.4,.4,1),box-shadow .25s}' +
+'.cd-b:hover{transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(12,27,46,.45)}' +
+'.cd-b.pri{background:linear-gradient(180deg,#F07A3A,#E8611F);border-color:#D4561A;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}' +
+'.cd-note{font:400 13px/1.5 "IBM Plex Sans",system-ui,sans-serif;color:#5A6676;margin:14px 0 0}' +
+'@keyframes cdIn{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}' +
+'@keyframes cdCert{from{opacity:0;transform:translateY(14px) rotate(-1.2deg) scale(.96)}to{opacity:1;transform:none}}' +
+'@keyframes cdDot{70%,100%{box-shadow:0 0 0 7px rgba(232,97,31,0)}}' +
+'@media (prefers-reduced-motion:reduce){.cd-in,.cd-cert,.cd-k i{animation:none}}' +
+'@media (max-width:520px){.cd-acts .cd-b{flex:1 1 100%;justify-content:center}}';
+var certDlg = null;
+function showCertificate(c){
+  if(!c || !c.id) return;
+  if(!document.getElementById('cert-dlg-css')){ var st = document.createElement('style'); st.id = 'cert-dlg-css'; st.textContent = CERT_CSS; document.head.appendChild(st); }
+  if(!certDlg){
+    certDlg = document.createElement('dialog'); certDlg.className = 'cert-dlg'; certDlg.setAttribute('aria-labelledby', 'cdH');
+    document.body.appendChild(certDlg);
+    certDlg.addEventListener('click', function(e){
+      if(e.target === certDlg || e.target.closest('[data-cd-close]')){ certDlg.close(); return; }
+      var cp = e.target.closest('[data-cd-copy]');
+      if(cp){ var u = cp.getAttribute('data-cd-copy');
+        (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function(){ cp.textContent = 'Link copied'; }, function(){ prompt('Copy the verification link:', u); }); }
+    });
+  }
+  var d = new Date(c.issued_at || Date.now()), date = d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  var url = location.origin + '/certificate?id=' + encodeURIComponent(c.id);
+  var li = 'https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=' + encodeURIComponent('Lean House Fundamentals: Certificate of Completion') +
+    '&organizationName=' + encodeURIComponent('Tiger Motors Lean Education Center') + '&issueYear=' + d.getFullYear() + '&issueMonth=' + (d.getMonth() + 1) +
+    '&certUrl=' + encodeURIComponent(url) + '&certId=' + encodeURIComponent(c.id);
+  var first = firstName() || String(c.full_name || '').split(' ')[0];
+  var email = state.user && state.user.email;
+  certDlg.innerHTML = '<div class="cd-in"><button type="button" class="cd-x" aria-label="Close" data-cd-close>×</button>' +
+    '<p class="cd-k"><i aria-hidden="true"></i>Certificate earned</p>' +
+    '<h3 id="cdH">' + (first ? 'Congratulations, ' + esc(first) + '!' : 'Congratulations!') + '</h3>' +
+    '<p class="cd-p">You completed every module, learning resource and quiz of the Lean House. Your certificate of completion is ready.</p>' +
+    '<div class="cd-cert" data-i18n-skip><img src="logo-circle.webp" alt="">' +
+      '<p class="cd-t">Certificate of Completion</p><span class="cd-bar" aria-hidden="true"></span>' +
+      '<p class="cd-s">This certifies that</p><p class="cd-n">' + esc(c.full_name || '') + '</p>' +
+      '<p class="cd-c">has completed <b>' + esc(c.course_title || 'Lean House Fundamentals') + '</b></p>' +
+      '<div class="cd-f"><span>ISSUED<b>' + esc(date) + '</b></span><span>VERIFICATION CODE<b>' + esc(c.id) + '</b></span></div></div>' +
+    '<div class="cd-acts"><a class="cd-b pri" href="certificate?id=' + encodeURIComponent(c.id) + '">View and download PDF</a>' +
+      '<a class="cd-b" href="' + esc(li) + '" target="_blank" rel="noopener">Add to LinkedIn</a>' +
+      '<button type="button" class="cd-b" data-cd-copy="' + esc(url) + '">Copy verification link</button></div>' +
+    (email ? '<p class="cd-note">We also emailed a PDF copy to <b>' + esc(email) + '</b>. It can take a few minutes, and sometimes lands in Spam.</p>' : '') +
+    '</div>';
+  if(!certDlg.open){ if(certDlg.showModal) certDlg.showModal(); else certDlg.setAttribute('open', ''); }
 }
 
 /* ---------- painting the page ---------- */
@@ -227,7 +416,7 @@ function emit(){ paint(); listeners.forEach(function(fn){ try { fn(state); } cat
 function paint(){
   if(!ON) return;
   document.documentElement.classList.toggle('acct-loading', !state.ready);
-  paintNav(); paintBanners(); paintChecks(); paintChips();
+  paintNav(); paintBanners(); paintChecks(); paintChips(); paintTour();
   $$('[data-reset-progress]').forEach(function(b){ b.hidden = !state.ready || !!state.user; });
 }
 // temporary reset for visitors who are not signed in: clears what this browser saved (checkmarks, lecture watch time, quiz scores)
@@ -235,7 +424,7 @@ function resetLocal(){
   if(state.user) return;
   var q = 'Reset your progress on this device? Your checkmarks, lecture watch progress and quiz scores will be cleared.';
   if(!confirm(window.TMI18n ? TMI18n.t(q) : q)) return;
-  ['tm-progress-local', 'tm-watch', 'tm-quiz-best', 'tm-house-toured'].forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
+  ['tm-progress-local', 'tm-watch', 'tm-quiz-best', 'tm-house-toured', STARTS_KEY, PENDING_KEY, QANS_KEY].forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} });
   state.done = {}; state.watch = {}; emit();
   document.dispatchEvent(new Event('tm-progress-reset'));   // the home page brings the Lean House tour prompt back, as on a first visit
   toast('Your progress was reset.');
@@ -284,7 +473,7 @@ var FEEDBACK = '<button type="button" class="ab-link" data-feedback="course">Sha
 function bannerHTML(){
   var s = stats();
   if(!state.user){
-    var local = Object.keys(state.done).filter(function(k){ return REQUIRED.indexOf(k) > -1; }).length;
+    var local = Object.keys(state.done).filter(function(k){ return isRequired(k); }).length;
     return '<div class="ab-ico" aria-hidden="true">' + ring(s.pct, 54) + '<b>' + s.pct + '%</b></div>' +
       '<div class="ab-txt"><p class="ab-k">Free account</p><h3>Create a free account to track your progress' + (CFG.certificates ? ' and earn a certificate of completion' : '') + '</h3>' +
       '<p>Every lecture, reading and lab you open is checked off automatically' + (CFG.certificates ? ', and when you complete all the Lean House modules you get a certificate of completion' : '') + '. Your progress is saved to your account, so you can pick up on any device.' +
@@ -368,7 +557,7 @@ function paintChecks(){
     if(el.matches('article.rc')){
       var tg = $('.tm-tg', el);
       if(!tg){ tg = document.createElement('button'); tg.type = 'button'; tg.className = 'tm-tg'; tg.setAttribute('data-tg', id); var top = $('.rc-top', el); if(top) top.appendChild(tg); }
-      var title = on ? 'Done. Click to mark as not done' : isLecture(id) ? (el.getAttribute('data-type') === 'podcast' ? 'Listen to the end to complete' : 'Watch to the end to complete') : 'Mark as done';
+      var title = on ? 'Done. Click to mark as not done' : isLecture(id) ? (el.getAttribute('data-type') === 'podcast' ? 'Listen to the end to complete' : 'Watch to the end to complete') : id === TOUR_ID ? 'Take the tour to complete' : 'Open it to complete';
       if(w) title = w + (heard ? '% listened' : '% watched');
       if(tg.__en !== title){ tg.__en = title; tg.title = title; tg.setAttribute('aria-label', title); }
       // a lecture or podcast part way through: the button becomes a ring that fills up, with the percentage inside
@@ -378,6 +567,15 @@ function paintChecks(){
       tg.setAttribute('aria-pressed', on ? 'true' : 'false');
       tg.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L18 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     }
+  });
+}
+// the quick tour (first element of Module 1) says whether it counts for this learner
+function paintTour(){
+  var need = isRequired(TOUR_ID);
+  $$('[data-tour-note]').forEach(function(n){
+    var t = need ? 'Tracked · counts toward your certificate' : 'Optional for your account';
+    if(n.textContent !== t) n.textContent = t;
+    n.classList.toggle('opt', !need);
   });
 }
 function itemType(id){ var t = ''; Object.keys(TM.BYK || {}).forEach(function(k){ (TM.BYK[k].items || []).forEach(function(it){ if(it.id === id) t = it.type; }); }); return t; }
@@ -453,13 +651,12 @@ function paintChips(){
 document.addEventListener('click', function(e){
   if(!ON) return;
   var a = e.target.closest('a[data-item]');
-  if(a && !isLecture(a.getAttribute('data-item'))){ markDone(a.getAttribute('data-item')); }
+  if(a){ var aid = a.getAttribute('data-item'); if(aid !== TOUR_ID && !isLecture(aid)) startTimed(aid); }   // opening a resource starts its timer
   var tg = e.target.closest('[data-tg]');
   if(tg){
     e.preventDefault(); e.stopPropagation(); var id = tg.getAttribute('data-tg');
     if(state.done[id]) unmark(id);
-    else if(isLecture(id)){ var go = tg.closest('article.rc') && $('.rc-act', tg.closest('article.rc')); if(go) go.click(); }
-    else markDone(id);
+    else { var go = tg.closest('article.rc') && $('.rc-act', tg.closest('article.rc')); if(go) go.click(); }   // open it: it counts once watched, or after its minimum time
     return;
   }
   if(e.target.closest('[data-reset-progress]')){ resetLocal(); return; }
@@ -600,7 +797,8 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 
 window.TMAuth = {
   client: sb, config: CFG, enabled: ON, state: state, stats: stats, moduleStats: moduleStats, isNew: isNew, behind: behind,
-  markDone: markDone, unmark: unmark, watchGet: watchGet, watchSet: watchSet, watchClear: watchClear, watched: watchedPct, signOut: signOut, openSignIn: function(){ openDialog('signin'); },
+  markDone: markDone, unmark: unmark, startItem: startItem, submitQuiz: submitQuiz, quizPassedLocal: quizPassedLocal,
+  required: required, showCertificate: showCertificate, tourId: TOUR_ID, watchGet: watchGet, watchSet: watchSet, watchClear: watchClear, watched: watchedPct, signOut: signOut, openSignIn: function(){ openDialog('signin'); },
   onChange: function(fn){ listeners.push(fn); if(state.ready) fn(state); }, repaint: paint
 };
 })();
