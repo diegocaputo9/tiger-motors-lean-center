@@ -2084,17 +2084,17 @@ html[data-mode="light"]{--new:#0A84FF;--new-ink:#FFFFFF;--new-glow:rgba(10,132,2
 .is-new{position:relative}
 .new-corner{position:absolute;top:-9px;right:-8px;z-index:3;pointer-events:none;animation:newIn .5s var(--ease) both,newGlow 2.8s ease-in-out .5s infinite}
 .step-chip.has-new{position:relative}
-.step-chip.has-new::after{content:"";position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:var(--new);box-shadow:0 0 0 3px var(--bg),0 0 10px var(--new-glow);animation:newDot 2.8s ease-in-out infinite}
+.step-chip.has-new::after{content:"";position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:var(--new);box-shadow:0 0 0 0 var(--new-glow);animation:newDot 2.8s ease-in-out infinite}
 .hz-new{pointer-events:none}
 .hz-new rect{fill:var(--new);filter:drop-shadow(0 0 5px var(--new-glow));animation:newGlowSvg 2.8s ease-in-out infinite}
 .hz-new text{fill:var(--new-ink);font:700 12px var(--f-label);letter-spacing:.08em}
 /* the soft breathing of the light: a very small change in glow, slow, so it reads as a status light and not an alarm */
 @keyframes newGlow{0%,100%{box-shadow:0 0 8px var(--new-glow)}50%{box-shadow:0 0 15px var(--new-glow)}}
 @keyframes newGlowSvg{0%,100%{filter:drop-shadow(0 0 3px var(--new-glow))}50%{filter:drop-shadow(0 0 8px var(--new-glow))}}
-@keyframes newDot{0%,100%{box-shadow:0 0 0 3px var(--bg),0 0 7px var(--new-glow);transform:scale(1)}50%{box-shadow:0 0 0 3px var(--bg),0 0 14px var(--new-glow);transform:scale(1.08)}}
+@keyframes newDot{0%{box-shadow:0 0 0 0 var(--new-glow)}70%,100%{box-shadow:0 0 0 6px rgba(92,200,255,0)}}
 /* top bar: a small light on the Lean House link while a module has new material */
 a.nav-new{position:relative}
-a.nav-new::before{content:"";position:absolute;top:3px;right:2px;width:7px;height:7px;border-radius:50%;background:var(--new);box-shadow:0 0 8px var(--new-glow);animation:newDot 2.8s ease-in-out infinite;pointer-events:none}
+a.nav-new::before{content:"";position:absolute;top:3px;right:2px;width:7px;height:7px;border-radius:50%;background:var(--new);box-shadow:0 0 0 0 var(--new-glow);animation:newDot 2.8s ease-in-out infinite;pointer-events:none}
 @keyframes newIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 /* catch-up list in the progress box: what is still open in modules before the one the learner is on */
 .ab-catch{margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(232,119,34,.08);border:1px solid rgba(232,119,34,.3)}
