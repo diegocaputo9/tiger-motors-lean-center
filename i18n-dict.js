@@ -5567,6 +5567,8 @@ window.TM_I18N = {
 "A participant assembling a product at her station": ["Una participante ensamblando un producto en su estación", "Eine Teilnehmerin montiert ein Produkt an ihrer Station", "Una partecipante assembla un prodotto alla sua stazione"],
 "Industry participants working together at the line": ["Participantes de la industria trabajando juntos en la línea", "Teilnehmende aus der Industrie arbeiten gemeinsam an der Linie", "Partecipanti dall'industria lavorano insieme sulla linea"],
 "Honda training group in the Tiger Motors Lab, 2025": ["Grupo de capacitación de Honda en el laboratorio Tiger Motors, 2025", "Honda-Trainingsgruppe im Tiger Motors Lab, 2025", "Gruppo di formazione Honda nel Tiger Motors Lab, 2025"],
+"Hands-on Lean training": ["Capacitación Lean práctica", "Praxisnahes Lean-Training", "Formazione Lean pratica"],
+"Auburn Industrial and Systems Engineering": ["Ingeniería Industrial y de Sistemas de Auburn", "Wirtschaftsingenieurwesen und Systemtechnik, Auburn", "Ingegneria industriale e dei sistemi di Auburn"],
 "Blue card · Model T": ["Tarjeta azul · Modelo T", "Blaue Karte · Modell T", "Scheda blu · Modello T"],
 "Orange card · Model A": ["Tarjeta naranja · Modelo A", "Orange Karte · Modell A", "Scheda arancione · Modello A"],
 "White card · option content (special order), made by War Eagle Inc.": ["Tarjeta blanca · contenido opcional (pedido especial), fabricado por War Eagle Inc.", "Weiße Karte · Sonderausstattung (Sonderauftrag), gefertigt von War Eagle Inc.", "Scheda bianca · contenuto opzionale (ordine speciale), prodotto da War Eagle Inc."],
