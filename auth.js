@@ -405,7 +405,8 @@ function showCertificate(c){
     '<div class="cd-acts"><a class="cd-b pri" href="certificate?id=' + encodeURIComponent(c.id) + '">View and download PDF</a>' +
       '<a class="cd-b" href="' + esc(li) + '" target="_blank" rel="noopener">Add to LinkedIn</a>' +
       '<button type="button" class="cd-b" data-cd-copy="' + esc(url) + '">Copy verification link</button></div>' +
-    (email ? '<p class="cd-note">We also emailed a PDF copy to <b>' + esc(email) + '</b>. It can take a few minutes, and sometimes lands in Spam.</p>' : '') +
+    // while certificate emails are paused (email_status 'held') the PDF is downloaded from the certificate page
+    (email && c.email_status !== 'held' ? '<p class="cd-note">We also emailed a PDF copy to <b>' + esc(email) + '</b>. It can take a few minutes, and sometimes lands in Spam.</p>' : '') +
     '</div>';
   if(!certDlg.open){ if(certDlg.showModal) certDlg.showModal(); else certDlg.setAttribute('open', ''); }
 }
