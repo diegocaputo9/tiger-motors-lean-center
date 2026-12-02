@@ -37,9 +37,9 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=773580af">
+<link rel="stylesheet" href="styles.css?v=343d3d3b">
 
-<script src="i18n.js?v=3273bb19" defer></script>
+<script src="i18n.js?v=d27ca406" defer></script>
 <script src="feedback.js?v=4b0bf6d6" defer></script>
 <script src="install.js?v=cb9719a8" defer></script>
 <script src="viewer.js?v=3de2fb27" defer></script>
@@ -289,8 +289,8 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
           </rect>
           <text x="845" y="354" class="pl-lab" text-anchor="middle">AS/RS</text>
         </g>
-        <!-- Raw stock, fed by the AS/RS -->
-        <g class="pcell" data-c="raw">
+        <!-- Raw stock, fed by the AS/RS (block lifted to clear the SMED tag) -->
+        <g transform="translate(0 -30)"><g class="pcell" data-c="raw">
           <rect class="pc-hit" x="716" y="262" width="66" height="102" rx="8"/>
           <rect x="728" y="270" width="40" height="14" rx="2" class="pc-body"/>
           <rect x="724" y="298" width="20" height="14" rx="2" class="pc-body"/>
@@ -298,7 +298,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
           <rect x="760" y="298" width="14" height="36" rx="2" class="pc-body"/>
           <text x="749" y="354" class="pl-lab" text-anchor="middle">Raw Stock</text>
         </g>
-        <path class="feed" d="M812 292H790" fill="none" stroke="#FF9B4D" stroke-width="2" marker-end="url(#ah)"/>
+        <path class="feed" d="M812 292H790" fill="none" stroke="#FF9B4D" stroke-width="2" marker-end="url(#ah)"/></g>
         <!-- Cell 3: conveyor -->
         <g class="pcell" data-c="c3">
           <rect class="pc-hit" x="270" y="290" width="200" height="72" rx="8"/>
@@ -336,8 +336,8 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
         <g class="flow" fill="none" stroke="#FF9B4D" stroke-width="2.2" stroke-linecap="round">
           <!-- Cell 1: a U through stations 1, 2, 3, 4 and 5 -->
           <path d="M517 333V282Q517 258 541 258H559Q583 258 583 282V299" marker-end="url(#ah)"/>
-          <!-- station 5 to Supermarket 1, around the SMED tag -->
-          <path d="M596 318H610Q622 318 622 330V380Q622 390 616 390" marker-end="url(#ah)"/>
+          <!-- station 5 to Supermarket 1, down beside the SMED tag -->
+          <path d="M596 318H600Q607 318 607 325V377" marker-end="url(#ah)"/>
           <!-- Cell 2: a U through stations 6, 7, 8, 9 and 10 -->
           <path d="M585 402V452Q585 474 563 474H541Q519 474 519 452V436" marker-end="url(#ah)"/>
           <!-- Supermarket 2 to station 11, the start of the Cell 3 conveyor -->
@@ -346,7 +346,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
           <path d="M452 318H300" marker-end="url(#ah)"/>
         </g>
         <!-- raw material delivery: Raw Stock -> Cells 1, 2, 3 (same orange moving-dash style as the other flows) -->
-        <g class="flow" fill="none" stroke="#FF9B4D" stroke-width="2.2" stroke-linecap="round">
+        <g transform="translate(0 -30)"><g class="flow" fill="none" stroke="#FF9B4D" stroke-width="2.2" stroke-linecap="round">
           <path d="M712 278H690" marker-end="url(#ah)"/>
           <path d="M712 308H690" marker-end="url(#ah)"/>
           <path d="M712 338H690" marker-end="url(#ah)"/>
@@ -356,7 +356,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
           <text x="672" y="281">to Cell 1</text>
           <text x="672" y="311">to Cell 2</text>
           <text x="672" y="341">to Cell 3</text>
-        </g>
+        </g></g>
         <!-- other equipment -->
         <g fill="rgba(34,62,94,.55)" stroke="rgba(160,185,212,.35)">
           <rect x="609" y="476" width="45" height="22" rx="2"/>
@@ -433,11 +433,11 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
         <text x="328" y="232" class="pl-cell we-title" text-anchor="middle" style="font-size:15px">Tiger Motors · Assembly Plant</text>
       </svg>
       <div class="kb-bubs" id="kbBubs">
-        <div class="kb-bub" id="bub1" style="left:15.405%;top:70.370%;width:28.468%"><span class="kb-bn" aria-hidden="true">1</span><b>Heijunka box</b><p>Cards leave the Heijunka box and go to station 11, the pacemaker process, in packs of 7 cards.</p></div>
+        <div class="kb-bub" id="bub1" style="left:15.405%;top:70.370%;width:28.468%"><span class="kb-bn" aria-hidden="true">1</span><b>Heijunka box</b><p>Cards leave the Heijunka box and go to station 11, the pacemaker process, in packs of 6 cards.</p></div>
         <div class="kb-bub" id="bub2" style="left:15.405%;top:70.370%;width:28.468%"><span class="kb-bn" aria-hidden="true">2</span><b>Supermarket 2</b><p>Station 11 pulls a car from Supermarket 2. This reveals a kanban card, which is sent to station 6.</p></div>
         <div class="kb-bub" id="bub3" style="left:15.405%;top:70.370%;width:28.468%"><span class="kb-bn" aria-hidden="true">3</span><b>Supermarket 1</b><p>Station 6 grabs a car from Supermarket 1. This reveals a kanban card, which is posted at station 1.</p></div>
         <div class="kb-bub narrow" id="bub4" style="left:88.288%;top:53.827%;width:11.351%"><span class="kb-bn" aria-hidden="true">4</span><b>Special order</b><p>War Eagle Inc. makes the special part and delivers it just in time to station 15.</p></div>
-        <div class="kb-bub" id="bub5" style="left:50.631%;top:6.667%;width:20.000%"><span class="kb-bn" aria-hidden="true">5</span><b>Replenishment</b><p>Cell 1 sends a card to Raw Stock and the AS/RS. The green card brings material back.</p></div>
+        <div class="kb-bub" id="bub5" style="left:50.631%;top:6.667%;width:20.000%"><span class="kb-bn" aria-hidden="true">5</span><b>Replenishment</b><p>Each cell, 1, 2 and 3, sends a card to Raw Stock and the AS/RS when it needs material. The green card brings material back.</p></div>
         <div class="kb-pop" id="kbpop" style="left:27.297%;top:44.444%"><i aria-hidden="true"></i>JIT delivery point</div>
       </div>
       </div>
@@ -764,7 +764,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
       <a href="#lab">Explore the Lab</a><a href="#lean-house">Lean House</a><a href="modules">Modules</a><a href="#project">About</a><a href="testimonials">Testimonials</a><a href="#contact">Contact</a><a href="#install" class="fl-inst" data-install><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M12 7.5v6M9.3 10.8L12 13.5l2.7-2.7M8.5 20.5h7"/></svg>Install the app</a><button type="button" class="fl-reset" data-reset-progress hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5v4h4"/></svg>Reset my progress</button>
     </div>
   </div>
-  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 1, 2026 · Revision 238</p></div>
+  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 2, 2026 · Revision 239</p></div>
 </footer>
 
 <dialog class="bdlg" id="bioDlg" aria-labelledby="bdlg-h">
@@ -1385,7 +1385,7 @@ var nav = document.getElementById('nav');
 (function(){
   var IDLE=60000, tm=0, root=document.documentElement;
   function sleep(){ window.TM_IDLE=true; root.classList.add('tm-idle');
-    document.querySelectorAll('svg').forEach(function(s){ if(s.pauseAnimations&&s.animationsPaused&&!s.animationsPaused()){ s.pauseAnimations(); s.__idle=1; } });
+    document.querySelectorAll('svg').forEach(function(s){ if(s.closest('.plan')) return; if(s.pauseAnimations&&s.animationsPaused&&!s.animationsPaused()){ s.pauseAnimations(); s.__idle=1; } });
     document.querySelectorAll('video').forEach(function(v){ if(!v.paused){ v.pause(); v.__idle=1; } }); }
   function wake(){ clearTimeout(tm); tm=setTimeout(sleep,IDLE); if(!window.TM_IDLE) return;
     window.TM_IDLE=false; root.classList.remove('tm-idle');
@@ -1740,12 +1740,12 @@ if('IntersectionObserver' in window && !reduce){
     6:[585,417],7:[585,452],8:[550,474],9:[519,452],10:[519,417],
     11:[435,318],12:[402,318],13:[369,318],14:[336,318],15:[303,318]};
   // pack: 2 blue, 1 orange, 1 white (special order), 2 blue, 1 orange
-  var PACK=['b','b','r','w','b','b','r'], FILL={b:'#3B82F6',r:'#E87722',w:'#FFFFFF',g:'#2FBF71'};
+  var PACK=['b','b','r','w','b','r'], FILL={b:'#3B82F6',r:'#E87722',w:'#FFFFFF',g:'#2FBF71'};
   var W=9,H=14;
-  var SLOW=1/(0.85*0.85), TICK=Math.round(2000*SLOW), MOVE=Math.round(750*SLOW), PITCH=1;   // every card hops one station per tick; one card per station; stations stay filled
+  var SLOW=1.15/(0.85*0.85), TICK=Math.round(2000*SLOW), MOVE=Math.round(750*SLOW), PITCH=1;   // every card hops one station per tick; one card per station; stations stay filled
   var WE_T=3*TICK+MOVE;               // War Eagle round trip ends exactly when the white card on the line reaches station 15
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function slot(i){return [398+5+i*10,383];}
+  function slot(i){return [398+10+i*10,383];}   // 6 cards centred in the box
   function smooth(ctrl,n){
     var out=[],p=ctrl;
     for(var i=0;i<p.length-1;i++){
@@ -1858,7 +1858,7 @@ if('IntersectionObserver' in window && !reduce){
     if(shuttle){ var sy=REST; for(var h=0;h<hops.length;h++){ if(g>=hops[h].t){ var py=h?hops[h-1].y:REST; sy=g<hops[h].t+MOVE?py+(hops[h].y-py)*ease((g-hops[h].t)/MOVE):hops[h].y; } } shuttle.setAttribute('y',sy.toFixed(1)); }
     var on={}; links.forEach(function(l){ if(g>=l.a&&g<l.b) on[l.id]=1; });
     links.forEach(function(l){ if(l.el) l.el.classList.toggle('on',!!on[l.id]); });
-    if(window.TM_IDLE||!visible){ raf=0; return; }
+    if(!visible){ raf=0; return; }   // keeps running while idle: the flow diagram is meant to be watched
     raf=requestAnimationFrame(frame);
   }
   var el0=0, paused=false, playBtn=document.getElementById('kbPlay');

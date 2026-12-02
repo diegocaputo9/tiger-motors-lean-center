@@ -2027,7 +2027,7 @@ html[data-mode="light"] .grid-run{background:
 
 /* power: looping animations rest while their section is off screen (class set by a script on the home page) */
 .is-off,.is-off *,.is-off *::before,.is-off *::after{animation-play-state:paused!important}
-.tm-idle *,.tm-idle *::before,.tm-idle *::after{animation-play-state:paused!important}
+.tm-idle :not(.plan, .plan *),.tm-idle :not(.plan *)::before,.tm-idle :not(.plan *)::after{animation-play-state:paused!important}
 
 /* Lean House lock: the materials box stays covered until the visitor finishes the one-minute tour */
 .panel.locked>:not(.house-lock){filter:blur(7px);opacity:.28;pointer-events:none;user-select:none}
