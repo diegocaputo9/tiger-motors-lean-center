@@ -316,9 +316,16 @@ function handOn(s, c) {
 }
 function restack(m) { m.cars.forEach((c, i) => { if (!c.move) c.mesh.position.copy(m.slot(i)); else c.move.b.copy(m.slot(i)); }); }
 let carId = 0;
+/* the special part War Eagle Inc. delivers to station 15: a blue wheel, about half as long as a finished car */
+const WHEEL_TIRE = new THREE.MeshStandardMaterial({ color: 0x1F5FBF, roughness: .45, emissive: 0x1F5FBF, emissiveIntensity: .35 }), WHEEL_HUB = new THREE.MeshStandardMaterial({ color: 0xBFD4F2, roughness: .3, metalness: .3, emissive: 0x6F9BE0, emissiveIntensity: .25 });
+function wheelPart(k = 1) { const g = new THREE.Group(), r = .045 * k, w = .03 * k;
+  const tire = new THREE.Mesh(new THREE.CylinderGeometry(r, r, w, 28), WHEEL_TIRE), hub = new THREE.Mesh(new THREE.CylinderGeometry(r * .52, r * .52, w * 1.15, 20), WHEEL_HUB), cap = new THREE.Mesh(new THREE.CylinderGeometry(r * .18, r * .18, w * 1.3, 12), WHEEL_TIRE);
+  [tire, hub, cap].forEach(m => { m.rotation.x = Math.PI / 2; m.castShadow = true; g.add(m); });
+  for (let i = 0; i < 5; i++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(r * .9, r * .14, w * 1.2), WHEEL_TIRE); sp.rotation.z = i * Math.PI * 2 / 5; sp.position.set(Math.cos(i * Math.PI * 2 / 5) * r * .32, Math.sin(i * Math.PI * 2 / 5) * r * .32, 0); g.add(sp); }   // spokes
+  return g; }
 function orderPart(c) {
   c.id = ++carId; const late = S.weDelay && !S.expedite;
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(.16, .1, .12), new THREE.MeshStandardMaterial({ color: 0xFF9B4D, roughness: .4, emissive: 0xE87722, emissiveIntensity: .5 })); mesh.castShadow = true; scene.add(mesh);
+  const mesh = wheelPart(); scene.add(mesh);
   const door = (L.wareagle.door[0] + L.wareagle.door[1]) / 2, s15 = L.stations['15'].pos;
   S.parts.push({ id: c.id, mesh, t: 0, dur: 3 * (CT + MOVE) * (late ? 4.5 : .92), path: [V(22.5, -2.6, 1), V(door, -0.6, 1), V(door, 0.9, 1), V(s15[0] + .5, 0.9, 1), V(s15[0] + .3, L.conveyor.y - .25, 1.0)] });
   if (late && S.mode === 'A') say('War Eagle Inc. is running late on the special part for the white order.', 'warn');
@@ -775,7 +782,7 @@ function cuesA() {
       until: () => X.runner && !X.runner.path,
       cam: { a: [17.5, 3.4, 5.6], b: [6.5, 3.6, 4.6], follow: () => { const p = X.runner.g.position; return [p.x, -p.z, 1.1]; } }, camDur: 7.5,
       enter() { S.cncDown = 0; S.expedite = true; const d0 = (L.wareagle.door[0] + L.wareagle.door[1]) / 2;
-        X.runner = keep(makePerson({ shirt: '#2E7D5B', role: 'runner' })); X.runner.carry = true; const box = new THREE.Mesh(new THREE.BoxGeometry(.2, .13, .15), new THREE.MeshStandardMaterial({ color: 0xFF9B4D, roughness: .4, emissive: 0xE87722, emissiveIntensity: .6 })); box.position.set(0, 1.08, .34); box.castShadow = true; X.runner.g.add(box); X.box = box;
+        X.runner = keep(makePerson({ shirt: '#2E7D5B', role: 'runner' })); X.runner.carry = true; const box = wheelPart(1.25); box.position.set(0, 1.1, .32); X.runner.g.add(box); X.box = box;
         X.runner.at(d0, -.5).face(0, 1).snap().go([[d0, WALK], [s15[0] + 1.5, WALK], [s15[0] + .15, 1.35]], { speed: 3.1, face: [-.4, 1] });
         keep(callout(() => X.runner.head(), () => ['War Eagle Inc.', 'Special part', ''])); } },
     { title: 'The white order ships', text: 'The part goes on, the car is finished, and it joins the others in finished goods. The line lost a few cars of output, not a shift.', dur: 6, max: 20,
@@ -840,7 +847,7 @@ function cuesC() {
   const tech = keep(makePerson({ shirt: '#2E7D5B', role: 'tech' })); tech.at(21.0, -1.4).face(-1, 0).snap();
   const it = keep(makePerson({ shirt: '#7FA8D9', role: 'it' })); it.at(L.plc.desks[1][0] + .66, L.plc.desks[1][1]).face(-1, 0).snap();
   const partPath = () => { const door = (L.wareagle.door[0] + L.wareagle.door[1]) / 2; return [V(c3[0], c3[1] + 1, 1), V(door, -0.6, 1), V(door, 0.9, 1), V(s15[0] + .5, 0.9, 1), V(s15[0] + .3, L.conveyor.y - .25, 1.0)]; };
-  const ship = () => { const mesh = new THREE.Mesh(new THREE.BoxGeometry(.16, .1, .12), new THREE.MeshStandardMaterial({ color: 0xFF9B4D, roughness: .4, emissive: 0xE87722, emissiveIntensity: .5 })); mesh.castShadow = true; scene.add(mesh);
+  const ship = () => { const mesh = wheelPart(); scene.add(mesh);
     S.parts.push({ id: 'c' + (++X.shipped), mesh, t: 0, dur: 9, path: partPath() }); };
   const makeWhite = (c, bad) => { setStage(c, c.stage, 'white'); c.id = ++carId; S.jit[c.id] = true; if (bad) c.badFit = true; else c.suspect = true; return c; };
   const pickSuspects = () => { if (X.bad) return; for (const n of [14, 13, 12]) { const c = ST[n].car; if (c && !c.move && X.sus.length < 2 && c.kind !== 'white') X.sus.push(makeWhite(c)); } };
@@ -901,7 +908,7 @@ function cuesC() {
       until: () => X.runner && !X.runner.path && X.fixed && S.fgCars.includes(X.bad),
       cam: { a: [17.5, 3.4, 5.6], b: [6.5, 3.6, 4.6], follow: () => { const p = X.runner.g.position; return [p.x, -p.z, 1.1]; } }, camDur: 7.5,
       enter() { const d0 = (L.wareagle.door[0] + L.wareagle.door[1]) / 2;
-        X.runner = keep(makePerson({ shirt: '#2E7D5B', role: 'runner' })); X.runner.carry = true; const box = new THREE.Mesh(new THREE.BoxGeometry(.2, .13, .15), new THREE.MeshStandardMaterial({ color: 0xFF9B4D, roughness: .4, emissive: 0xE87722, emissiveIntensity: .6 })); box.position.set(0, 1.08, .34); box.castShadow = true; X.runner.g.add(box);
+        X.runner = keep(makePerson({ shirt: '#2E7D5B', role: 'runner' })); X.runner.carry = true; const box = wheelPart(1.25); box.position.set(0, 1.1, .32); X.runner.g.add(box);
         X.runner.at(d0, -.5).face(0, 1).snap().go([[d0, WALK], [s15[0] + 1.5, WALK], [s15[0] + .15, 1.35]], { speed: 3.1, face: [-.4, 1], then: () => { X.runner.g.remove(box); X.runner.carry = false; X.runner.state = 'talk';
           if (X.bad) X.bad.badFit = false; X.fixed = true; S.lampOv = {}; } });
         keep(callout(() => X.runner.head(), () => ['War Eagle Inc.', 'Part in spec', 'ok'])); } },
