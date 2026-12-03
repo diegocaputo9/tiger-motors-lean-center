@@ -675,7 +675,7 @@ function stationCards(stagger) { const out = []; for (let n = 1; n <= 15; n++) {
 
 /* ------------------------------------------------------------------ the director: scripted demos you watch like a film */
 const DEMO_NAME = { demoA: 'Scenario A · Supply chain disruption', demoB: 'Scenario B · Cyber attack', demoC: 'Scenario C · Hidden quality attack' }, DEMO_NEXT = { demoA: 'demoB', demoB: 'demoC', demoC: 'demoA' };
-const REFLECT_COMMON = ['Which of these practices are already in place where you work, and which could you adopt?', 'Is your response written down, trained and practiced, so anyone on any shift could follow it?'];
+const REFLECT_COMMON = ['Which of these practices are already in place where you work, and which could you adopt?', 'Is your response written down, trained and practiced, so anyone on any shift could follow it?', 'Who owns this standard, and when was it last reviewed?'];
 const REFLECT = {
   demoA: ['If a key supplier ran late tomorrow, is there a standard way to respond, or would people improvise?', ...REFLECT_COMMON],
   demoB: ['If the screens on your floor could not be trusted, would everyone know how to keep working safely without them?', ...REFLECT_COMMON],
