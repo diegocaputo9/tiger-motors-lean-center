@@ -693,19 +693,26 @@ function directorTick(dt) {
 function demoNext() { if (!D.on || D.switching) return; const c = D.cues[D.i]; if (c.end) return;
   if (c.until) for (let i = 0; i < 900 && !c.until(); i++) { tick(.05); updatePeople(.05); animsTick(.05); c.tick && c.tick(.05); }      // let the plant catch up to where the story needs it
   cueDone(c); cueGo(D.i + 1); }
-function startDemo(id) {
+function startDemo(id, at = 0) {
   stopDemo(); resetSim(); opsReset(); S.mode = id; Object.assign(D, { on: true, id, i: -1, t: 0, paused: false, tmp: [] }); D.cues = ({ demoA: cuesA, demoB: cuesB, demoC: cuesC })[id]();
   document.body.classList.add('demo'); $('#dPause').textContent = 'Pause'; resize(); orbit.enabled = false; fly = null; auto = null; if (walking) walk.unlock(); card.classList.remove('on'); cardKey = null;
-  cueGo(0);
+  for (let j = 0; j < at; j++) {                                         // going back: replay the story up to the step before, without showing it
+    D.i = j; D.t = 0; D.fired = 0; const c = D.cues[j]; c.enter && c.enter(); const ats = c.at || [];
+    for (let k = 0; k < 1200; k++) { const dt = .05; D.t += dt; tick(dt); updatePeople(dt); animsTick(dt); c.tick && c.tick(dt);
+      while (D.fired < ats.length && D.t >= ats[D.fired][0]) ats[D.fired++][1]();
+      if ((D.t >= c.dur && (!c.until || c.until())) || D.t >= c.dur + (c.max || 16)) break; }
+    cueDone(c); D.cue.forEach(o => o.remove()); D.cue = []; }
+  cueGo(at, at > 0);
 }
+function demoPrev() { if (!D.on || D.switching) return; startDemo(D.id, Math.max(0, D.i - 1)); }
 function stopDemo() { if (!D.on) return; D.on = false; clearTimeout(D.to); D.switching = false; fadeEl.classList.remove('on'); D.tmp.forEach(o => o.remove()); D.tmp = []; D.cue.forEach(o => o.remove()); D.cue = []; anims.length = 0;
   for (const c of S.cars) if (c.card) { c.mesh.remove(c.card); c.card = null; }
   opsReset(); document.body.classList.remove('demo'); $('#endCard').classList.remove('on'); resize(); orbit.enabled = true; }
 $('#dPause').onclick = () => { D.paused = !D.paused; $('#dPause').textContent = D.paused ? 'Play' : 'Pause'; };
-$('#dNext').onclick = demoNext; $('#dRestart').onclick = () => startDemo(D.id); $('#dExit').onclick = () => setMode('explore');
+$('#dNext').onclick = demoNext; $('#dPrev').onclick = demoPrev; $('#dRestart').onclick = () => startDemo(D.id); $('#dExit').onclick = () => setMode('explore');
 $('#endCard').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.end, id = D.id;
   if (k === 'replay') startDemo(id); else if (k === 'try') setMode(id === 'demoA' ? 'A' : 'B'); else if (k === 'other') setMode(DEMO_NEXT[id]); else setMode('explore'); });
-addEventListener('keydown', e => { if (!D.on) return; if (e.code === 'Space') { e.preventDefault(); $('#dPause').click(); } else if (e.code === 'ArrowRight') demoNext(); else if (e.code === 'Escape') setMode('explore'); });
+addEventListener('keydown', e => { if (!D.on) return; if (e.code === 'Space') { e.preventDefault(); $('#dPause').click(); } else if (e.code === 'ArrowRight') demoNext(); else if (e.code === 'ArrowLeft') demoPrev(); else if (e.code === 'Escape') setMode('explore'); });
 const obj = m => ({ remove() { scene.remove(m); } });
 const LEADER = { shirt: '#F26A1B', pants: '#2B3140', hat: '#F4F4F0', vest: true, role: 'leader' };
 const s15 = L.stations['15'].pos, DOOR = L.west_path.door_x, WALK = (L.path.y[0] + L.path.y[1]) / 2;
@@ -840,7 +847,7 @@ function cuesC() {
   const pickBad = () => { if (X.bad || X.sus.length < 2) return; for (const n of [12, 11]) { const c = ST[n].car; if (c && !c.move && c.kind !== 'white') { X.bad = makeWhite(c, true); return; } } };
   const mark = (c, hex) => { if (c.mark) scene.remove(c.mark); c.mark = new THREE.Mesh(new THREE.SphereGeometry(.045, 14, 10), new THREE.MeshBasicMaterial({ color: hex })); scene.add(c.mark); };
   const STAND = { 1: [[21.0, -1.4], [-1, 0]], 2: [[21.0, -3.6], [-1, 0]], 3: [[c3[0], -3.2], [0, -1]], 4: [[24.4, -3.2], [0, -1]], 5: [[25.0, -2.6], [1, 0]] };
-  const visit = k => { const [q, f] = STAND[k]; tech.state = 'walk'; tech.go([q], { speed: 2.2, face: f, then: () => { tech.state = 'point'; setTimeout(() => { if (!D.on) return; S.cncChk[k] = k === 3 ? 'bad' : 'ok'; X.visited = k; if (k < 5) visit(k + 1); else tech.state = 'talk'; }, 900 / (window.__speed || 1)); } }); };
+  const visit = k => { const [q, f] = STAND[k]; tech.state = 'walk'; tech.go([q], { speed: 2.2, face: f, then: () => { tech.state = 'point'; setTimeout(() => { if (!D.on || X.visited >= 5) return; S.cncChk[k] = k === 3 ? 'bad' : 'ok'; X.visited = k; if (k < 5) visit(k + 1); else tech.state = 'talk'; }, 900 / (window.__speed || 1)); } }); };
   const fgPos = L.finished_goods.pos;
   ['blue', 'orange', 'blue'].forEach(k => { const c = newCar(k, STAGE[15]); place(c, local(fgPos, '-y', -0.25 + (S.fgCars.length % 3) * .25, -.12 + Math.floor(S.fgCars.length / 3) * .25, .97), Math.PI); S.fgCars.push(c); S.fg++; });   // built before 9:12: clean
   return [
@@ -850,12 +857,12 @@ function cuesC() {
       cam: { a: [c3[0] + 1.4, -1.5, 2.3], b: [c3[0] + .7, -1.9, 2.1], la: [c3[0], c3[1], 1.25] },
       at: [[3, () => { keepCue(callout(V(c3[0], c3[1], 2.35), () => ['CNC 3', 'Program changed · no alarm', 'bad'])); }]] },
     { title: 'Nothing looks wrong', text: 'The screen says on time and the light is green. The parts look exactly like the ones before. From the cell, there is no way to tell.', dur: 9,
-      cam: { a: [21.25, -2.55, 1.7], b: [21.55, -2.95, 1.5], la: [21.85, -3.66, 1.3] },
+      cam: { a: [22.7, -.7, 2.4], b: [22.5, -1.25, 2.2], la: [22.2, -4.0, 1.55] },
       enter() { tech.at(c3[0] + .45, -3.3).face(0, -1).snap(); tech.state = 'work'; pickSuspects();
-        keepCue(callout(V(c3[0], c3[1], 2.35), () => ['CNC 3', 'Job: on time · lamp green', 'ok'])); },
+        keepCue(callout(V(c3[0], c3[1], 2.35), () => ['CNC 3 · hidden change', 'Every part a little off', 'bad'])); keepCue(callout(V(21.85, -3.66, 1.62), () => ['Screen', 'On time · light green', 'ok'])); },
       at: [[1, ship], [4, ship], [7, ship]] },
     { title: 'The drift keeps growing', text: 'Each part is a little further off. The first ones still go on with a push, so cars leave the line and wait in finished goods. Nobody knows yet.', dur: 8, max: 30, until: () => X.bad && X.sus.every(c => S.fgCars.includes(c)),
-      cam: { a: [8.0, -1.2, 3.6], b: [5.5, -1.0, 3.2], la: [3.5, 2.2, 1.0], lb: [2.4, 2.3, 1.0] },
+      cam: { a: [6.0, .25, 3.2], b: [5.2, .25, 3.3], la: [2.4, 2.4, .9], lb: [1.9, 2.3, .85] },
       enter() { pickSuspects(); pickBad(); keepCue(callout(V(fgPos[0], fgPos[1], 1.55), () => ['Finished goods', S.fgCars.length + ' cars', ''])); }, tick() { pickSuspects(); pickBad(); }, at: [[1.5, ship], [5, ship]] },
     { title: 'Station 15: the part will not fit', text: 'This time the special part will not seat at all. The operator tries once, does not force it, and raises a hand.', dur: 7, max: 40, until: () => ST[15].state === 'stopped',
       cam: { a: [-.5, .55, 2.15], b: [0, .75, 2.0], la: [s15[0], 2.15, 1.2] },
