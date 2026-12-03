@@ -675,6 +675,12 @@ function stationCards(stagger) { const out = []; for (let n = 1; n <= 15; n++) {
 
 /* ------------------------------------------------------------------ the director: scripted demos you watch like a film */
 const DEMO_NAME = { demoA: 'Scenario A · Supply chain disruption', demoB: 'Scenario B · Cyber attack', demoC: 'Scenario C · Hidden quality attack' }, DEMO_NEXT = { demoA: 'demoB', demoB: 'demoC', demoC: 'demoA' };
+const REFLECT_COMMON = ['Which of these practices are already in place where you work, and which could you adopt?', 'Is your response written down, trained and practiced, so anyone on any shift could follow it?'];
+const REFLECT = {
+  demoA: ['If a key supplier ran late tomorrow, is there a standard way to respond, or would people improvise?', ...REFLECT_COMMON],
+  demoB: ['If the screens on your floor could not be trusted, would everyone know how to keep working safely without them?', ...REFLECT_COMMON],
+  demoC: ['If a machine started making bad parts with no alarm, how soon would you know, and could you trace exactly which products are affected?', ...REFLECT_COMMON],
+};
 const D = { on: false, id: null, cues: [], i: -1, t: 0, paused: false, switching: false, tmp: [], cue: [], fired: 0, to: 0 };
 const cine = $('#cine'), fadeEl = $('#fade'), keep = o => (D.tmp.push(o), o), keepCue = o => (D.cue.push(o), o);
 const lerp3 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
@@ -685,6 +691,7 @@ function paintCap() { const c = D.cues[D.i], n = D.cues.length - 1;
   $('#capT').textContent = c.title; $('#capP').textContent = c.text || ''; const cap = $('#cap'); cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in');
   $('#endCard').classList.toggle('on', !!c.end); cap.classList.toggle('hide', !!c.end);
   if (c.end) $('#endCard').innerHTML = `<p class="kick">${DEMO_NAME[D.id].split(' · ')[0]} · What you just saw</p><h2>${c.title}</h2><ul>${c.points.map(p => `<li>${p}</li>`).join('')}</ul>
+    <div class="reflect"><p class="kick">Now think about your workplace</p><ol>${REFLECT[D.id].map(q => `<li>${q}</li>`).join('')}</ol></div>
     <div class="endbtns"><button type="button" class="primary" data-end="replay">Watch again</button>${D.id === 'demoC' ? '' : '<button type="button" data-end="try">Run it yourself</button>'}<button type="button" data-end="other">${DEMO_NAME[DEMO_NEXT[D.id]].split(' · ')[0]} demo</button><button type="button" data-end="exit">Back to the lab</button></div>`; }
 function cueGo(i, instant) { D.switching = true; clearTimeout(D.to); fadeEl.classList.add('on');
   D.to = setTimeout(() => { D.cue.forEach(o => o.remove()); D.cue = []; D.i = i; D.t = 0; D.fired = 0; const c = D.cues[i]; c.enter && c.enter(); paintCap(); camAt(0); D.switching = false; fadeEl.classList.remove('on'); }, instant ? 0 : 280); }
