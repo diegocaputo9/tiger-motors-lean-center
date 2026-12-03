@@ -535,17 +535,18 @@ export function mountFlowLesson(root) {
     seen.observe(stage);
   }
 
-  function setOpen(open) {
+  // byUser: scroll the lesson into view only when someone clicked to open it, never when the page starts it opened
+  function setOpen(open, byUser) {
     root.classList.toggle("fls-open", open);
     banner.setAttribute("aria-expanded", String(open));
     action.textContent = open ? STR.close : STR.open;
     panel.inert = !open;
     if (open) {
       start();
-      setTimeout(() => panel.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" }), 420);
+      if (byUser) setTimeout(() => panel.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" }), 420);
     }
   }
-  banner.addEventListener("click", () => setOpen(!root.classList.contains("fls-open")));
+  banner.addEventListener("click", () => setOpen(!root.classList.contains("fls-open"), true));
   if (root.hasAttribute("data-open")) setOpen(true);
 }
 

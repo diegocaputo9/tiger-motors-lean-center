@@ -252,7 +252,7 @@ html[data-mode="light"] .share .done .ok{color:#1C7A55}
 </style>
 <script src="i18n.js?v=93609e9e" defer></script>
 <script src="feedback.js?v=4b0bf6d6" defer></script>
-<style>/* legal pages row at the bottom of the footer */.foot-legal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}.legal{display:flex;flex-wrap:wrap;gap:6px 22px}.legal a{font-size:13px;color:inherit;opacity:.7;text-decoration:none;transition:opacity .2s}.legal a:hover{opacity:1}.foot-legal .site-rev{margin-top:0}</style>
+<style>/* legal pages row at the bottom of the footer */.foot-legal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}.legal{display:flex;flex-wrap:wrap;gap:6px 22px}.legal a{display:inline-block;padding:5px 0;font-size:13px;color:inherit;opacity:.7;text-decoration:none;transition:opacity .2s}.legal a:hover{opacity:1}.foot-legal .site-rev{margin-top:0}</style>
 <style>
 .nl-head{padding:clamp(40px,6vw,72px) 0 24px}
 .nl-head h1{font:500 clamp(36px,5vw,56px)/1.05 var(--f-display);color:var(--ink)}
@@ -456,7 +456,7 @@ a.cred:hover{border-color:var(--orange)}
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="home" href="/"><img class="logo-dark" src="logo-circle-dark.webp" alt=""><img class="logo-light" src="logo-circle.webp" alt=""><span>Tiger Motors Lean Education Center</span></a>
+    <a class="home" href="/" aria-label="Tiger Motors Lean Education Center, home"><img class="logo-dark" src="logo-circle-dark.webp" alt=""><img class="logo-light" src="logo-circle.webp" alt=""><span>Tiger Motors Lean Education Center</span></a>
     <nav aria-label="Page sections">
       <a href="/">← Back</a><a href="#plan" class="hide-sm">Plan a training</a>
       <div class="lang-sw" data-lang-switch></div>
@@ -476,7 +476,7 @@ a.cred:hover{border-color:var(--orange)}
       <p class="art-meta mono"><span>Tiger Motors Lean Education Center</span><span>4 min read</span></p>
     </header>
     <figure class="wrap art-hero">
-      <img src="train-photos/t2.webp" alt="A group of Honda engineers after their Lean training in the Tiger Motors Lab" width="1600" height="1200">
+      <img src="train-photos/t2.webp" srcset="train-photos/sm/t2-800.webp 800w, train-photos/t2.webp 1600w" sizes="(max-width: 1212px) calc(100vw - 32px), 1180px" alt="A group of Honda engineers after their Lean training in the Tiger Motors Lab" width="1600" height="1200">
       <figcaption>Honda engineers after a day of production rounds in the Tiger Motors Lab, Auburn University.</figcaption>
     </figure>
 
@@ -508,9 +508,9 @@ a.cred:hover{border-color:var(--orange)}
       <p>Your team runs it. The day starts in mass production: inventory piles up, people wait, and orders run late. Round by round, the group adds Lean tools and measures what happens to throughput, inventory and lead time. The gain is not a promise on a slide; it is a number the team produced themselves.</p>
 
       <figure class="art-trio">
-        <img src="train-photos/t5.webp" alt="An instructor coaching a participant at a station on the line" loading="lazy" width="1600" height="1200">
-        <img src="train-photos/t6.webp" alt="A participant assembling a product at her station" loading="lazy" width="1600" height="900">
-        <img src="train-photos/t9.webp" alt="Industry participants working together at the line" loading="lazy" width="1600" height="1066">
+        <img src="train-photos/t5.webp" srcset="train-photos/sm/t5-800.webp 800w, train-photos/t5.webp 1600w" sizes="(max-width: 700px) calc(100vw - 32px), 33vw" alt="An instructor coaching a participant at a station on the line" loading="lazy" width="1600" height="1200">
+        <img src="train-photos/t6.webp" srcset="train-photos/sm/t6-600.webp 600w, train-photos/t6.webp 900w" sizes="(max-width: 700px) 50vw, 25vw" alt="A participant assembling a product at her station" loading="lazy" width="1600" height="900">
+        <img src="train-photos/t9.webp" srcset="train-photos/sm/t9-800.webp 800w, train-photos/t9.webp 1600w" sizes="(max-width: 700px) 50vw, 33vw" alt="Industry participants working together at the line" loading="lazy" width="1600" height="1066">
         <figcaption>Production rounds: participants build, measure and improve their own line.</figcaption>
       </figure>
 
@@ -668,7 +668,7 @@ a.cred:hover{border-color:var(--orange)}
   <section class="wrap t-sec" id="plan">
     <div class="cta">
       <div class="cta-txt">
-        <img class="cta-img" src="train-photos/t1.webp" alt="Honda training group in the Tiger Motors Lab, 2025" loading="lazy" width="1600" height="900">
+        <img class="cta-img" src="train-photos/t1.webp" srcset="train-photos/sm/t1-800.webp 800w, train-photos/t1.webp 1600w" sizes="(max-width: 980px) calc(100vw - 32px), 560px" alt="Honda training group in the Tiger Motors Lab, 2025" loading="lazy" width="1600" height="900">
         <p class="mono kick">Plan a group training</p>
         <h2>Bring your team to the Tiger Motors lab.</h2>
         <p>Tell us a little about your group. The Lean team will reply to plan dates, length and focus with you.</p>
@@ -697,11 +697,11 @@ a.cred:hover{border-color:var(--orange)}
 </main>
 
 <footer>
-  <div class="wrap creds" role="list" aria-label="Credentials">
-    <a class="cred" role="listitem" href="https://www.nsf.gov/" target="_blank" rel="noopener"><img src="img/home/u-s-national-science-foundation.webp" alt="" width="26" height="26" loading="lazy">Supported by the U.S. National Science Foundation</a>
-    <a class="cred" role="listitem" href="https://eng.auburn.edu/insy/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.2V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.8"/></svg>Auburn University · Industrial and Systems Engineering</a>
-    <span class="cred" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Secure site · HTTPS, HSTS and DNSSEC</span>
-    <span class="cred" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Signed email · DKIM, SPF and DMARC</span>
+  <div class="wrap creds">
+    <a class="cred" href="https://www.nsf.gov/" target="_blank" rel="noopener"><img src="img/home/sm/u-s-national-science-foundation.webp" alt="" width="26" height="26" loading="lazy">Supported by the U.S. National Science Foundation</a>
+    <a class="cred" href="https://eng.auburn.edu/insy/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.2V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.8"/></svg>Auburn University · Industrial and Systems Engineering</a>
+    <span class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Secure site · HTTPS, HSTS and DNSSEC</span>
+    <span class="cred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Signed email · DKIM, SPF and DMARC</span>
   </div>
   <div class="wrap">
     <span>Tiger Motors Lean Education Center · Department of Industrial and Systems Engineering, Auburn University</span>
@@ -709,7 +709,7 @@ a.cred:hover{border-color:var(--orange)}
     <style>.foot-links{display:flex;flex-wrap:wrap;gap:6px 18px;width:100%;margin-top:10px;font-size:13px}.foot-links a{color:inherit;opacity:.75;text-decoration:none;padding:6px 0}.foot-links a:hover{opacity:1;text-decoration:underline}</style><nav class="foot-links" aria-label="Site pages"><a href="modules">Learning modules</a><a href="train">Hands-on Lean training</a><a href="testimonials">Testimonials</a><a href="past-tas">Past TAs</a><a href="news">News</a><a href="https://eng.auburn.edu/insy/" target="_blank" rel="noopener">Auburn Industrial and Systems Engineering</a></nav>
     <button type="button" class="fbk-open" data-feedback>We want to hear your feedback</button>
   </div>
-  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 3, 2026 · Revision 14</p></div>
+  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 3, 2026 · Revision 15</p></div>
 </footer>
 <script>
 (function(){
