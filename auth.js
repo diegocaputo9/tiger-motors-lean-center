@@ -32,7 +32,7 @@ var sb = (window.supabase && window.supabase.createClient)
 
 var state = { ready: false, user: null, profile: null, done: {}, cert: null, watch: {}, req: null, min: {} };
 var listeners = [];
-var lastUid = undefined;
+var lastUid = undefined, loadingUid;
 
 /* ---------- what the magic link brought back in the URL ---------- */
 var hash = location.hash || '';
@@ -291,10 +291,11 @@ function watchedPct(id){ var w = state.watch[id]; return w && w.d && w.m > 0 && 
 /* ---------- session ---------- */
 async function onSession(session){
   var uid = session && session.user ? session.user.id : null;
-  if(uid === lastUid && state.ready) return;
-  lastUid = uid;
+  if(uid === lastUid && (state.ready || loadingUid === uid)) return;   // several sign-in events arrive together: load the account once
+  lastUid = uid; loadingUid = uid;
   state.user = session ? session.user : null;
   if(state.user){
+    try { paint(); } catch(e){}
     try {
       var p = await sb.from('profiles').select('*').eq('id', state.user.id).maybeSingle();
       state.profile = p.data || null;
@@ -308,6 +309,7 @@ async function onSession(session){
   } else {
     state.profile = null; state.cert = null; state.req = null; state.min = {}; state.done = loadLocal(); state.watch = loadWatchLocal();
   }
+  loadingUid = undefined;
   state.ready = true;
   emit();
   resumePending();
@@ -443,6 +445,8 @@ function paintNav(){
     box = document.createElement('div'); box.id = 'acctNav'; box.className = 'acct-nav';
     var anchor = $('.lang-sw', host) || $('.mode-btn', host); host.insertBefore(box, anchor || null);
   }
+  // signed in but the account is still loading: show the initials right away instead of a grey placeholder
+  if(!state.ready && state.user){ var e0 = (state.user.email || '?').charAt(0).toUpperCase(); box.innerHTML = '<span class="acct-btn signed" role="status" aria-label="Loading your account"><b class="acct-ini">' + esc(e0) + '</b></span>'; return; }
   if(!state.ready){ box.innerHTML = '<span class="acct-skel" aria-hidden="true"></span>'; return; }
   if(!state.user){
     box.innerHTML = '<button type="button" class="acct-btn" data-acct="signin" aria-label="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Sign in</span></button>';
