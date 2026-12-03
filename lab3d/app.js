@@ -218,7 +218,7 @@ for (const [k, d] of Object.entries(L.supermarkets)) sm[k] = { k, d, cars: [], s
 const S = {                                                              // everything that changes
   t: 0, cars: [], fg: 0, fgCars: [], scrap: 0, rs: 9, mission: null, lastLaunch: -9, seq: 0, parts: [], jit: {}, log: [],
   mode: 'explore',
-  freeze: false, lampOv: {}, rate: 1, tab: 'normal', noWhite: false, reserve15: false, cncDown: 0, isolated: false, cardsOn: false,
+  freeze: false, lampOv: {}, rate: 1, tab: 'normal', noWhite: false, reserve15: false, cncDown: 0, isolated: false, cardsOn: false, cncNet: 'online', cncChk: null,
   weDelay: false, asrsDown: false, reseq: false, expedite: false, manual: false, manualT: 0, disruptAt: null,
   attack: null, found: false, attackAt: null, wrong: 0, response: 0, lineSpeed: 1, lineStop: false, manualCards: false,
 };
@@ -300,7 +300,7 @@ function onWorkDone(s, c) { if (s.n === 13 && S.lineSpeed > 1.05 && Math.random(
 function handOn(s, c) {
   if (c.move) return;
   if (s.n === 15) {
-    if (c.kind === 'white' && !S.jit[c.id]) { if (s.state !== 'stopped') { s.state = 'stopped'; if (S.mode === 'A') say('Station 15 stopped: the special part from War Eagle Inc. has not arrived. Andon is red.', 'bad'); } return; }
+    if (c.kind === 'white' && (!S.jit[c.id] || c.badFit)) { if (s.state !== 'stopped') { s.state = 'stopped'; if (S.mode === 'A') say('Station 15 stopped: the special part from War Eagle Inc. has not arrived. Andon is red.', 'bad'); } return; }
     s.car = null; s.state = 'idle';
     if (c.defect) { S.scrap++; send(c, V(1.2, 1.2, .3), 0, .8, .3, () => removeCar(c)); return; }
     S.fg++; const slot = local(L.finished_goods.pos, '-y', -0.25 + (S.fgCars.length % 3) * .25, -.12 + Math.floor(S.fgCars.length / 3) * .25, .97);
@@ -330,7 +330,7 @@ function resetSim() {
   Object.assign(S, { t: 0, fg: 0, fgCars: [], scrap: 0, rs: 9, mission: null, lastLaunch: -9, seq: 0, parts: [], jit: {}, log: [],
     weDelay: false, asrsDown: false, reseq: false, expedite: false, manual: false, manualT: 0, disruptAt: null,
     attack: null, found: false, attackAt: null, wrong: 0, response: 0, lineSpeed: 1, lineStop: false, manualCards: false,
-    freeze: false, lampOv: {}, rate: 1, tab: 'normal', noWhite: false, reserve15: false, cncDown: 0, isolated: false, cardsOn: false });
+    freeze: false, lampOv: {}, rate: 1, tab: 'normal', noWhite: false, reserve15: false, cncDown: 0, isolated: false, cardsOn: false, cncNet: 'online', cncChk: null });
   for (const n in ST) Object.assign(ST[n], { car: null, t: 0, state: 'idle' }); for (const k in sm) sm[k].cars = [];
   // start with a healthy line: supermarkets part full, some work in progress
   for (const k of [1, 2]) for (let i = 0; i < 4; i++) { const c = newCar('blue', k === 1 ? 2 : 4); place(c, sm[k].slot(i), sm[k].yaw); sm[k].cars.push(c); }
@@ -348,7 +348,9 @@ function visuals(dt) {
   if (crane) { const m = S.mission, y = L.asrs.rack_a.y; let ty = craneHome.z, tz = 1.0;
     if (m) { const k = m.t / 6, away = k < .5 ? ease(k * 2) : ease((1 - k) * 2); ty = craneHome.z - away * (m.bay * (y[1] - y[0] - 1.6)); tz = 1.0 + away * m.lvl * (L.asrs.height - 1.6); }
     crane.position.z += (ty - crane.position.z) * Math.min(1, dt * 4); if (carriage) carriage.position.y += (tz - carriage.position.y) * Math.min(1, dt * 4); }
-  for (let k = 1; k <= 5; k++) { const o = N['light_cnc' + k]; if (o) setLamp(o, !(S.cncDown === k && Math.floor(S.t * 3) % 2), S.cncDown === k ? LAMP.r : S.weDelay && !S.expedite ? LAMP.y : LAMP.g); }
+  for (let k = 1; k <= 5; k++) { const o = N['light_cnc' + k], chk = S.cncChk && S.cncChk[k]; if (!o) continue;
+    if (chk) setLamp(o, !(chk === 'bad' && Math.floor(S.t * 3) % 2), chk === 'ok' ? LAMP.g : chk === 'bad' ? LAMP.r : LAMP.y);      // scenario C: every machine is suspect until it is checked
+    else setLamp(o, !(S.cncDown === k && Math.floor(S.t * 3) % 2), S.cncDown === k ? LAMP.r : S.weDelay && !S.expedite ? LAMP.y : LAMP.g); }
   if (N.light_plc) setLamp(N.light_plc, true, S.tab === 'glitch' || (S.attack === 'plc' && S.found && S.response < 3) ? LAMP.r : S.isolated ? LAMP.y : LAMP.g);
 }
 let screenT = 0;
@@ -365,7 +367,9 @@ function paintScreens() {
   const plcBad = S.attack === 'plc' && S.found && S.response < 3;
   drawScreen('screen_plc_panel', [['Conveyor', believed.speed() + ' %'], ['Program', plcBad ? 'CHANGED' : 'RUN', plcBad ? r : g]], { title: 'PLC-3', status: plcBad ? 'ALERT' : 'RUN', alarm: plcBad });
   [0, 1, 2].forEach(i => drawScreen('screen_plc' + i, [['Signals', '148 tags'], ['Network', S.isolated || (S.response >= 2 && S.attack) ? 'ISOLATED' : S.tab === 'glitch' ? 'INTRUSION' : 'ONLINE', S.tab === 'glitch' ? r : undefined]], { title: 'ENG-' + (i + 1), status: 'OK' }));
-  for (let k = 1; k <= 5; k++) drawScreen('screen_cnc' + k, [['Job', S.cncDown === k ? 'FAULT' : S.weDelay && !S.expedite ? 'LATE' : 'ON TIME', S.cncDown === k ? r : S.weDelay && !S.expedite ? a : g]], { title: 'CNC ' + k, alarm: S.cncDown === k });
+  for (let k = 1; k <= 5; k++) if (S.cncNet === 'offline') { const chk = S.cncChk && S.cncChk[k];
+    drawScreen('screen_cnc' + k, [['Network', 'OFFLINE', a], ['Program', chk === 'ok' ? 'VERIFIED' : chk === 'bad' ? 'ALTERED' : 'TO CHECK', chk === 'ok' ? g : chk === 'bad' ? r : a]], { title: 'CNC ' + k, status: 'LOCAL', alarm: chk === 'bad' }); }
+  else drawScreen('screen_cnc' + k, [['Job', S.cncDown === k ? 'FAULT' : S.weDelay && !S.expedite ? 'LATE' : 'ON TIME', S.cncDown === k ? r : S.weDelay && !S.expedite ? a : g]], { title: 'CNC ' + k, alarm: S.cncDown === k });
   for (const n in tabs) drawTablet(+n);
 }
 const tagBox = $('#tags'), tags = [];
@@ -480,7 +484,7 @@ function paintPanel() {
     <p>A working model of the Integrated Manufacturing Facility: three cells, two supermarkets, the AS/RS and a Tier 1 supplier, running as a pull system.</p>
     <p>Use the stops at the bottom to move through the lab, drag to look around, or walk it yourself. Click any piece of equipment to see what it does.</p>
     <p class="sec">Live</p>${kpiHtml()}
-    <p class="sec">Watch a scenario</p><div class="btns">${btn('goDA', 'Scenario A · Demo', 'A two-minute film: a late part stops the line, and the people who fix it.', { cls: 'primary' })}${btn('goDB', 'Scenario B · Demo', 'A two-minute film: a cyber attack on the kanban screens, and the switch to cards.', { cls: 'primary' })}</div>
+    <p class="sec">Watch a scenario</p><div class="btns">${btn('goDA', 'Scenario A · Demo', 'A two-minute film: a late part stops the line, and the people who fix it.', { cls: 'primary' })}${btn('goDB', 'Scenario B · Demo', 'A two-minute film: a cyber attack on the kanban screens, and the switch to cards.', { cls: 'primary' })}${btn('goDC', 'Scenario C · Demo', 'A hidden attack on a CNC machine: parts drift out of spec, and only station 15 can tell.', { cls: 'primary' })}</div>
     <p class="sec">Or run one yourself</p><div class="btns">${btn('goA', 'Scenario A · Supply chain disruption', 'A supplier runs late or the AS/RS goes down. Watch the pull system react, then recover.')}${btn('goB', 'Scenario B · Spot the cyber attack', 'One signal in the plant is lying. Find it before the line pays for it.')}</div>`;
   else if (S.mode === 'A') { const dis = S.weDelay || S.asrsDown;
     panel.innerHTML = `<div><p class="kick">Scenario A</p><h1>Supply chain disruption</h1></div>
@@ -509,7 +513,7 @@ function paintPanel() {
     <p class="sec">Plant</p>${kpiHtml()}<p class="sec">What is happening</p><div class="log" id="log"></div>`); }
   paintLog();
 }
-function setMode(m) { const wasDemo = D.on; stopDemo(); auto = null; if (wasDemo && m !== 'demoA' && m !== 'demoB') goTo('overview', true); if (m === 'demoA' || m === 'demoB') { document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); return startDemo(m); }
+function setMode(m) { const wasDemo = D.on; stopDemo(); auto = null; if (wasDemo && !/^demo/.test(m)) goTo('overview', true); if (/^demo/.test(m)) { document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); return startDemo(m); }
   S.mode = m; resetSim(); document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); card.classList.remove('on'); cardKey = null; paintPanel();
   if (m === 'A') say('The plant is running to takt. Cause a disruption to begin.', ''); if (m === 'B') goTo('overview'); }
 document.querySelector('.modes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.mode); });
@@ -528,7 +532,7 @@ function respond() { const a = S.attack; S.response++; say(RESP[a][S.response - 
   if (S.response === 5) say('The plant is back to normal and verified against the floor.', 'ok');
   paintPanel(); }
 panel.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const id = b.id;
-  if (id === 'goA') return setMode('A'); if (id === 'goB') return setMode('B'); if (id === 'goDA') return setMode('demoA'); if (id === 'goDB') return setMode('demoB'); if (id === 'reset') return setMode(S.mode);
+  if (id === 'goA') return setMode('A'); if (id === 'goB') return setMode('B'); if (id === 'goDA') return setMode('demoA'); if (id === 'goDB') return setMode('demoB'); if (id === 'goDC') return setMode('demoC'); if (id === 'reset') return setMode(S.mode);
   if (id === 'weDelay') { S.weDelay = !S.weDelay; if (!S.weDelay) { S.reseq = S.expedite = false; S.parts.forEach(p => { p.dur = Math.min(p.dur, p.t + 3); }); say('War Eagle Inc. is delivering on time again.', 'ok'); } else { say('Disruption: War Eagle Inc. will deliver the special part late.', 'bad'); goTo('cell3'); } }
   if (id === 'asrsDown') { S.asrsDown = !S.asrsDown; if (!S.asrsDown) { S.manual = false; say('AS/RS is back online. Raw stock is being refilled.', 'ok'); } else { say('Disruption: the AS/RS crane has faulted. Raw stock will not be refilled.', 'bad'); goTo('asrs'); } }
   if (id === 'reseq') { S.reseq = !S.reseq; say(S.reseq ? 'Countermeasure: Heijunka box re-sequenced. White orders wait; blue and orange keep the line at takt.' : 'Heijunka box back to its normal pattern.', S.reseq ? 'ok' : ''); }
@@ -663,17 +667,18 @@ function stationCards(stagger) { const out = []; for (let n = 1; n <= 15; n++) {
   return out; }
 
 /* ------------------------------------------------------------------ the director: scripted demos you watch like a film */
+const DEMO_NAME = { demoA: 'Scenario A · Supply chain disruption', demoB: 'Scenario B · Cyber attack', demoC: 'Scenario C · Hidden quality attack' }, DEMO_NEXT = { demoA: 'demoB', demoB: 'demoC', demoC: 'demoA' };
 const D = { on: false, id: null, cues: [], i: -1, t: 0, paused: false, switching: false, tmp: [], cue: [], fired: 0, to: 0 };
 const cine = $('#cine'), fadeEl = $('#fade'), keep = o => (D.tmp.push(o), o), keepCue = o => (D.cue.push(o), o);
 const lerp3 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 function camAt(k) { const c = D.cues[D.i].cam; if (!c) return; const e = k * k * (3 - 2 * k), eye = lerp3(c.a, c.b || c.a, e), look = c.follow ? c.follow() : lerp3(c.la, c.lb || c.la, e);
   camera.position.copy(V(eye[0], eye[1], eye[2])); orbit.target.copy(V(look[0], look[1], look[2])); camera.lookAt(orbit.target); }
 function paintCap() { const c = D.cues[D.i], n = D.cues.length - 1;
-  $('#capK').textContent = (D.id === 'demoA' ? 'Scenario A · Supply chain disruption' : 'Scenario B · Cyber attack') + (c.end ? '' : ' · ' + (D.i + 1) + ' of ' + n);
+  $('#capK').textContent = DEMO_NAME[D.id] + (c.end ? '' : ' · ' + (D.i + 1) + ' of ' + n);
   $('#capT').textContent = c.title; $('#capP').textContent = c.text || ''; const cap = $('#cap'); cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in');
   $('#endCard').classList.toggle('on', !!c.end); cap.classList.toggle('hide', !!c.end);
-  if (c.end) $('#endCard').innerHTML = `<p class="kick">${D.id === 'demoA' ? 'Scenario A' : 'Scenario B'} · What you just saw</p><h2>${c.title}</h2><ul>${c.points.map(p => `<li>${p}</li>`).join('')}</ul>
-    <div class="endbtns"><button type="button" class="primary" data-end="replay">Watch again</button><button type="button" data-end="try">Run it yourself</button><button type="button" data-end="other">${D.id === 'demoA' ? 'Scenario B demo' : 'Scenario A demo'}</button><button type="button" data-end="exit">Back to the lab</button></div>`; }
+  if (c.end) $('#endCard').innerHTML = `<p class="kick">${DEMO_NAME[D.id].split(' · ')[0]} · What you just saw</p><h2>${c.title}</h2><ul>${c.points.map(p => `<li>${p}</li>`).join('')}</ul>
+    <div class="endbtns"><button type="button" class="primary" data-end="replay">Watch again</button>${D.id === 'demoC' ? '' : '<button type="button" data-end="try">Run it yourself</button>'}<button type="button" data-end="other">${DEMO_NAME[DEMO_NEXT[D.id]].split(' · ')[0]} demo</button><button type="button" data-end="exit">Back to the lab</button></div>`; }
 function cueGo(i, instant) { D.switching = true; clearTimeout(D.to); fadeEl.classList.add('on');
   D.to = setTimeout(() => { D.cue.forEach(o => o.remove()); D.cue = []; D.i = i; D.t = 0; D.fired = 0; const c = D.cues[i]; c.enter && c.enter(); paintCap(); camAt(0); D.switching = false; fadeEl.classList.remove('on'); }, instant ? 0 : 280); }
 function cueDone(c) { const at = c.at || []; while (D.fired < at.length) at[D.fired++][1](); c.leave && c.leave(); }
@@ -689,7 +694,7 @@ function demoNext() { if (!D.on || D.switching) return; const c = D.cues[D.i]; i
   if (c.until) for (let i = 0; i < 900 && !c.until(); i++) { tick(.05); updatePeople(.05); animsTick(.05); c.tick && c.tick(.05); }      // let the plant catch up to where the story needs it
   cueDone(c); cueGo(D.i + 1); }
 function startDemo(id) {
-  stopDemo(); resetSim(); opsReset(); S.mode = id; Object.assign(D, { on: true, id, i: -1, t: 0, paused: false, tmp: [] }); D.cues = (id === 'demoA' ? cuesA : cuesB)();
+  stopDemo(); resetSim(); opsReset(); S.mode = id; Object.assign(D, { on: true, id, i: -1, t: 0, paused: false, tmp: [] }); D.cues = ({ demoA: cuesA, demoB: cuesB, demoC: cuesC })[id]();
   document.body.classList.add('demo'); $('#dPause').textContent = 'Pause'; resize(); orbit.enabled = false; fly = null; auto = null; if (walking) walk.unlock(); card.classList.remove('on'); cardKey = null;
   cueGo(0);
 }
@@ -699,7 +704,7 @@ function stopDemo() { if (!D.on) return; D.on = false; clearTimeout(D.to); D.swi
 $('#dPause').onclick = () => { D.paused = !D.paused; $('#dPause').textContent = D.paused ? 'Play' : 'Pause'; };
 $('#dNext').onclick = demoNext; $('#dRestart').onclick = () => startDemo(D.id); $('#dExit').onclick = () => setMode('explore');
 $('#endCard').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.end, id = D.id;
-  if (k === 'replay') startDemo(id); else if (k === 'try') setMode(id === 'demoA' ? 'A' : 'B'); else if (k === 'other') setMode(id === 'demoA' ? 'demoB' : 'demoA'); else setMode('explore'); });
+  if (k === 'replay') startDemo(id); else if (k === 'try') setMode(id === 'demoA' ? 'A' : 'B'); else if (k === 'other') setMode(DEMO_NEXT[id]); else setMode('explore'); });
 addEventListener('keydown', e => { if (!D.on) return; if (e.code === 'Space') { e.preventDefault(); $('#dPause').click(); } else if (e.code === 'ArrowRight') demoNext(); else if (e.code === 'Escape') setMode('explore'); });
 const obj = m => ({ remove() { scene.remove(m); } });
 const LEADER = { shirt: '#F26A1B', pants: '#2B3140', hat: '#F4F4F0', vest: true, role: 'leader' };
@@ -818,6 +823,83 @@ function cuesB() {
       cam: { a: [-4.1, 4.4, 2.0], b: [-3.7, 4.8, 1.85], la: [-1.9, 7.1, 1.35] }, at: [[4, () => { S.tab = 'normal'; S.isolated = false; }]] },
     { end: true, title: 'Why the plant kept building', dur: 1e9,
       points: ['<b>People.</b> Operators were trained to stop on a signal they could not trust.', '<b>Leadership.</b> Cell leaders decided in minutes, at the line.', '<b>A manual fallback.</b> Paper kanban already existed, and everyone knew how to use it.', '<b>IT discipline.</b> Isolate first, restore second, verify against the floor before reconnecting.'] },
+  ];
+}
+
+/* ---------------- Scenario C: a hidden attack on a CNC machine, found only where the part will not fit */
+function cuesC() {
+  const X = { bad: null, sus: [], shipped: 0, leader: null, runner: null, checked: 0, visited: 0 }, op = ops[15], c3 = L.wareagle.cnc['3'];
+  S.noWhite = true;                                                      // the only white orders are the ones this story is about
+  const tech = keep(makePerson({ shirt: '#2E7D5B', role: 'tech' })); tech.at(21.0, -1.4).face(-1, 0).snap();
+  const it = keep(makePerson({ shirt: '#7FA8D9', role: 'it' })); it.at(L.plc.desks[1][0] + .66, L.plc.desks[1][1]).face(-1, 0).snap();
+  const partPath = () => { const door = (L.wareagle.door[0] + L.wareagle.door[1]) / 2; return [V(c3[0], c3[1] + 1, 1), V(door, -0.6, 1), V(door, 0.9, 1), V(s15[0] + .5, 0.9, 1), V(s15[0] + .3, L.conveyor.y - .25, 1.0)]; };
+  const ship = () => { const mesh = new THREE.Mesh(new THREE.BoxGeometry(.16, .1, .12), new THREE.MeshStandardMaterial({ color: 0xFF9B4D, roughness: .4, emissive: 0xE87722, emissiveIntensity: .5 })); mesh.castShadow = true; scene.add(mesh);
+    S.parts.push({ id: 'c' + (++X.shipped), mesh, t: 0, dur: 9, path: partPath() }); };
+  const makeWhite = (c, bad) => { setStage(c, c.stage, 'white'); c.id = ++carId; S.jit[c.id] = true; if (bad) c.badFit = true; else c.suspect = true; return c; };
+  const pickSuspects = () => { if (X.bad) return; for (const n of [14, 13, 12]) { const c = ST[n].car; if (c && !c.move && X.sus.length < 2 && c.kind !== 'white') X.sus.push(makeWhite(c)); } };
+  const pickBad = () => { if (X.bad || X.sus.length < 2) return; for (const n of [12, 11]) { const c = ST[n].car; if (c && !c.move && c.kind !== 'white') { X.bad = makeWhite(c, true); return; } } };
+  const mark = (c, hex) => { if (c.mark) scene.remove(c.mark); c.mark = new THREE.Mesh(new THREE.SphereGeometry(.045, 14, 10), new THREE.MeshBasicMaterial({ color: hex })); scene.add(c.mark); };
+  const STAND = { 1: [[21.0, -1.4], [-1, 0]], 2: [[21.0, -3.6], [-1, 0]], 3: [[c3[0], -3.2], [0, -1]], 4: [[24.4, -3.2], [0, -1]], 5: [[25.0, -2.6], [1, 0]] };
+  const visit = k => { const [q, f] = STAND[k]; tech.state = 'walk'; tech.go([q], { speed: 2.2, face: f, then: () => { tech.state = 'point'; setTimeout(() => { if (!D.on) return; S.cncChk[k] = k === 3 ? 'bad' : 'ok'; X.visited = k; if (k < 5) visit(k + 1); else tech.state = 'talk'; }, 900 / (window.__speed || 1)); } }); };
+  const fgPos = L.finished_goods.pos;
+  ['blue', 'orange', 'blue'].forEach(k => { const c = newCar(k, STAGE[15]); place(c, local(fgPos, '-y', -0.25 + (S.fgCars.length % 3) * .25, -.12 + Math.floor(S.fgCars.length / 3) * .25, .97), Math.PI); S.fgCars.push(c); S.fg++; });   // built before 9:12: clean
+  return [
+    { title: 'The machine shop behind the line', text: 'War Eagle Inc. machines the special part for white-card orders on five CNC machines. One operator runs the cell and ships each part to station 15.', dur: 9,
+      cam: { a: [25.6, -.6, 2.8], b: [24.6, -.9, 2.5], la: [21.6, -2.6, 1.2] } },
+    { title: '9:12 am. One number changes', text: 'Someone on the network edits the CNC 3 program: a tool offset, a few hundredths of a millimetre on every part. No alarm, no fault, no stop.', dur: 9,
+      cam: { a: [c3[0] + 1.4, -1.5, 2.3], b: [c3[0] + .7, -1.9, 2.1], la: [c3[0], c3[1], 1.25] },
+      at: [[3, () => { keepCue(callout(V(c3[0], c3[1], 2.35), () => ['CNC 3', 'Program changed · no alarm', 'bad'])); }]] },
+    { title: 'Nothing looks wrong', text: 'The screen says on time and the light is green. The parts look exactly like the ones before. From the cell, there is no way to tell.', dur: 9,
+      cam: { a: [21.25, -2.55, 1.7], b: [21.55, -2.95, 1.5], la: [21.85, -3.66, 1.3] },
+      enter() { tech.at(c3[0] + .45, -3.3).face(0, -1).snap(); tech.state = 'work'; pickSuspects();
+        keepCue(callout(V(c3[0], c3[1], 2.35), () => ['CNC 3', 'Job: on time · lamp green', 'ok'])); },
+      at: [[1, ship], [4, ship], [7, ship]] },
+    { title: 'The drift keeps growing', text: 'Each part is a little further off. The first ones still go on with a push, so cars leave the line and wait in finished goods. Nobody knows yet.', dur: 8, max: 30, until: () => X.bad && X.sus.every(c => S.fgCars.includes(c)),
+      cam: { a: [8.0, -1.2, 3.6], b: [5.5, -1.0, 3.2], la: [3.5, 2.2, 1.0], lb: [2.4, 2.3, 1.0] },
+      enter() { pickSuspects(); pickBad(); keepCue(callout(V(fgPos[0], fgPos[1], 1.55), () => ['Finished goods', S.fgCars.length + ' cars', ''])); }, tick() { pickSuspects(); pickBad(); }, at: [[1.5, ship], [5, ship]] },
+    { title: 'Station 15: the part will not fit', text: 'This time the special part will not seat at all. The operator tries once, does not force it, and raises a hand.', dur: 7, max: 40, until: () => ST[15].state === 'stopped',
+      cam: { a: [-.5, .55, 2.15], b: [0, .75, 2.0], la: [s15[0], 2.15, 1.2] },
+      tick() { pickBad(); if (ST[15].state === 'stopped' && !X.up) { X.up = true; op.raiseTo = 1; op.wave = true; S.lampOv[15] = 'y'; keepCue(callout(() => op.head(), () => ['Station 15', 'Part does not fit', 'bad'])); } } },
+    { title: 'Stop, and ask one question', text: 'The cell leader stops the line. A part that does not fit at the end means the problem started upstream. The question is not only what, but since when.', dur: 6, max: 12, until: () => X.leader && !X.leader.path,
+      cam: { a: [4.3, .2, 1.85], b: [3.7, .22, 1.72], la: [3.0, 1.8, 1.35] },
+      enter() { op.wave = false; if (!X.up) { X.up = true; S.lampOv[15] = 'y'; }
+        X.leader = keep(makePerson(LEADER)); X.leader.at(DOOR, 6.4).face(0, -1).snap().go([[DOOR, WALK], [s15[0] + .75, WALK], [s15[0] + .85, 1.5]], { speed: 2.6, face: [-1, .35] });
+        keep(callout(() => X.leader.head(), () => ['Cell leader', '', ''])); },
+      at: [[3.5, () => { S.lampOv[15] = 'r'; op.raiseTo = 0; }]], leave() { X.leader.state = 'talk'; op.state = 'talk'; op.face(1, -.35); } },
+    { title: 'Since when? The serial number answers', text: 'Every special part carries a serial number. This one came from CNC 3, and the machine log shows a program change at 9:12 am that nobody approved. Every part made since then is suspect.', dur: 10,
+      cam: { a: [c3[0] + 1.3, -2.1, 2.2], b: [c3[0] + .8, -2.4, 2.0], la: [c3[0], c3[1], 1.3] },
+      enter() { tech.state = 'point'; keepCue(callout(V(c3[0], c3[1], 2.35), () => ['CNC 3 log', '9:12 am · change not approved', 'bad'])); keepCue(callout(() => tech.head(), () => ['Parts since 9:12', X.shipped + 2 + ' shipped', 'warn'])); } },
+    { title: 'Check every car in finished goods', text: 'The leader goes to finished goods with the list of serial numbers. Cars built with a part from CNC 3 after 9:12 are put on hold. The rest are checked and released.', dur: 9, max: 16, until: () => X.checked >= S.fgCars.length,
+      cam: { a: [.8, 3.8, 2.35], b: [1.1, 3.6, 2.15], la: [fgPos[0], fgPos[1] - .1, .9] },
+      enter() { op.state = 'work'; op.face(0, 1); X.leader.state = 'walk';
+        X.leader.go([[s15[0] + .75, WALK], [fgPos[0] + .1, WALK], [fgPos[0] + .1, 1.72]], { speed: 2.4, face: [0, 1], then: () => { X.leader.state = 'point';
+          S.fgCars.forEach((c, i) => setTimeout(() => { if (!D.on) return; mark(c, c.suspect ? 0xFF3A2E : 0x22E06A); X.checked = i + 1; }, (500 + i * 650) / (window.__speed || 1))); } });
+        X.fgDone = () => { S.fgCars.forEach(c => mark(c, c.suspect ? 0xFF3A2E : 0x22E06A)); X.checked = S.fgCars.length; };
+        keepCue(callout(V(fgPos[0], fgPos[1], 1.55), () => { const h = S.fgCars.filter(c => c.suspect).length; return X.checked < S.fgCars.length ? ['Finished goods', 'Checking ' + X.checked + ' of ' + S.fgCars.length, 'warn'] : ['Finished goods', h + ' on hold · ' + (S.fgCars.length - h) + ' released', h ? 'bad' : 'ok']; })); }, leave() { if (X.checked < S.fgCars.length) X.fgDone(); } },
+    { title: 'Cut the cell off the network', text: 'IT disconnects the CNC cell from the plant network and the internet. Whoever made the change can no longer reach the machines. Until it is checked, no machine is trusted.', dur: 8,
+      cam: { a: [-1.5, 6.9, 2.7], b: [-1.9, 6.5, 2.45], la: [-3.5, 5.0, 1.1] },
+      at: [[2.5, () => { S.cncNet = 'offline'; S.cncChk = { 1: 'wait', 2: 'wait', 3: 'wait', 4: 'wait', 5: 'wait' }; S.isolated = true; it.state = 'work';
+        keepCue(callout(V(L.plc.cabinet[0] + 1.1, L.plc.cabinet[1] - .3, 2.1), () => ['CNC cell network', 'Disconnected', 'warn'])); }]] },
+    { title: 'Check every machine, not just CNC 3', text: 'The technician compares each program with the clean master copy kept offline. Four match. CNC 3 does not.', dur: 9, max: 20, until: () => X.visited >= 5,
+      cam: { a: [25.4, -.4, 3.4], b: [24.6, -.6, 3.1], la: [22.6, -3.0, 1.0] },
+      enter() { visit(1); }, leave() { if (X.visited < 5) { X.visited = 5; S.cncChk = { 1: 'ok', 2: 'ok', 3: 'bad', 4: 'ok', 5: 'ok' }; tech.path = null; tech.at(STAND[5][0][0], STAND[5][0][1]).face(1, 0).snap(); } } },
+    { title: 'Purge, reload, run locally', text: 'CNC 3 is wiped and the clean program is loaded by hand. The cell now runs on its own, with no network connection, until IT finds how the attacker got in.', dur: 8,
+      cam: { a: [c3[0] + 1.3, -2.1, 2.2], b: [c3[0] + .8, -2.4, 2.0], la: [c3[0], c3[1], 1.3] },
+      enter() { tech.go([STAND[3][0]], { speed: 2.4, face: STAND[3][1] }); tech.state = 'work'; },
+      at: [[4, () => { S.cncChk[3] = 'ok'; keepCue(callout(V(c3[0], c3[1], 2.35), () => ['CNC 3', 'Clean program · local mode', 'ok'])); }]] },
+    { title: 'Prove the first part', text: 'Before anything ships, the first part off CNC 3 is measured against the drawing. In spec. Production of the special part starts again.', dur: 7,
+      cam: { a: [c3[0] - .3, -2.6, 1.7], b: [c3[0] + .2, -2.9, 1.6], la: [c3[0], c3[1] + .6, 1.1] },
+      enter() { tech.state = 'talk'; keepCue(callout(() => tech.head(), () => ['First part', 'Measured · in spec', 'ok'])); } },
+    { title: 'Feed the line again', text: 'A good part goes to station 15. The car is finished, the andon goes green, and the line runs again. The cars on hold get new parts before they ship.', dur: 6, max: 22,
+      until: () => X.runner && !X.runner.path && X.fixed && S.fgCars.includes(X.bad),
+      cam: { a: [17.5, 3.4, 5.6], b: [6.5, 3.6, 4.6], follow: () => { const p = X.runner.g.position; return [p.x, -p.z, 1.1]; } }, camDur: 7.5,
+      enter() { const d0 = (L.wareagle.door[0] + L.wareagle.door[1]) / 2;
+        X.runner = keep(makePerson({ shirt: '#2E7D5B', role: 'runner' })); X.runner.carry = true; const box = new THREE.Mesh(new THREE.BoxGeometry(.2, .13, .15), new THREE.MeshStandardMaterial({ color: 0xFF9B4D, roughness: .4, emissive: 0xE87722, emissiveIntensity: .6 })); box.position.set(0, 1.08, .34); box.castShadow = true; X.runner.g.add(box);
+        X.runner.at(d0, -.5).face(0, 1).snap().go([[d0, WALK], [s15[0] + 1.5, WALK], [s15[0] + .15, 1.35]], { speed: 3.1, face: [-.4, 1], then: () => { X.runner.g.remove(box); X.runner.carry = false; X.runner.state = 'talk';
+          if (X.bad) X.bad.badFit = false; X.fixed = true; S.lampOv = {}; } });
+        keep(callout(() => X.runner.head(), () => ['War Eagle Inc.', 'Part in spec', 'ok'])); } },
+    { end: true, title: 'How a hidden attack was caught and contained', dur: 1e9,
+      points: ['<b>The last station caught it.</b> The machine looked normal. The fit at station 15 did not.', '<b>Traceability.</b> A serial number answered “since when”, so only the suspect cars were held.', '<b>Containment first.</b> Finished goods were checked before anything shipped.', '<b>Isolate, verify, restore.</b> Every machine was compared with a clean copy, CNC 3 was reloaded, and the cell runs offline.', '<b>First-part check.</b> Supply restarted only with a part proven in spec.'] },
   ];
 }
 
