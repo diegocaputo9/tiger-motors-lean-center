@@ -5778,4 +5778,10 @@ window.TM_I18N = {
 "Auburn University · Industrial and Systems Engineering": ["Auburn University · Ingeniería Industrial y de Sistemas", "Auburn University · Wirtschaftsingenieurwesen und Systemtechnik", "Auburn University · Ingegneria Industriale e dei Sistemi"],
 "Secure site · HTTPS, HSTS and DNSSEC": ["Sitio seguro · HTTPS, HSTS y DNSSEC", "Sichere Website · HTTPS, HSTS und DNSSEC", "Sito sicuro · HTTPS, HSTS e DNSSEC"],
 "Signed email · DKIM, SPF and DMARC": ["Correo firmado · DKIM, SPF y DMARC", "Signierte E-Mails · DKIM, SPF und DMARC", "Email firmate · DKIM, SPF e DMARC"],
+"about error-proofing": ["sobre la prevención de errores", "über Fehlervermeidung", "sulla prevenzione degli errori"],
+"about real-time monitoring": ["sobre el monitoreo en tiempo real", "über Echtzeit-Überwachung", "sul monitoraggio in tempo reale"],
+"about pull and flow": ["sobre el sistema pull y el flujo", "über Pull und Fluss", "su pull e flusso"],
+"about standard work": ["sobre el trabajo estándar", "über Standardarbeit", "sul lavoro standard"],
+"about seeing waste": ["sobre cómo ver el desperdicio", "über das Erkennen von Verschwendung", "su come vedere gli sprechi"],
+"about continuous improvement": ["sobre la mejora continua", "über kontinuierliche Verbesserung", "sul miglioramento continuo"],
 };

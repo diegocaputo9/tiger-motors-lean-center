@@ -1177,7 +1177,7 @@ html[data-mode="light"] .acct-menu{background:rgba(255,255,255,.98);box-shadow:0
 .ab-ico .acct-ring{width:54px;height:54px}
 .ab-ico b{position:absolute;inset:0;display:grid;place-items:center;font:700 12px var(--f-mono);color:#fff}
 .ab-k{font:600 12px var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:#FFB877}
-.acct-banner h3{font:700 clamp(18px,1.8vw,22px)/1.25 var(--f-display);color:#fff;margin:4px 0 6px}
+.acct-banner .ab-h{font:700 clamp(18px,1.8vw,22px)/1.25 var(--f-display);color:#fff;margin:4px 0 6px}
 .acct-banner p:not(.ab-k){font-size:14.5px;line-height:1.55;color:#DCE5EF;max-width:70ch}
 .acct-banner p b{color:#fff}
 .ab-act{display:grid;gap:8px;justify-items:start}

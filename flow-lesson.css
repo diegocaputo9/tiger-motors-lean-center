@@ -93,7 +93,7 @@ html[data-mode="light"] .fls{
 .fls-seg{display:flex;padding:4px;gap:2px;border-radius:999px;background:rgba(160,185,212,.1)}
 .fls-seg-btn{min-width:40px;padding:6px 12px;border:0;border-radius:999px;background:transparent;color:var(--text-2);font-size:13px;cursor:pointer;transition:background .2s,color .2s}
 .fls-seg-btn:hover{color:var(--text)}
-.fls-seg-btn[aria-checked="true"]{background:var(--orange);color:#fff}
+.fls-seg-btn[aria-checked="true"]{background:var(--orange);color:#1A0C02}
 .fls-again{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--text-2);font:400 13px/1 var(--f-body);cursor:pointer;transition:background .2s,color .2s}
 .fls-again:hover{background:rgba(160,185,212,.12);color:var(--text)}
 

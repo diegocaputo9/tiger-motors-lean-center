@@ -476,7 +476,7 @@ function bannerHTML(){
   if(!state.user){
     var local = Object.keys(state.done).filter(function(k){ return isRequired(k); }).length;
     return '<div class="ab-ico" aria-hidden="true">' + ring(s.pct, 54) + '<b>' + s.pct + '%</b></div>' +
-      '<div class="ab-txt"><p class="ab-k">Free account</p><h3>Create a free account to track your progress' + (CFG.certificates ? ' and earn a certificate of completion' : '') + '</h3>' +
+      '<div class="ab-txt"><p class="ab-k">Free account</p><h2 class="ab-h">Create a free account to track your progress' + (CFG.certificates ? ' and earn a certificate of completion' : '') + '</h2>' +
       '<p>Every lecture, reading and lab you open is checked off automatically' + (CFG.certificates ? ', and when you complete all the Lean House modules you get a certificate of completion' : '') + '. Your progress is saved to your account, so you can pick up on any device.' +
       (local ? ' <b>You have already opened ' + local + ' resource' + (local > 1 ? 's' : '') + ' on this device. Create an account to keep ' + (local > 1 ? 'them' : 'it') + '.</b>' : '') + '</p>' + catchupHTML() + contentHTML() + '</div>' +
       '<div class="ab-act"><button type="button" class="btn btn-primary" data-acct="signup">Create free account</button><button type="button" class="ab-link" data-acct="signin">I already have an account</button>' + (s.pct === 100 ? FEEDBACK : '') + '</div>';
@@ -492,7 +492,7 @@ function bannerHTML(){
       : (s.pct === 100 ? '<button type="button" class="btn btn-primary" data-acct="cert">Get my certificate</button>' : '<p class="ab-lock">Your certificate unlocks when you complete all ' + s.total + ' resources.</p>');
   }
   return '<div class="ab-ico" aria-hidden="true">' + ring(s.pct, 54) + '<b>' + s.pct + '%</b></div>' +
-    '<div class="ab-txt"><p class="ab-k">Your progress</p><h3>' + (name ? 'Hi ' + esc(name) + ', ' : '') + 'you have completed ' + s.done + ' of ' + s.total + ' resources</h3><ul class="ab-mods">' + mods + '</ul>' + catchupHTML() + contentHTML() + '</div>' +
+    '<div class="ab-txt"><p class="ab-k">Your progress</p><h2 class="ab-h">' + (name ? 'Hi ' + esc(name) + ', ' : '') + 'you have completed ' + s.done + ' of ' + s.total + ' resources</h2><ul class="ab-mods">' + mods + '</ul>' + catchupHTML() + contentHTML() + '</div>' +
     '<div class="ab-act">' + cert + (s.pct === 100 ? FEEDBACK : '') + '</div>';
 }
 // the box above the Lean House folds into a slim bar and opens again; it starts open, and folding is
@@ -526,7 +526,7 @@ function toggleProgress(min){
     el.style.overflow = 'hidden';
     var box = el.animate([{ width: b.w + 'px', height: b.h + 'px', borderRadius: b.rad + 'px' }, { width: r.width + 'px', height: r.height + 'px', borderRadius: to + 'px' }], { duration: 820, easing: ease });
     box.onfinish = box.oncancel = function(){ el.style.overflow = ''; };
-    $$('.ab-ico,.ab-k,h3,.ab-txt>p:not(.ab-k),.ab-mods li,.ab-act>*,.ab-sum,.ab-show,.ab-min', el).forEach(function(n, k){
+    $$('.ab-ico,.ab-k,.ab-h,.ab-txt>p:not(.ab-k),.ab-mods li,.ab-act>*,.ab-sum,.ab-show,.ab-min', el).forEach(function(n, k){
       n.animate([{ opacity: 0, transform: 'translateX(-16px)' }, { opacity: 1, transform: 'none' }], { duration: 620, delay: 320 + k * 80, easing: soft, fill: 'backwards' });
     });
   });
