@@ -358,7 +358,7 @@ html[data-mode="light"] .share .done .ok{color:#1C7A55}
     <style>.foot-links{display:flex;flex-wrap:wrap;gap:6px 18px;width:100%;margin-top:10px;font-size:13px}.foot-links a{color:inherit;opacity:.75;text-decoration:none;padding:6px 0}.foot-links a:hover{opacity:1;text-decoration:underline}</style><nav class="foot-links" aria-label="Site pages"><a href="modules">Learning modules</a><a href="train">Hands-on Lean training</a><a href="testimonials">Testimonials</a><a href="past-tas">Past TAs</a><a href="news">News</a><a href="https://eng.auburn.edu/insy/" target="_blank" rel="noopener">Auburn Industrial and Systems Engineering</a></nav>
     <button type="button" class="fbk-open" data-feedback>We want to hear your feedback</button>
   </div>
-  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 3, 2026 · Revision 17</p></div>
+  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 3, 2026 · Revision 18</p></div>
 </footer>
 
 <script>
@@ -527,7 +527,7 @@ function photo(p,i,all){
   if(p.imgs) return '<figure class="pc pc-'+p.layout+'"><div class="pc-set">'+p.imgs.map(function(im,k){ return '<button type="button" data-lb="'+i+'.'+k+'" aria-label="'+esc('Enlarge photo '+(k+1)+' of '+p.imgs.length+': '+p.cap)+'">'+thumb(im.src)+' alt="'+esc(im.alt||p.cap)+'" loading="lazy"></button>'; }).join('')+'</div><figcaption>'+esc(p.cap)+'</figcaption></figure>';
   return '<figure class="pc'+(all&&p.top?' col-top':'')+'"><button type="button" data-lb="'+i+'" aria-label="'+esc('Enlarge photo: '+p.cap)+'">'+thumb(p.src)+' alt="'+esc(p.alt||p.cap)+'" loading="lazy"></button><figcaption>'+esc(p.cap)+'</figcaption></figure>'; }
 var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap');
-grid.addEventListener('click',function(e){ var b=e.target.closest('[data-lb]'); if(!b) return; var id=b.getAttribute('data-lb').split('.'), p=PHOTOS[+id[0]], im=p.imgs?p.imgs[+id[1]]:p; lbImg.src=im.src; lbImg.alt=im.alt||p.cap; lbCap.textContent=p.cap; if(lb.showModal) lb.showModal(); else lb.setAttribute('open',''); });
+grid.addEventListener('click',function(e){ var b=e.target.closest('[data-lb]'); if(!b) return; var id=b.getAttribute('data-lb').split('.'), p=PHOTOS[+id[0]], im=p.imgs?p.imgs[+id[1]]:p; lbImg.style.visibility='hidden'; lbImg.removeAttribute('src'); var z=PSZ[im.src], r=z?z[0]/z[1]:0, fw=Math.min(1200,innerWidth*.94), fh=innerHeight*.82; lbImg.style.width=r?Math.round(Math.min(fw,fh*r))+'px':''; lbImg.style.height=r?Math.round(Math.min(fw,fh*r)/r)+'px':''; lbImg.onload=lbImg.onerror=function(){ lbImg.style.visibility=''; }; lbImg.src=im.src; lbImg.alt=im.alt||p.cap; lbCap.textContent=p.cap; if(lb.showModal) lb.showModal(); else lb.setAttribute('open',''); });
 document.getElementById('lbClose').addEventListener('click',function(){ lb.close(); });
 lb.addEventListener('click',function(e){ if(e.target===lb) lb.close(); });
 function render(f){

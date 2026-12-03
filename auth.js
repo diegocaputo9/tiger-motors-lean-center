@@ -445,11 +445,17 @@ function paintNav(){
     box = document.createElement('div'); box.id = 'acctNav'; box.className = 'acct-nav';
     var anchor = $('.lang-sw', host) || $('.mode-btn', host); host.insertBefore(box, anchor || null);
   }
-  // signed in but the account is still loading: show the initials right away instead of a grey placeholder
-  if(!state.ready && state.user){ var e0 = (state.user.email || '?').charAt(0).toUpperCase(); box.innerHTML = '<span class="acct-btn signed" role="status" aria-label="Loading your account"><b class="acct-ini">' + esc(e0) + '</b></span>'; return; }
-  if(!state.ready){ box.innerHTML = '<span class="acct-skel" aria-hidden="true"></span>'; return; }
+  // still loading: keep the pill from the last visit on screen (same size), dimmed, until the real one is ready
+  if(!state.ready){
+    if(box.querySelector('.acct-btn.is-loading')) return;
+    var cached = pillCache();
+    if(cached){ box.innerHTML = cached; return; }
+    if(state.user){ var e0 = (state.user.email || '?').charAt(0).toUpperCase(); box.innerHTML = '<span class="acct-btn signed is-loading" role="status" aria-label="Loading your account">' + ring(0, 30) + '<b class="acct-ini">' + esc(e0) + '</b><span class="acct-pct">0%</span></span>'; return; }
+    box.innerHTML = '<span class="acct-skel" aria-hidden="true"></span>'; return;
+  }
   if(!state.user){
     box.innerHTML = '<button type="button" class="acct-btn" data-acct="signin" aria-label="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Sign in</span></button>';
+    pillSave(box);
     return;
   }
   var s = stats();
@@ -460,7 +466,16 @@ function paintNav(){
     '<a role="menuitem" class="am-prog" href="/#lean-house" data-tip="Continue the Lean House" aria-label="Lean House progress: continue the Lean House"><span>Lean House progress</span><b>' + s.done + ' / ' + s.total + ' · ' + s.pct + '%</b><i><em style="width:' + s.pct + '%"></em></i></a>' +
     (CFG.certificates ? (state.cert ? '<a role="menuitem" href="certificate?id=' + encodeURIComponent(state.cert.id) + '">View my certificate</a>' : (s.pct === 100 ? '<button type="button" role="menuitem" data-acct="cert">Get my certificate</button>' : '<span class="am-lock">Certificate unlocks at 100%</span>')) : '') +
     '<button type="button" role="menuitem" data-acct="signout">Sign out</button></div>';
+  pillSave(box);
 }
+// the pill as it looked last time, shown while the next page loads so it keeps its size (the page's inline script uses the same key)
+var PILL_KEY = 'tm-acct-pill';
+function pillSave(box){
+  var b = box.querySelector('.acct-btn'); if(!b) return;
+  var c = b.cloneNode(true); c.classList.add('is-loading'); c.removeAttribute('aria-expanded');
+  try { localStorage.setItem(PILL_KEY, c.outerHTML); } catch(e){}
+}
+function pillCache(){ try { var h = localStorage.getItem(PILL_KEY); return h && h.indexOf('acct-btn') > 0 ? h : ''; } catch(e){ return ''; } }
 
 // how much material the course holds, from average lengths: lecture 35 min, 3DVista lab activity 30, podcast 60, reading 15, 360° video 5.
 // Hidden for now at the owner's request: set SHOW_SIZE to true to show it in the free-account banner again.
