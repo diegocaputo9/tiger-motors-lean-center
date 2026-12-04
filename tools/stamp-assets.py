@@ -23,7 +23,7 @@ code = js.read_text()
 code = re.sub(r"var dictionaryVersion = '[^']*';", "var dictionaryVersion = '" + version + "';", code)
 js.write_text(code)
 
-ASSETS = ['styles.css', 'auth.js', 'i18n.js', 'i18n-dict.js', 'modules-data.js', 'feedback.js', 'viewer.js', 'quiz.js', 'ta-pages.css', 'past-tas-data.js', 'install.js', 'modules-play.js', 'flow-lesson.js', 'flow-lesson.css']
+ASSETS = ['styles.css', 'auth.js', 'i18n.js', 'i18n-dict.js', 'modules-data.js', 'feedback.js', 'viewer.js', 'quiz.js', 'ta-pages.css', 'past-tas-data.js', 'install.js', 'modules-play.js', 'flow-lesson.js', 'flow-lesson.css', 'resources.js', 'resources.css']
 ver = {a: hashlib.sha1(open(a, 'rb').read()).hexdigest()[:8] for a in ASSETS}
 for page in glob.glob('*.html'):
     s = open(page, encoding='utf-8').read()
