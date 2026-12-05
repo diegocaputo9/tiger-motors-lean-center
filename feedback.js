@@ -7,7 +7,7 @@ var ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="
 var X = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 var dlg;
 // hand-drawn arrow pointing back at the button
-var NOTE_ARROW = '<svg viewBox="0 0 46 30" width="34" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M44 8c-9-6-22-6-31 4-3 3-5 7-6 11"/><path d="M2 17l5 7 6-6"/></svg>';
+var NOTE_ARROW = '<svg viewBox="0 0 40 22" width="30" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M38 17C32 8 20 5 5 11"/><path d="M8.8 5.1L5 11l6.8 1.6"/></svg>';
 
 function t(en){ return window.TMI18n && TMI18n.t ? TMI18n.t(en) : en; }
 
@@ -89,8 +89,8 @@ css.textContent =
   '.fbk-open:hover,.fbk-open:focus-visible{border-color:var(--orange,#E87722);color:var(--orange-2,#F2994A);background:rgba(232,119,34,.08)}' +
   '.fbk-dlg{width:min(520px,calc(100vw - 32px));margin:auto;padding:0;border:1px solid var(--line-2,rgba(160,185,212,.32));border-radius:20px;background:var(--bg-2,#0A1828);color:var(--text,#E9EEF4);box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}' +
   '.fbk-wrap{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 12px}' +
-  '.fbk-note{display:inline-flex;align-items:flex-end;gap:2px;color:var(--orange-2,#F2994A);font:600 21px/1 "Caveat","Bradley Hand","Segoe Print","Comic Sans MS",cursive;transform:rotate(-4deg);transform-origin:left center;white-space:nowrap;user-select:none}' +
-  '.fbk-note svg{transform:translateY(-6px);opacity:.85}' +
+  '.fbk-note{display:inline-flex;align-items:center;gap:4px;color:var(--orange-2,#F2994A);font:600 21px/1 "Caveat","Bradley Hand","Segoe Print","Comic Sans MS",cursive;transform:rotate(-4deg);transform-origin:left center;white-space:nowrap;user-select:none}' +
+  '.fbk-note svg{flex:none;opacity:.85}' +
   'html[data-mode="light"] .fbk-note{color:#B65410}' +
   '.fbk-dlg::backdrop{background:rgba(4,10,18,.6);backdrop-filter:blur(4px)}' +
   '.fbk-form,.fbk-done{display:grid;gap:14px;padding:28px}' +
