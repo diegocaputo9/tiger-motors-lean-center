@@ -27,7 +27,7 @@ window.TM_PAST_TAS = [
     links: [{ t: 'Instagram', u: 'https://www.instagram.com/abigail.l.williams/' }],
     projects: ['Improved the lab lectures, slides and scripts', 'Color-coded vests to quickly identify team members', 'Scheduling tools for the lab spaces'],
     story: 'Being in the lab taught me how lean systems apply to everyday tasks, not just manufacturing. I use lean thinking in every aspect of my life, not just my professional career.',
-    bio: ['Abigail Williams is from Orlando, Florida, and is a two-time graduate of Auburn University, with a Bachelor’s (’25) and Master’s (’26) in Industrial and Systems Engineering. She was named the 2025 JT Black Lean Engineering Student of the Year. She began her professional career with Siemens Energy in 2022, working in Field Service International. After graduating from Auburn, she joined Siemens Energy full time in Field Service Operational Improvement. She continues to work for them under their new name, Omterra, and loves her job!'],
+    bio: ['Abigail Williams is from Orlando, Florida, and is a two-time graduate of Auburn University, with a Bachelor’s (’25) and Master’s (’26) in Industrial and Systems Engineering. She was named the 2026 JT Black Lean Engineering Student of the Year. She began her professional career with Siemens Energy in 2022, working in Field Service International. After graduating from Auburn, she joined Siemens Energy full time in Field Service Operational Improvement. She continues to work for them under their new name, Omterra, and loves her job!'],
     pics: [
       { src: 'past-tas/abigail-williams-3.jpg', cap: 'Carly and Abigail’s last lab' },
       { src: 'past-tas/abigail-williams-4.jpg', cap: 'On the line in the Tiger Motors lab' },
@@ -47,7 +47,7 @@ window.TM_PAST_TAS = [
     linkedin: 'https://www.linkedin.com/in/carly-walker-14a0a527b/',
     links: [{ t: 'Auburn Engineering news', u: 'https://eng.auburn.edu/news/2025/10/graduate-student-named-2025-jt-black-lean-engineering-student-of-the-year' }],
     story: 'I never thought I would want to work in manufacturing, but being so hands-on and involved in the lab opened that passion for me. I’ve learned how to lead, solve problems and communicate solutions effectively.',
-    bio: ['Carly is from New Jersey and chose industrial and systems engineering because it blends her two favorite subjects, math and business, with Auburn’s Business-Engineering-Technology minor. As a graduate student she works in the Tiger Motors Lab and on the team behind the National Science Foundation grant that takes this experiential training beyond the lab. She was named the 2025 JT Black Lean Engineering Student of the Year, and hopes to keep working in manufacturing before moving into a managerial role.']
+    bio: ['Carly is from New Jersey and chose industrial and systems engineering because it blends her two favorite subjects, math and business, with Auburn’s Business-Engineering-Technology minor. As a graduate student she works in the Tiger Motors Lab and on the team behind the National Science Foundation grant that takes this experiential training beyond the lab. She was named the 2026 JT Black Lean Engineering Student of the Year, and hopes to keep working in manufacturing before moving into a managerial role.']
   },
   {
     name: 'Carlos Rabat',
