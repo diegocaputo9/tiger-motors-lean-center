@@ -23,7 +23,6 @@ window.TM_PAST_TAS = [
     years: 'Fall 2025 – Spring 2026',
     now: 'Industrial Engineer, Omterra (formerly Siemens Energy)',
     photo: 'past-tas/abigail-williams.jpg',
-    linkedin: 'https://linkedin.com/in/abigail-williams',
     links: [{ t: 'Instagram', u: 'https://www.instagram.com/abigail.l.williams/' }],
     projects: ['Improved the lab lectures, slides and scripts', 'Color-coded vests to quickly identify team members', 'Scheduling tools for the lab spaces'],
     story: 'Being in the lab taught me how lean systems apply to everyday tasks, not just manufacturing. I use lean thinking in every aspect of my life, not just my professional career.',
