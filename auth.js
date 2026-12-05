@@ -391,7 +391,7 @@ function showCertificate(c){
   var d = new Date(c.issued_at || Date.now()), date = d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   var url = location.origin + '/certificate?id=' + encodeURIComponent(c.id);
   var li = 'https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=' + encodeURIComponent('Lean House Fundamentals: Certificate of Completion') +
-    '&organizationName=' + encodeURIComponent('Tiger Motors Lean Education Center') + '&issueYear=' + d.getFullYear() + '&issueMonth=' + (d.getMonth() + 1) +
+    '&organizationId=147071715' + '&issueYear=' + d.getFullYear() + '&issueMonth=' + (d.getMonth() + 1) +
     '&certUrl=' + encodeURIComponent(url) + '&certId=' + encodeURIComponent(c.id);
   var first = firstName() || String(c.full_name || '').split(' ')[0];
   var email = state.user && state.user.email;

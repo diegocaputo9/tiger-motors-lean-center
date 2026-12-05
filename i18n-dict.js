@@ -5141,6 +5141,11 @@ window.TM_I18N = {
 "Wähle $1 im Teilen-Menü. Dein Beitragstext ist auch kopiert, falls die App ihn weglässt.",
 "Scegli $1 nel menu di condivisione. Anche il testo del post è copiato, nel caso l’app non lo includa."
 ],
+"Your certificate image was downloaded and your post text is copied. In LinkedIn, paste the text, add the image and type @Tiger Motors Lean Education Center to tag us.": [
+"La imagen de tu certificado se descargó y el texto de la publicación está copiado. En LinkedIn, pega el texto, añade la imagen y escribe @Tiger Motors Lean Education Center para etiquetarnos.",
+"Das Bild deines Zertifikats wurde heruntergeladen und dein Beitragstext kopiert. Füge in LinkedIn den Text ein, hänge das Bild an und tippe @Tiger Motors Lean Education Center, um uns zu markieren.",
+"L’immagine del tuo certificato è stata scaricata e il testo del post è copiato. Su LinkedIn, incolla il testo, aggiungi l’immagine e scrivi @Tiger Motors Lean Education Center per taggarci."
+],
 "re:^Your certificate image was downloaded and your post text is copied\\. In (.+), paste the text and add the image\\.$": [
 "La imagen de tu certificado se descargó y el texto de la publicación está copiado. En $1, pega el texto y añade la imagen.",
 "Das Bild deines Zertifikats wurde heruntergeladen und dein Beitragstext kopiert. Füge in $1 den Text ein und hänge das Bild an.",

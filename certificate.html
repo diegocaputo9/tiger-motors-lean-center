@@ -109,14 +109,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .cert-box>.cert{position:static;width:100%;transform:none;box-shadow:none;border-radius:0;background:#fff!important}
 }
 </style>
-<script src="i18n.js?v=b261069a" defer></script>
+<script src="i18n.js?v=17d8f8bc" defer></script>
 </head>
 <body>
 <div class="top"><a class="home" href="/" aria-label="Tiger Motors Lean Education Center, home"><img src="logo-circle.webp" alt="">Tiger Motors Lean Education Center</a><span class="top-r"><a href="modules">Learning Modules →</a><div class="lang-sw" data-lang-switch></div></span></div>
 <div id="out"><p class="note">Checking certificate…</p></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
 <script>window.TM_ACCOUNTS_FORCE=true;</script>
-<script src="auth.js?v=013fbf74"></script>
+<script src="auth.js?v=e4958c6e"></script>
 <script>
 (function(){
   var out=document.getElementById('out');
@@ -181,7 +181,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     var d=new Date(c.issued_at), date=d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
     var url=location.origin+location.pathname+'?id='+encodeURIComponent(c.id);
     var li='https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name='+encodeURIComponent('Lean House Fundamentals: Certificate of Completion')+
-      '&organizationName='+encodeURIComponent('Tiger Motors Lean Education Center')+'&issueYear='+d.getFullYear()+'&issueMonth='+(d.getMonth()+1)+
+      '&organizationId=147071715'+'&issueYear='+d.getFullYear()+'&issueMonth='+(d.getMonth()+1)+
       '&certUrl='+encodeURIComponent(url)+'&certId='+encodeURIComponent(c.id);
     out.innerHTML=
       '<div class="status ok">✓ <span><b>Verified certificate.</b> Issued by the Tiger Motors Lean Education Center to '+esc(c.full_name)+' for Lean House Fundamentals on '+esc(date)+'.</span></div>'+
@@ -240,7 +240,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
                  instagram:'https://www.instagram.com/',
                  x:'https://x.com/intent/post?text='+encodeURIComponent(text)}[n];
         download(); window.open(url,'_blank','noopener');
-        say('Your certificate image was downloaded and your post text is copied. In '+NAMES[n]+', paste the text and add the image.');
+        say(n==='linkedin'?'Your certificate image was downloaded and your post text is copied. In LinkedIn, paste the text, add the image and type @Tiger Motors Lean Education Center to tag us.':'Your certificate image was downloaded and your post text is copied. In '+NAMES[n]+', paste the text and add the image.');
       });
     });
   });
