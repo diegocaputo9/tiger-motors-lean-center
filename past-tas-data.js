@@ -17,6 +17,28 @@
    }
 */
 window.TM_PAST_TAS = [
+  // from her spotlight form, 2026-12-05
+  {
+    name: 'Abigail Williams',
+    years: 'Fall 2025 – Spring 2026',
+    now: 'Industrial Engineer, Omterra (formerly Siemens Energy)',
+    photo: 'past-tas/abigail-williams.jpg',
+    linkedin: 'https://linkedin.com/in/abigail-williams',
+    links: [{ t: 'Instagram', u: 'https://www.instagram.com/abigail.l.williams/' }],
+    projects: ['Improved the lab lectures, slides and scripts', 'Color-coded vests to quickly identify team members', 'Scheduling tools for the lab spaces'],
+    story: 'Being in the lab taught me how lean systems apply to everyday tasks, not just manufacturing. I use lean thinking in every aspect of my life, not just my professional career.',
+    bio: ['Abigail Williams is a two-time graduate of Auburn University, with a Bachelor’s (’25) and Master’s (’26) in Industrial and Systems Engineering. She began her professional career with Siemens Energy in 2022, working in Field Service International. After graduating from Auburn, she joined Siemens Energy full time in Field Service Operational Improvement. She continues to work for them under their new name, Omterra, and loves her job!'],
+    pics: [
+      { src: 'past-tas/abigail-williams-3.jpg', cap: 'Carly and Abigail’s last lab' },
+      { src: 'past-tas/abigail-williams-4.jpg', cap: 'On the line in the Tiger Motors lab' },
+      { src: 'past-tas/abigail-williams-1.jpg', cap: 'With the lab team in the clock tower' },
+      { src: 'past-tas/abigail-williams-2.jpg', cap: 'Recognition day, Industrial and Systems Engineering' },
+      { src: 'past-tas/abigail-williams-6.jpg', cap: 'Graduation pictures in the lab' },
+      { src: 'past-tas/abigail-williams-7.jpg', cap: 'Graduation pictures at station 13' },
+      { src: 'past-tas/abigail-williams-5.jpg', cap: 'Graduation pictures' },
+      { src: 'past-tas/abigail-williams-8.jpg', cap: 'At the Siemens Energy (now Omterra) tool facility' }
+    ]
+  },
   // started from the home page photo and public sources; to be completed when they send the spotlight form
   {
     name: 'Carly Walker',
