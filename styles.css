@@ -571,7 +571,7 @@ a.mini:hover{border-color:rgba(232,119,34,.5);background:rgba(232,119,34,.07);tr
    CONTACT + FOOTER
    ========================================================= */
 .contact{background:radial-gradient(800px 500px at 20% 0%,rgba(12,35,64,.95),transparent 70%),var(--bg)}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .cc{padding:26px;display:grid;gap:16px;align-content:start}
 .cc h3{font-size:22px;font-weight:700;font-stretch:104%}
 .cc small{font:500 12px var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--orange-2)}
@@ -767,7 +767,7 @@ html[data-mode="light"]{--bg-rgb:244,246,249}
   .pillars{grid-template-columns:repeat(2,1fr)}
   .pillars .pl:last-child{grid-column:1/-1}
   .contact-grid{grid-template-columns:1fr 1fr}
-  .contact-grid .cc:last-child{grid-column:1/-1}
+  .contact-grid .cc:last-child{grid-column:auto}
 }
 @media (max-width:900px){
   .intro-grid,.proj-grid,.house-grid,.portal,.news-card,.team-extra{grid-template-columns:1fr}

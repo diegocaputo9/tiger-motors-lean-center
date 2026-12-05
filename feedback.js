@@ -6,6 +6,8 @@ var SB_URL = 'https://txmcwrwxqbribdhyprqu.supabase.co', SB_KEY = 'sb_publishabl
 var ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>';
 var X = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 var dlg;
+// hand-drawn arrow pointing back at the button
+var NOTE_ARROW = '<svg viewBox="0 0 46 30" width="34" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M44 8c-9-6-22-6-31 4-3 3-5 7-6 11"/><path d="M2 17l5 7 6-6"/></svg>';
 
 function t(en){ return window.TMI18n && TMI18n.t ? TMI18n.t(en) : en; }
 
@@ -67,13 +69,29 @@ function send(e){
 }
 
 document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('[data-feedback]'); if(b){ e.preventDefault(); open(b.getAttribute('data-feedback')); } });
-document.querySelectorAll('[data-feedback]').forEach(function(b){ if(!b.querySelector('svg')) b.insertAdjacentHTML('afterbegin', ICON); });
+document.querySelectorAll('[data-feedback]').forEach(function(b){
+  if(!b.querySelector('svg')) b.insertAdjacentHTML('afterbegin', ICON);
+  // a small handwritten note next to each footer button
+  if(b.classList.contains('fbk-open') && !(b.parentNode.classList && b.parentNode.classList.contains('fbk-wrap'))){
+    var w = document.createElement('span'); w.className = 'fbk-wrap';
+    b.parentNode.insertBefore(w, b); w.appendChild(b);
+    w.insertAdjacentHTML('beforeend', '<span class="fbk-note">' + NOTE_ARROW + '<span>we read them every day :)</span></span>');
+  }
+});
+if(document.querySelector('.fbk-note') && !document.getElementById('fbk-hand')){
+  var fl = document.createElement('link'); fl.id = 'fbk-hand'; fl.rel = 'stylesheet';
+  fl.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap'; document.head.appendChild(fl);
+}
 
 var css = document.createElement('style');
 css.textContent =
   '.fbk-open{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;border:1px solid var(--line-2,rgba(160,185,212,.32));background:transparent;color:var(--text,#E9EEF4);font:600 14px/1.2 var(--f-body,"IBM Plex Sans",system-ui,sans-serif);cursor:pointer;transition:border-color .2s,color .2s,background .2s}' +
   '.fbk-open:hover,.fbk-open:focus-visible{border-color:var(--orange,#E87722);color:var(--orange-2,#F2994A);background:rgba(232,119,34,.08)}' +
-  '.fbk-dlg{width:min(520px,calc(100vw - 32px));padding:0;border:1px solid var(--line-2,rgba(160,185,212,.32));border-radius:20px;background:var(--bg-2,#0A1828);color:var(--text,#E9EEF4);box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}' +
+  '.fbk-dlg{width:min(520px,calc(100vw - 32px));margin:auto;padding:0;border:1px solid var(--line-2,rgba(160,185,212,.32));border-radius:20px;background:var(--bg-2,#0A1828);color:var(--text,#E9EEF4);box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}' +
+  '.fbk-wrap{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 12px}' +
+  '.fbk-note{display:inline-flex;align-items:flex-end;gap:2px;color:var(--orange-2,#F2994A);font:600 21px/1 "Caveat","Bradley Hand","Segoe Print","Comic Sans MS",cursive;transform:rotate(-4deg);transform-origin:left center;white-space:nowrap;user-select:none}' +
+  '.fbk-note svg{transform:translateY(-6px);opacity:.85}' +
+  'html[data-mode="light"] .fbk-note{color:#B65410}' +
   '.fbk-dlg::backdrop{background:rgba(4,10,18,.6);backdrop-filter:blur(4px)}' +
   '.fbk-form,.fbk-done{display:grid;gap:14px;padding:28px}' +
   '.fbk-form[hidden],.fbk-done[hidden]{display:none}' +
