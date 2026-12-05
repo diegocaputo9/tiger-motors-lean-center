@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Tiger Motors Lean Education Center">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://tigermotorslean.com/#website","name":"Tiger Motors Lean Education Center","alternateName":["Tiger Motors Lean","Tiger Motors Lean Center"],"url":"https://tigermotorslean.com/","publisher":{"@id":"https://tigermotorslean.com/#org"},"inLanguage":"en"},
-{"@type":"EducationalOrganization","@id":"https://tigermotorslean.com/#org","name":"Tiger Motors Lean Education Center","url":"https://tigermotorslean.com/","logo":"https://tigermotorslean.com/logo-circle.png","parentOrganization":{"@type":"CollegeOrUniversity","name":"Auburn University","url":"https://www.auburn.edu/"},"address":{"@type":"PostalAddress","streetAddress":"345 W Magnolia Ave","addressLocality":"Auburn","addressRegion":"AL","postalCode":"36849","addressCountry":"US"},"email":"contact@tigermotorslean.com"}
+{"@type":"EducationalOrganization","@id":"https://tigermotorslean.com/#org","name":"Tiger Motors Lean Education Center","url":"https://tigermotorslean.com/","logo":"https://tigermotorslean.com/logo-circle.png","parentOrganization":{"@type":"CollegeOrUniversity","name":"Auburn University","url":"https://www.auburn.edu/"},"address":{"@type":"PostalAddress","streetAddress":"345 W Magnolia Ave","addressLocality":"Auburn","addressRegion":"AL","postalCode":"36849","addressCountry":"US"}}
 ]}</script>
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
@@ -39,7 +39,9 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css?v=a3209bbb">
 
-<script src="i18n.js?v=7c42c9ce" defer></script>
+<style>[data-at]::before{content:"\40"}</style>
+<script src="mail.js?v=67f459bb" defer></script>
+<script src="i18n.js?v=8187646b" defer></script>
 <script src="feedback.js?v=4b0bf6d6" defer></script>
 <script src="install.js?v=cb9719a8" defer></script>
 <script src="viewer.js?v=25e1b16d" defer></script>
@@ -717,7 +719,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
       <div class="cc glass">
         <small>Lean Team</small>
         <h3>Lean Manufacturing Team</h3>
-        <div class="cline"><span>Email</span><div class="val"><a href="mailto:contact@tigermotorslean.com">contact@tigermotorslean.com</a><button class="copy" data-copy="contact@tigermotorslean.com">Copy</button></div></div>
+        <div class="cline"><span>Email</span><div class="val"><a href="/#contact" data-mail="contact tigermotorslean.com">contact<span data-at></span>tigermotorslean.com</a><button class="copy" data-copy-mail="contact tigermotorslean.com">Copy</button></div></div>
         <div class="cline"><span>Office</span><div class="val">Shelby Center, Auburn University<br>345 W Magnolia Ave, Auburn, AL 36849</div></div>
         <div class="cline"><span>Lab location</span><div class="val">0317 Shelby Center</div></div>
         <ul class="links-list cc-mob">
@@ -727,7 +729,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
       <div class="cc glass">
         <small>Lab Director</small>
         <h3>Dr. Tom Devall</h3>
-        <div class="cline"><span>Email</span><div class="val"><a href="mailto:contact@tigermotorslean.com">contact@tigermotorslean.com</a><button class="copy" data-copy="contact@tigermotorslean.com">Copy</button></div></div>
+        <div class="cline"><span>Email</span><div class="val"><a href="/#contact" data-mail="contact tigermotorslean.com">contact<span data-at></span>tigermotorslean.com</a><button class="copy" data-copy-mail="contact tigermotorslean.com">Copy</button></div></div>
         <ul class="links-list cc-prof">
           <li><a href="https://eng.auburn.edu/directory/tld0017" target="_blank" rel="noopener">Dr. Devall's profile <svg><use href="#i-out"/></svg></a></li>
         </ul>
@@ -764,7 +766,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
       <a href="#lab">Explore the Lab</a><a href="#lean-house">Lean House</a><a href="modules">Modules</a><a href="#project">About</a><a href="testimonials">Testimonials</a><a href="#contact">Contact</a><a href="#install" class="fl-inst" data-install><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M12 7.5v6M9.3 10.8L12 13.5l2.7-2.7M8.5 20.5h7"/></svg>Install the app</a><button type="button" class="fl-reset" data-reset-progress hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5v4h4"/></svg>Reset my progress</button>
     </div>
   </div>
-  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 4, 2026 · Revision 19</p></div>
+  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 5, 2026 · Revision 20</p></div>
 </footer>
 
 <dialog class="bdlg" id="bioDlg" aria-labelledby="bdlg-h">
@@ -1444,7 +1446,7 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !mnav.h
 /* ---------------- Copy buttons ---------------- */
 document.querySelectorAll('.copy').forEach(function(b){
   b.addEventListener('click', function(){
-    var v=b.getAttribute('data-copy');
+    var v=b.getAttribute('data-copy')||(window.TMMail?TMMail(b.getAttribute('data-copy-mail')):b.previousElementSibling.textContent);
     function done(){ b.textContent='Copied'; setTimeout(function(){b.textContent='Copy';},1600); }
     try{ navigator.clipboard.writeText(v).then(done, function(){ sel(); }); }catch(err){ sel(); }
     function sel(){ var el=b.previousElementSibling; var r=document.createRange(); r.selectNodeContents(el); var s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent='Selected'; setTimeout(function(){b.textContent='Copy';},1600); }
