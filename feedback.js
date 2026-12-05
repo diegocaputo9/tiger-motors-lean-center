@@ -92,6 +92,8 @@ css.textContent =
   '.fbk-note{display:inline-flex;align-items:center;gap:4px;color:var(--orange-2,#F2994A);font:600 21px/1 "Caveat","Bradley Hand","Segoe Print","Comic Sans MS",cursive;transform:rotate(-4deg);transform-origin:left center;white-space:nowrap;user-select:none}' +
   '.fbk-note svg{flex:none;opacity:.85}' +
   'html[data-mode="light"] .fbk-note{color:#B65410}' +
+  // narrow screens: the note sits under the button, so the arrow turns to point up at it
+  '@media (max-width:640px){.fbk-wrap{flex-direction:column;align-items:flex-start;gap:2px}.fbk-note{margin-left:34px;transform:rotate(-3deg)}.fbk-note svg{transform:rotate(90deg) translate(-6px,2px)}}' +
   '.fbk-dlg::backdrop{background:rgba(4,10,18,.6);backdrop-filter:blur(4px)}' +
   '.fbk-form,.fbk-done{display:grid;gap:14px;padding:28px}' +
   '.fbk-form[hidden],.fbk-done[hidden]{display:none}' +
