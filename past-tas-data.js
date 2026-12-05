@@ -27,7 +27,7 @@ window.TM_PAST_TAS = [
     links: [{ t: 'Instagram', u: 'https://www.instagram.com/abigail.l.williams/' }],
     projects: ['Improved the lab lectures, slides and scripts', 'Color-coded vests to quickly identify team members', 'Scheduling tools for the lab spaces'],
     story: 'Being in the lab taught me how lean systems apply to everyday tasks, not just manufacturing. I use lean thinking in every aspect of my life, not just my professional career.',
-    bio: ['Abigail Williams is a two-time graduate of Auburn University, with a Bachelor’s (’25) and Master’s (’26) in Industrial and Systems Engineering. She began her professional career with Siemens Energy in 2022, working in Field Service International. After graduating from Auburn, she joined Siemens Energy full time in Field Service Operational Improvement. She continues to work for them under their new name, Omterra, and loves her job!'],
+    bio: ['Abigail Williams is from Orlando, Florida, and is a two-time graduate of Auburn University, with a Bachelor’s (’25) and Master’s (’26) in Industrial and Systems Engineering. She was named the 2025 JT Black Lean Engineering Student of the Year. She began her professional career with Siemens Energy in 2022, working in Field Service International. After graduating from Auburn, she joined Siemens Energy full time in Field Service Operational Improvement. She continues to work for them under their new name, Omterra, and loves her job!'],
     pics: [
       { src: 'past-tas/abigail-williams-3.jpg', cap: 'Carly and Abigail’s last lab' },
       { src: 'past-tas/abigail-williams-4.jpg', cap: 'On the line in the Tiger Motors lab' },
