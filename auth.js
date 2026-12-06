@@ -127,7 +127,9 @@ function catchupHTML(){
   var rows = b.map(function(x){ var m = TM.BYK[x.k];
     return '<li><a href="modules#mod-' + x.k + '"><span class="cu-mod">Module ' + (+m.n) + ' · ' + esc(m.name) + '</span><b>' + esc(x.quiz ? 'Module ' + (+m.n) + ' quiz' : x.t) + '</b>' + (isNew(x.id) ? NEWTAG : '') + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>';
   }).join('');
-  return '<div class="ab-catch"><p class="cu-h"><b>Still to do from earlier modules</b><span>' + b.length + (b.length === 1 ? ' item' : ' items') + ' needed for the certificate</span></p><ul>' + rows + '</ul></div>';
+  // on phones (styles.css) the list folds away: the header shortens to "Still to do · N" with a Review link
+  return '<div class="ab-catch"><p class="cu-h"><b>Still to do<i class="cu-long"> from earlier modules</i></b><span>' + b.length + '<i class="cu-long">' + (b.length === 1 ? ' item' : ' items') + ' needed for the certificate</i></span>' +
+    '<a class="cu-go" href="modules#mod-' + b[0].k + '">Review <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p><ul>' + rows + '</ul></div>';
 }
 
 /* ---------- progress ---------- */

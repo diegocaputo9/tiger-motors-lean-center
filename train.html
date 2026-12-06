@@ -456,6 +456,48 @@ html[data-mode="light"] .lw-row li{border:1px solid rgba(12,35,64,.1);box-shadow
 .cred svg{width:20px;height:20px;color:var(--orange);flex:none}
 a.cred{text-decoration:none;transition:border-color .2s}
 a.cred:hover{border-color:var(--orange)}
+
+/* ---------- phones: a shorter page ---------- */
+@media (max-width:640px){
+  /* article: slightly smaller reading size, tighter numbered questions */
+  .art-body>p{font-size:16.5px;line-height:1.65;margin-top:16px}
+  .art-body>p.lead{font-size:18.5px}
+  .art-list li{font-size:16px}
+  .art-q li{padding:14px 16px 14px 54px;font-size:15px}
+  .art-q li::before{left:14px;top:14px;width:28px;height:28px}
+  .art-hero img{height:260px}
+  .art-trio img{height:150px}
+  /* capabilities: swipe sideways, one card at a time, instead of six tall cards in a column */
+  .caps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 10px;scroll-padding-inline:16px}
+  .caps::-webkit-scrollbar{display:none}
+  .cap{scroll-snap-align:start}
+  .cap-txt{padding:20px 20px 16px}
+  .cap h3{font-size:24px}
+  .cap-txt>p:last-child{font-size:14.5px}
+  .cap-col{height:150px}
+  .cap-more{padding:2px 20px 20px}
+  .cap-tools{font-size:14.5px}
+  /* lab technology: two columns of short rows */
+  .tech{grid-template-columns:1fr 1fr;gap:24px 16px;padding:12px 0}
+  .tech-col.all{grid-column:1/-1}
+  .tech h3{font-size:21px}
+  .tech ul{gap:12px;margin-top:12px}
+  .tech li b{font-size:14.5px}
+  .tech li small{font-size:12.5px}
+  /* logos: three across (21 = 7 full rows) on shorter tiles */
+  .lw{gap:8px}
+  .lw-row li,.lw-row li:first-child,.lw-row:nth-child(2) li:first-child,.lw-row:nth-child(3) li:first-child{height:60px;padding:8px 12px;border-radius:12px}
+  .lw-row img{max-height:30px}
+  .lw-row li.lg-sq img{max-height:44px}
+  .lw-row li.wide img{max-height:24px}
+  /* ways to train: compact cards, buttons side by side */
+  .fmt{gap:12px;margin-top:20px}
+  .fmt-c{padding:20px 18px;gap:8px;border-radius:18px}
+  .fmt-c h3{font-size:24px}
+  .fmt-c p{font-size:14.5px}
+  .fmt-c .pill{margin-top:4px}
+  .t-sec{padding-top:52px}
+}
 </style>
 <body>
 <header class="top">
@@ -713,7 +755,7 @@ a.cred:hover{border-color:var(--orange)}
     <style>.foot-links{display:flex;flex-wrap:wrap;gap:6px 18px;width:100%;margin-top:10px;font-size:13px}.foot-links a{color:inherit;opacity:.75;text-decoration:none;padding:6px 0}.foot-links a:hover{opacity:1;text-decoration:underline}</style><nav class="foot-links" aria-label="Site pages"><a href="modules">Learning modules</a><a href="train">Hands-on Lean training</a><a href="testimonials">Testimonials</a><a href="past-tas">Past TAs</a><a href="news">News</a><a href="https://eng.auburn.edu/insy/" target="_blank" rel="noopener">Auburn Industrial and Systems Engineering</a></nav>
     <button type="button" class="fbk-open" data-feedback>We want to hear your feedback</button>
   </div>
-  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 6, 2026 · Revision 279</p></div>
+  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 6, 2026 · Revision 280</p></div>
 </footer>
 <script>
 (function(){
@@ -750,7 +792,7 @@ f.addEventListener('submit',function(e){ e.preventDefault(); var ok=true;
 })();
 })();
 </script>
-<template id="rsDeps"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script><script src="auth.js?v=e4958c6e"></script></template>
+<template id="rsDeps"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script><script src="auth.js?v=a00741e4"></script></template>
 <script defer src="resources.js?v=169f4251"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7c29d6c7d06f4afba228776982c5e17a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
