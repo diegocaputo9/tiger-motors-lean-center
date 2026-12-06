@@ -257,7 +257,7 @@ function pdate(s){
 }
 function calcAll(paper){ if(!paper) return; [].forEach.call(paper.querySelectorAll('[data-calc]'), function(w){ var f = CALC[w.getAttribute('data-calc')]; if(f) try { f(w); } catch(e){} }); }
 function lineChart(el, opt){ // opt: {labels, series:[{vals, cls, dash}], max, min, band}
-  var W = 760, H = 260, L = 40, R = 14, T = 14, B = 30, n = opt.labels.length, iw = W - L - R, ih = H - T - B;
+  var W = 760, H = 260, L = 40, R = opt.series.some(function(x){ return x.label; }) ? 58 : 14, T = 16, B = 30, n = opt.labels.length, iw = W - L - R, ih = H - T - B;
   var x = function(i){ return L + (n > 1 ? i * iw / (n - 1) : iw / 2); }, y = function(v){ return T + ih - (v - opt.min) / (opt.max - opt.min) * ih; };
   var g = '';
   if(opt.band){ g += '<rect x="' + L + '" y="' + y(2) + '" width="' + iw + '" height="' + (y(0) - y(2)) + '" class="bd-r"/><rect x="' + L + '" y="' + y(4) + '" width="' + iw + '" height="' + (y(2) - y(4)) + '" class="bd-y"/><rect x="' + L + '" y="' + y(5) + '" width="' + iw + '" height="' + (y(4) - y(5)) + '" class="bd-g"/>'; }
@@ -267,7 +267,7 @@ function lineChart(el, opt){ // opt: {labels, series:[{vals, cls, dash}], max, m
     var d = '', pts = '';
     s.vals.forEach(function(v, i){ if(!isFinite(v)) { d += ' '; return; } d += (d && !/ $/.test(d) ? ' L' : ' M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); pts += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="' + (s.dot || 4) + '" class="' + s.cls + (s.color ? ' sc-' + band(v) : '') + '"/>'; });
     g += '<path d="' + d.trim() + '" class="ln ' + s.cls + '"' + (s.dash ? ' stroke-dasharray="7 6"' : '') + '/>' + pts;
-    if(s.label){ var li = -1; s.vals.forEach(function(v, i){ if(isFinite(v)) li = i; }); if(li >= 0){ var lx = x(li), ly = y(s.vals[li]) + (s.below ? 18 : -10); g += '<text x="' + Math.min(lx, W - R - 2) + '" y="' + ly + '" class="lgl ' + s.cls + '" text-anchor="' + (li > n - 3 ? 'end' : 'middle') + '">' + s.label + '</text>'; } }
+    if(s.label){ var li = -1; s.vals.forEach(function(v, i){ if(isFinite(v)) li = i; }); if(li >= 0) g += '<text x="' + (x(li) + 9).toFixed(1) + '" y="' + (y(s.vals[li]) + 4).toFixed(1) + '" class="lgl ' + s.cls + '" text-anchor="start">' + s.label + '</text>'; } // to the right of the last point: never clipped, never on its own line
   });
   el.innerHTML = svg(W, H, g, 'rs-svg');
 }
@@ -338,7 +338,7 @@ var CALC = {
       out(r, 'r-st', isFinite(gap) ? (gap >= 0 ? 'On track' : 'Below goal') : '', isFinite(gap) ? (gap >= 0 ? 'ok' : 'bad') : '');
     });
     out(w, 'ytd', fmt(n ? sum / n : NaN, 2)); out(w, 'last', fmt(last, 1)); out(w, 'on', n ? on + ' of ' + n : '–'); out(w, 'end', fmt(b, 1));
-    var ch = w.querySelector('[data-chart]'); if(ch) { var la = -1; acts.forEach(function(v, i){ if(isFinite(v)) la = i; }); var low = la < 0 || !(acts[la] >= goals[la]); lineChart(ch, { labels: MONTHS, min: 0, max: 5, step: 1, series: [{ vals: goals, cls: 'goal', dash: true, dot: 3.5, label: 'Goal', below: !low }, { vals: acts, cls: 'act', dot: 5, label: 'Actual', below: low }] }); }
+    var ch = w.querySelector('[data-chart]'); if(ch) lineChart(ch, { labels: MONTHS, min: 0, max: 5, step: 1, series: [{ vals: goals, cls: 'goal', dash: true, dot: 3.5, label: 'Goal' }, { vals: acts, cls: 'act', dot: 5, label: 'Actual' }] });
   },
   combo: function(w){
     var units = num(k(w, 'units')), avail = num(k(w, 'avail')), tk = k(w, 'takt');

@@ -199,7 +199,7 @@ html[data-mode="light"] .rs-item{background:#fff;border-color:rgba(12,35,64,.10)
 .rs-svg .tk{stroke:#D92D20;stroke-width:2.2;stroke-dasharray:6 4}.rs-svg .tkl{font:700 11.5px "IBM Plex Sans",sans-serif;fill:#D92D20}
 .rs-svg .ln{fill:none;stroke-width:2.6;stroke-linejoin:round}.rs-svg .ln.goal{stroke:#2C6E9B}.rs-svg .ln.act{stroke:#E87722;stroke-width:3.2}
 .rs-svg circle.goal{fill:#fff;stroke:#2C6E9B;stroke-width:2}.rs-svg circle.act{fill:#E87722;stroke:#fff;stroke-width:1.5}
-.rs-svg .lgl{font:600 11.5px "IBM Plex Sans",sans-serif}.rs-svg .lgl.goal{fill:#2C6E9B}.rs-svg .lgl.act{fill:#C2590F}
+.rs-svg .lgl{font:600 11.5px "IBM Plex Sans",sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.rs-svg .lgl.goal{fill:#2C6E9B}.rs-svg .lgl.act{fill:#C2590F}
 .rs-svg circle.sc-r{fill:#D92D20}.rs-svg circle.sc-y{fill:#E0A800}.rs-svg circle.sc-g{fill:#1F8A4C}
 .rs-svg .bd-r{fill:#FDECEA}.rs-svg .bd-y{fill:#FEF7DC}.rs-svg .bd-g{fill:#E9F7EE}
 /* standardized work combination table */
