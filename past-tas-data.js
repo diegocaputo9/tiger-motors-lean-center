@@ -71,6 +71,17 @@ window.TM_PAST_TAS = [
       { src: 'past-tas/jonathan-white-4.jpg', cap: 'The CFM LEAP-1B engine' }
     ]
   },
+  // from his spotlight form, 2026-12-06
+  {
+    name: 'Ali Aldubaisi',
+    years: 'Spring 2014 – Fall 2019',
+    now: 'Assistant Professor, Yamamah University',
+    photo: 'past-tas/ali-aldubaisi.jpg',
+    linkedin: 'https://www.linkedin.com/in/alialdubaisi',
+    projects: ['Helped colleagues and fellow students with projects across the lab', 'Saw the lab grow from an empty basement into a mini assembly plant'],
+    story: 'The lab helped me develop myself more than I developed parts of the lab. It had many smart people and very supportive leadership from Dr. Devall, who was always there to provide the leadership the lab needed to grow organically. I have seen it grow from a simple empty basement that no one knew about to a mini assembly plant with almost every key feature of a manufacturing system. It shaped my understanding of lean manufacturing, leadership and management: I learned skills and experienced concepts that many experienced manufacturing professionals don’t fully comprehend.',
+    bio: ['Dr. Aldubaisi is an assistant professor at Yamamah University in Khobar, Saudi Arabia, where he teaches lean six sigma, industrial automation and manufacturing processes. He is also the co-op coordinator for the College of Engineering. His research focuses on reliability and maintenance in energy and power systems. Before joining YU he was a professor of practice at New Mexico State University, and before that he worked in manufacturing as a reliability engineer and continuous improvement consultant.']
+  },
   // from his spotlight form, 2026-12-05
   {
     name: 'Gang Hao',

@@ -61,7 +61,7 @@ function build(){
 }
 function open(slug){
   if(!dlg) build();
-  if(!dlg.open){ dlg.classList.remove('closing'); dlg.showModal(); if(fab) fab.classList.add('hide'); }
+  if(!dlg.open){ dlg.classList.remove('closing'); dlg.showModal(); document.documentElement.classList.add('rs-open'); if(fab) fab.classList.add('hide'); }
   stack = []; if(slug) stack.push(slug);
   render();
   ready().then(function(){ render(); }, function(){ body.innerHTML = '<p class="rs-msg">The library could not load. Check your connection and try again.</p>'; });
@@ -71,12 +71,12 @@ function close(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){ dlg.close(); return done(); }
   dlg.classList.add('closing');
   setTimeout(function(){ dlg.close(); dlg.classList.remove('closing'); done(); }, 260);
-  function done(){ if(fab) fab.classList.remove('hide'); if(/^#resources/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); }
+  function done(){ document.documentElement.classList.remove('rs-open'); if(fab) fab.classList.remove('hide'); if(/^#resources/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); }
 }
 function render(){
   var slug = stack[stack.length - 1];
-  backBtn.hidden = !slug; wideBtn.hidden = !slug; dlg.classList.toggle('reading', !!slug);
-  if(!slug){ setWide(false); titleEl.textContent = 'Resource library'; }
+  backBtn.hidden = !slug; wideBtn.hidden = false; dlg.classList.toggle('reading', !!slug);
+  if(!slug) titleEl.textContent = 'Resource library';
   var A = window.TMAuth;
   if(!A || !A.state.ready){ body.innerHTML = '<div class="rs-spin" role="status" aria-label="Loading"></div>'; return; }
   if(!A.state.user) return gate();
@@ -140,7 +140,7 @@ function reader(slug){
     if(paper.querySelector('[data-wide]')) setWide(true);
     calcAll(paper); even(paper);
     if(ro) ro.disconnect();
-    if(window.ResizeObserver){ var rw = 0; ro = new ResizeObserver(function(){ var w = paper.clientWidth; if(w !== rw){ rw = w; even(paper); } }); ro.observe(paper); }
+    if(window.ResizeObserver){ var rw = 0; ro = new ResizeObserver(function(){ var w = paper.clientWidth; if(w !== rw){ rw = w; even(paper); if(paper.querySelector('[data-calc="combo"]')) calcAll(paper); } }); ro.observe(paper); }
     body.scrollTop = restoreTo != null ? restoreTo : 0; restoreTo = null; body.focus({ preventScroll: true });
   }).catch(function(){ body.innerHTML = '<p class="rs-msg">This document could not load. Please try again.</p>'; });
 }
@@ -176,20 +176,35 @@ function onInput(e){
   if(el.closest('table.eq')){ cancelAnimationFrame(evenT); evenT = requestAnimationFrame(function(){ even(paper); }); }
 }
 var evenT;
+/* print or save as PDF: the document is copied into a hidden frame that holds nothing else, and printed from there */
+var PAGE = { 'landscape': [986, '9mm'], 'A3 landscape': [1519, '9mm'] }; // printable width in CSS px (smallest common paper), margin
 function printDoc(){
   var paper = $('.rs-paper', body); if(!paper) return;
-  var old = document.getElementById('rsPrint'); if(old) old.remove();
-  var wrap = document.createElement('div'); wrap.id = 'rsPrint'; wrap.appendChild(paper.cloneNode(true)); document.body.appendChild(wrap);
-  var pg = paper.querySelector('[data-page]'), st = document.getElementById('rsPage'); if(st) st.remove();
-  st = document.createElement('style'); st.id = 'rsPage';
-  st.textContent = '@page{size:' + (pg ? pg.getAttribute('data-page') : 'auto') + ';margin:' + (pg ? '9mm' : '14mm') + '}';
-  document.head.appendChild(st);
-  var t = document.title; document.title = titleEl.textContent + ' · Tiger Motors Lean Education Center';
-  document.documentElement.classList.add('rs-printing');
-  function after(){ document.documentElement.classList.remove('rs-printing'); document.title = t; wrap.remove(); st.remove(); removeEventListener('afterprint', after); }
-  addEventListener('afterprint', after);
-  window.print();
-  setTimeout(function(){ if(document.getElementById('rsPrint')) after(); }, 1500);
+  var old = document.getElementById('rsPrintFrame'); if(old) old.remove();
+  var pg = paper.querySelector('[data-page]'), size = pg ? pg.getAttribute('data-page') : 'auto', pw = PAGE[size] || [688, '14mm'];
+  var css = [].map.call(document.querySelectorAll('link[rel="stylesheet"]'), function(l){ return /resources\.css|fonts\.googleapis/.test(l.href) ? '<link rel="stylesheet" href="' + esc(l.href) + '">' : ''; }).join('');
+  var clone = paper.cloneNode(true);
+  [].forEach.call(clone.querySelectorAll('[contenteditable]'), function(el){ el.removeAttribute('contenteditable'); });
+  [].forEach.call(clone.querySelectorAll('tr[style]'), function(r){ r.style.height = ''; });
+  var fr = document.createElement('iframe'); fr.id = 'rsPrintFrame'; fr.setAttribute('aria-hidden', 'true'); fr.tabIndex = -1;
+  fr.style.cssText = 'position:fixed;left:-20000px;top:0;width:' + pw[0] + 'px;height:1200px;border:0;opacity:0;pointer-events:none';
+  document.body.appendChild(fr);
+  var d = fr.contentDocument;
+  d.open();
+  d.write('<!doctype html><html class="rs-pf" lang="en"><head><meta charset="utf-8"><base href="' + esc(location.href) + '"><title>' + esc(titleEl.textContent + ' · Tiger Motors Lean Education Center') + '</title>' + css +
+    '<style>@page{size:' + size + ';margin:' + pw[1] + '}</style></head><body><div id="rsPrint"></div></body></html>');
+  d.close();
+  d.getElementById('rsPrint').appendChild(d.importNode(clone, true));
+  var w = fr.contentWindow, fired = false;
+  function go(){
+    if(fired) return; fired = true;
+    even(d.querySelector('.rs-paper'));
+    w.addEventListener('afterprint', function(){ setTimeout(function(){ fr.remove(); }, 500); });
+    try { w.focus(); w.print(); } catch(e){ window.print(); }
+  }
+  function ready(){ (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(function(){ setTimeout(go, 60); }); }
+  if(d.readyState === 'complete') setTimeout(ready, 30); else fr.addEventListener('load', ready);
+  setTimeout(go, 2500); // print even if a font never finishes loading
 }
 function onClick(e){
   var t = e.target.closest('[data-rs],[data-rs-open],[data-rs-filter],a[data-res]'); if(!t) return;
@@ -252,6 +267,7 @@ function lineChart(el, opt){ // opt: {labels, series:[{vals, cls, dash}], max, m
     var d = '', pts = '';
     s.vals.forEach(function(v, i){ if(!isFinite(v)) { d += ' '; return; } d += (d && !/ $/.test(d) ? ' L' : ' M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); pts += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="' + (s.dot || 4) + '" class="' + s.cls + (s.color ? ' sc-' + band(v) : '') + '"/>'; });
     g += '<path d="' + d.trim() + '" class="ln ' + s.cls + '"' + (s.dash ? ' stroke-dasharray="7 6"' : '') + '/>' + pts;
+    if(s.label){ var li = -1; s.vals.forEach(function(v, i){ if(isFinite(v)) li = i; }); if(li >= 0){ var lx = x(li), ly = y(s.vals[li]) + (s.below ? 18 : -10); g += '<text x="' + Math.min(lx, W - R - 2) + '" y="' + ly + '" class="lgl ' + s.cls + '" text-anchor="' + (li > n - 3 ? 'end' : 'middle') + '">' + s.label + '</text>'; } }
   });
   el.innerHTML = svg(W, H, g, 'rs-svg');
 }
@@ -322,7 +338,7 @@ var CALC = {
       out(r, 'r-st', isFinite(gap) ? (gap >= 0 ? 'On track' : 'Below goal') : '', isFinite(gap) ? (gap >= 0 ? 'ok' : 'bad') : '');
     });
     out(w, 'ytd', fmt(n ? sum / n : NaN, 2)); out(w, 'last', fmt(last, 1)); out(w, 'on', n ? on + ' of ' + n : '–'); out(w, 'end', fmt(b, 1));
-    var ch = w.querySelector('[data-chart]'); if(ch) lineChart(ch, { labels: MONTHS, min: 0, max: 5, step: 1, band: true, series: [{ vals: goals, cls: 'goal', dash: true, dot: 3 }, { vals: acts, cls: 'act', color: true, dot: 5 }] });
+    var ch = w.querySelector('[data-chart]'); if(ch) { var la = -1; acts.forEach(function(v, i){ if(isFinite(v)) la = i; }); var low = la < 0 || !(acts[la] >= goals[la]); lineChart(ch, { labels: MONTHS, min: 0, max: 5, step: 1, series: [{ vals: goals, cls: 'goal', dash: true, dot: 3.5, label: 'Goal', below: !low }, { vals: acts, cls: 'act', dot: 5, label: 'Actual', below: low }] }); }
   },
   combo: function(w){
     var units = num(k(w, 'units')), avail = num(k(w, 'avail')), tk = k(w, 'takt');
@@ -344,14 +360,28 @@ var CALC = {
     var tl = isFinite(takt) && takt > 0 ? '<line x1="' + X(takt) + '" x2="' + X(takt) + '" y1="0" y2="30" class="ctk"/>' : '';
     var head = w.querySelector('[data-o="scale"]');
     if(head){ var hs = ''; for(var v2 = 0; v2 <= S + 1e-9; v2 += st * 2) hs += '<span style="left:' + (v2 / S * 100) + '%">' + fmt(v2) + '</span>'; if(tl) hs += '<b style="left:' + (takt / S * 100) + '%">Takt ' + fmt(takt, 1) + ' s</b>'; head.innerHTML = hs; }
+    // a walk starts where the hand work of its row ends and finishes at the start of the next row's hand work,
+    // so it is drawn as a zigzag that crosses into the row below (half in each row)
+    var cw = (rows[0] && rows[0].querySelector('.cc') ? rows[0].querySelector('.cc').clientWidth : 0) || 450, sx = cw / 1000;
+    function zig(xa, ya, xb, yb, rh){
+      var sy = rh / 30, ax = xa * sx, ay = ya * sy, bx = xb * sx, by = yb * sy, L = Math.hypot(bx - ax, by - ay);
+      if(L < 1) return '';
+      var n = Math.max(2, Math.round(L / 7)), ux = (bx - ax) / L, uy = (by - ay) / L, px = -uy * 3.2, py = ux * 3.2, p = 'M' + xa.toFixed(1) + ' ' + ya.toFixed(1);
+      for(var j = 1; j <= n; j++){ var f = j / n, side = j === n ? 0 : (j % 2 ? 1 : -1); p += ' L' + ((ax + (bx - ax) * f + px * side) / sx).toFixed(1) + ' ' + ((ay + (by - ay) * f + py * side) / sy).toFixed(1); }
+      return '<path d="' + p + '" class="c-w"/>';
+    }
     rows.forEach(function(r, i){
-      var c = r.querySelector('.cc'), g = segs[i], d = grid;
+      var c = r.querySelector('.cc'), g = segs[i], d = grid, rh = c.clientHeight || 30, prev = segs[i - 1], next = segs[i + 1];
       if(g.any){
         var x0 = X(g.s), x1 = X(g.s + g.h);
-        if(g.h) d += '<line x1="' + x0 + '" x2="' + x1 + '" y1="13" y2="13" class="c-h"/>';
-        if(g.a) d += '<line x1="' + x1 + '" x2="' + X(g.s + g.h + g.a) + '" y1="20" y2="20" class="c-a"/>';
-        if(g.w){ var p = 'M' + x1 + ' 13', xs = x1, xe = X(g.s + g.h + g.w), stp = Math.max(4, (xe - xs) / Math.max(2, Math.round((xe - xs) / 9))), up = true; while(xs + stp <= xe + .01){ xs += stp; p += ' L' + xs.toFixed(1) + ' ' + (up ? 8 : 18); up = !up; } d += '<path d="' + p + '" class="c-w"/>'; }
-        if(i && segs[i - 1].any) d += '<line x1="' + x0 + '" x2="' + x0 + '" y1="0" y2="13" class="c-v"/>';
+        if(g.h) d += '<line x1="' + x0 + '" x2="' + x1 + '" y1="15" y2="15" class="c-h"/>';
+        if(g.a) d += '<line x1="' + x1 + '" x2="' + X(g.s + g.h + g.a) + '" y1="21" y2="21" class="c-a"/>';
+        if(g.w) d += zig(x1, 15, X(g.s + g.h + g.w / 2), 30, rh); // first half of the walk, down to the next row
+        else if(next && next.any) d += '<line x1="' + x1 + '" x2="' + x1 + '" y1="15" y2="30" class="c-v"/>';
+      }
+      if(prev && prev.any){
+        if(prev.w) d += zig(X(prev.s + prev.h + prev.w / 2), 0, X(prev.s + prev.h + prev.w), 15, rh); // second half, ending where this row starts
+        else if(g.any) d += '<line x1="' + X(g.s) + '" x2="' + X(g.s) + '" y1="0" y2="15" class="c-v"/>';
       }
       d += tl;
       c.innerHTML = '<svg viewBox="0 0 1000 30" preserveAspectRatio="none" xmlns="' + SVGNS + '">' + d + '</svg>';

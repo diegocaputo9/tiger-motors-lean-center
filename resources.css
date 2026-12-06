@@ -16,7 +16,9 @@
 /* the panel: a native dialog pinned to the right edge (full screen on phones) */
 .rs-dlg{position:fixed;inset:0 0 0 auto;margin:0;height:100%;max-height:none;width:min(560px,100vw);max-width:100vw;padding:0;border:0;background:transparent;color:var(--ink,#E9EEF4);overflow:visible}
 .rs-dlg.wide{width:min(980px,100vw)}
-.rs-dlg::backdrop{background:rgba(3,9,17,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.rs-dlg::backdrop{background:rgba(3,9,17,.55)}
+/* while the panel is open the page behind it stops animating, so nothing repaints under a scrolling document */
+html.rs-open body>:not(.rs-dlg),html.rs-open body>:not(.rs-dlg) *,html.rs-open body>:not(.rs-dlg) *::before,html.rs-open body>:not(.rs-dlg) *::after{animation-play-state:paused!important}
 .rs-dlg[open] .rs-panel{animation:rsIn .55s cubic-bezier(.22,1.2,.36,1)}
 .rs-dlg.closing .rs-panel{animation:rsOut .28s cubic-bezier(.4,0,1,1) forwards}
 .rs-dlg.closing::backdrop{opacity:0;transition:opacity .28s}
@@ -113,7 +115,7 @@ html[data-mode="light"] .rs-item{background:#fff;border-color:rgba(12,35,64,.10)
 .rs-call ol,.rs-call ul{margin:4px 0 0}
 .rs-qs li{margin:6px 0}
 .rs-qs li::marker{color:#E87722}
-.rs-try{background:#F4F7F2;border-left:3px solid #2F8F5B;padding:10px 14px;border-radius:0 10px 10px 0}
+.rs-try{background:#F5F7FA;border:1px solid #E1E7EE;padding:10px 14px;border-radius:10px}
 .rs-steps li{margin:8px 0}
 .rs-foot{margin-top:26px;font-size:13px;color:#6A7686}
 .rs-note{font-size:13.5px;color:#4A5666}
@@ -121,6 +123,7 @@ html[data-mode="light"] .rs-item{background:#fff;border-color:rgba(12,35,64,.10)
 .rs-tbl th,.rs-form th{text-align:left;font:600 12px "IBM Plex Sans",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#4A5666;background:#F2F5F9;padding:8px 9px;border:1px solid #DCE3EB}
 .rs-tbl td{padding:9px 9px;border:1px solid #E3E9F0;vertical-align:top}
 .rs-tbl small{color:#6A7686}
+.rs-tbl.eq td{vertical-align:middle}
 .rs-form td{border:1px solid #CFD8E2;padding:7px 8px;vertical-align:top;height:34px}
 .rs-form td.n{width:42px;text-align:center;color:#6A7686;font-variant-numeric:tabular-nums}
 .rs-form td.s{background:#FAFBFD;vertical-align:middle}
@@ -194,16 +197,17 @@ html[data-mode="light"] .rs-item{background:#fff;border-color:rgba(12,35,64,.10)
 .rs-svg .br{fill:#0C2340}.rs-svg .br.under{fill:#2C6E9B}.rs-svg .br.over{fill:#D92D20}
 .rs-svg .br.sc-r{fill:#E5675A}.rs-svg .br.sc-y{fill:#E8B923}.rs-svg .br.sc-g{fill:#2E9E5B}
 .rs-svg .tk{stroke:#D92D20;stroke-width:2.2;stroke-dasharray:6 4}.rs-svg .tkl{font:700 11.5px "IBM Plex Sans",sans-serif;fill:#D92D20}
-.rs-svg .ln{fill:none;stroke-width:2.6;stroke-linejoin:round}.rs-svg .ln.goal{stroke:#0C2340}.rs-svg .ln.act{stroke:#E87722;stroke-width:3}
-.rs-svg circle.goal{fill:#fff;stroke:#0C2340;stroke-width:2}.rs-svg circle.act{fill:#E87722;stroke:#fff;stroke-width:1.5}
+.rs-svg .ln{fill:none;stroke-width:2.6;stroke-linejoin:round}.rs-svg .ln.goal{stroke:#2C6E9B}.rs-svg .ln.act{stroke:#E87722;stroke-width:3.2}
+.rs-svg circle.goal{fill:#fff;stroke:#2C6E9B;stroke-width:2}.rs-svg circle.act{fill:#E87722;stroke:#fff;stroke-width:1.5}
+.rs-svg .lgl{font:600 11.5px "IBM Plex Sans",sans-serif}.rs-svg .lgl.goal{fill:#2C6E9B}.rs-svg .lgl.act{fill:#C2590F}
 .rs-svg circle.sc-r{fill:#D92D20}.rs-svg circle.sc-y{fill:#E0A800}.rs-svg circle.sc-g{fill:#1F8A4C}
 .rs-svg .bd-r{fill:#FDECEA}.rs-svg .bd-y{fill:#FEF7DC}.rs-svg .bd-g{fill:#E9F7EE}
 /* standardized work combination table */
 .rs-paper .tw>table.rs-combo{min-width:880px}
 .rs-combo td,.rs-combo th{padding:4px 6px;height:30px}
 .rs-combo th.t,.rs-combo td.t{width:52px;text-align:center}
-.rs-combo .cc{padding:0!important;width:52%}
-.rs-combo .cc svg{display:block;width:100%;height:30px}
+.rs-combo .cc{padding:0!important;width:52%;position:relative}
+.rs-combo tbody .cc svg{position:absolute;left:0;top:0;width:100%;height:calc(100% + 1px);display:block;overflow:visible}
 .rs-combo .cg{stroke:#E8EDF3;stroke-width:1;vector-effect:non-scaling-stroke}.rs-combo .cg2{stroke:#CBD5E0}
 .rs-combo .c-h{stroke:#0C2340;stroke-width:2.6;vector-effect:non-scaling-stroke}
 .rs-combo .c-a{stroke:#2C6E9B;stroke-width:2;stroke-dasharray:6 4;vector-effect:non-scaling-stroke}
@@ -213,6 +217,7 @@ html[data-mode="light"] .rs-item{background:#fff;border-color:rgba(12,35,64,.10)
 .cscale{position:relative;height:30px;font:500 10.5px "IBM Plex Sans",sans-serif;color:#4A5666;text-transform:none;letter-spacing:0}
 .cscale span{position:absolute;bottom:2px;transform:translateX(-50%)}
 .cscale span:first-child{transform:none}
+.cscale span:last-of-type{transform:translateX(-100%)}
 .cscale b{position:absolute;top:0;transform:translateX(-50%);color:#D92D20;font-weight:700;white-space:nowrap;font-size:10.5px}
 .rs-combo tfoot td{background:#F6F8FB;font-weight:700}
 /* value stream map icon legend */
@@ -235,57 +240,70 @@ html[data-mode="light"] .rs-item{background:#fff;border-color:rgba(12,35,64,.10)
 .rs-fish .eff-h{position:absolute;left:83%;top:26.5%;width:15.4%;font:700 11.5px "IBM Plex Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#C2590F;text-align:center}
 /* 5 whys */
 .rs-why{display:grid;grid-template-columns:1fr 46px 1fr;margin:0 0 6px}
+.rs-why .wq,.rs-why .wa{break-inside:avoid}
 .rs-why .hd{font:600 12px "IBM Plex Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#0C2340;text-align:center;padding:4px 0}
-.rs-why .q,.rs-why .a{border:1.5px solid #0C2340;border-radius:10px;min-height:84px;padding:8px 10px 8px 38px;position:relative;margin-bottom:10px;line-height:1.45}
-.rs-why .a{padding-left:12px;border-color:#C2590F;background:#FFFBF7}
-.rs-why .q::before{content:attr(data-n);position:absolute;left:9px;top:8px;width:22px;height:22px;border-radius:50%;background:#0C2340;color:#fff;font:700 12px/22px "IBM Plex Sans",sans-serif;text-align:center}
+.rs-why .wq,.rs-why .wa{border:1.5px solid #0C2340;border-radius:10px;min-height:84px;padding:8px 10px 8px 38px;position:relative;margin-bottom:10px;line-height:1.45}
+.rs-why .wa{padding-left:12px;border-color:#C2590F;background:#FFFBF7}
+.rs-why .wq::before{content:attr(data-n);position:absolute;left:9px;top:8px;width:22px;height:22px;border-radius:50%;background:#0C2340;color:#fff;font:700 12px/22px "IBM Plex Sans",sans-serif;text-align:center}
 .rs-why .ar{position:relative}
-.rs-why .ar svg{position:absolute;left:0;top:0;width:46px;height:calc(100% + 10px);overflow:visible}
+.rs-why .ar svg{position:absolute;left:0;top:0;width:46px;height:100%;overflow:visible}
 .rs-why .ar svg *{vector-effect:non-scaling-stroke}
-@media (max-width:620px){.rs-why{grid-template-columns:1fr}.rs-why .ar{display:none}.rs-why .a{margin-top:-4px}}
-/* A3 */
-.rs-a3doc{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-.rs-a3doc>div{display:flex;flex-direction:column}
-.rs-a3doc .rs-sec{flex:1}
+@media (max-width:620px){.rs-why{grid-template-columns:1fr}.rs-why .ar{display:none}.rs-why .wa{margin-top:-4px}}
+/* A3: one sheet, sections separated by lines */
+.rs-a3doc{display:grid;grid-template-columns:1fr 1fr;border:2px solid #0C2340;border-radius:4px;background:#fff}
+.rs-a3doc>div{display:flex;flex-direction:column;min-width:0}
+.rs-a3doc>div:first-child{border-right:2px solid #0C2340}
+.rs-a3doc .rs-sec{flex:1;border:0;border-radius:0;margin:0;border-bottom:1px solid #0C2340;background:none}
+.rs-a3doc>div>.rs-sec:last-child{border-bottom:0}
+.rs-a3doc .rs-sec>b{background:none;color:#0C2340;padding:8px 12px 2px;font-size:12px}
+.rs-a3doc .rs-sec>b small{color:#4A5666;opacity:1}
+.rs-a3doc .rs-sec>b small a{color:#9A460C!important}
+.rs-a3doc .rs-sec>b .f{border-bottom:1px solid #9AA8B8!important}
+.rs-a3doc .rs-sec>.f{padding:4px 12px 10px;background-position:0 4px}
+.rs-a3doc .rs-sec .tw{margin:4px 0 0}
+.rs-paper .rs-a3doc .tw>table{min-width:0;font-size:12.5px}.rs-a3doc .rs-form th{font-size:10.5px;padding:6px 5px;letter-spacing:.02em}.rs-a3doc .rs-form td{padding:6px 5px}
+.rs-a3doc .rs-form th:first-child,.rs-a3doc .rs-form td:first-child{border-left:0}
+.rs-a3doc .rs-form th:last-child,.rs-a3doc .rs-form td:last-child{border-right:0}
 .rs-a3h1{display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:end;border-bottom:3px solid #0C2340;padding-bottom:10px;margin-bottom:12px}
 .rs-a3h1 .th{font:500 26px/1.2 "Fraunces",Georgia,serif;color:#0C2340;border-bottom:1px dashed #9AA8B8;min-height:34px}
 .rs-a3h1 small{display:block;font:600 11px "IBM Plex Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#C2590F}
 .rs-a3h1 .rs-meta{margin:0;grid-template-columns:repeat(3,minmax(120px,1fr))}
 .rs-a3doc tr.st-r td{background:#FDECEA}.rs-a3doc tr.st-y td{background:#FEF7DC}.rs-a3doc tr.st-g td{background:#E9F7EE}
 .rs-a3doc td.o[data-o="r-st"]{font-size:12.5px}
-@media (max-width:760px){.rs-a3doc,.rs-a3h1{grid-template-columns:1fr}}
+@media (max-width:760px){.rs-a3doc,.rs-a3h1{grid-template-columns:1fr}.rs-a3doc>div:first-child{border-right:0;border-bottom:1px solid #0C2340}}
 
-/* printing: only the document */
-@media print{
-  html.rs-printing body>*:not(#rsPrint){display:none!important}
-  html.rs-printing,html.rs-printing body{background:#fff!important}
-  #rsPrint{display:block!important}
-  #rsPrint .rs-paper{box-shadow:none;border-radius:0;padding:0}
-  #rsPrint .tw{overflow:visible}
-  #rsPrint .tw>table{min-width:0}
-  #rsPrint .rs-form tr,#rsPrint .rs-box,#rsPrint .rs-call{break-inside:avoid}
-  #rsPrint h2,#rsPrint h3{break-after:avoid}
-  #rsPrint [contenteditable]:hover,#rsPrint [contenteditable]:focus{background:none;box-shadow:none}
-  /* keep every fill and color in the PDF, and print lines and text darker so nothing looks washed out */
-  #rsPrint,#rsPrint *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
-  #rsPrint .rs-paper{color:#0B1420;font-size:10.5pt}
-  #rsPrint .rs-lead,#rsPrint .rs-note,#rsPrint .rs-tbl small{color:#1E2A38}
-  #rsPrint .rs-form td,#rsPrint .rs-tbl td,#rsPrint .rs-form th,#rsPrint .rs-tbl th{border-color:#6F7E90!important}
-  #rsPrint .rs-form th,#rsPrint .rs-tbl th{color:#0B1420;background:#DDE5EE}
-  #rsPrint .rs-box>.f,#rsPrint .rs-meta label .f{border-color:#6F7E90}
-  #rsPrint .rs-paper .f[data-ph]:empty::before{color:#3F4D5E}
-  #rsPrint .rs-hint,#rsPrint .rs-kick+h1+.rs-lead{color:#1E2A38}
-  #rsPrint table.eq tbody tr:not(.sub){height:15mm!important}
-  #rsPrint .rs-fish-wrap,#rsPrint .tw{overflow:visible}
-  #rsPrint .rs-fish,#rsPrint .rs-combo{min-width:0;width:100%}
-  #rsPrint .rs-chart,#rsPrint .rs-sec,#rsPrint .rs-why,#rsPrint .rs-score{break-inside:avoid}
-  #rsPrint .rs-kick{display:none}
-  /* A3: fill the sheet (A3 landscape, 9 mm margins) */
-  #rsPrint .rs-a3page h1,#rsPrint .rs-a3page .rs-lead{display:none}
-  #rsPrint .rs-a3page .rs-a3doc{height:240mm}
-  #rsPrint .rs-a3page .rs-sec{break-inside:auto}
-}
-#rsPrint{display:none}
+/* printing: the document is copied into a hidden frame of its own (html.rs-pf) and printed from there,
+   so nothing from the page (its grain overlay, dark theme, animations) can land on the paper */
+:where(html.rs-pf) *,:where(html.rs-pf) *::before,:where(html.rs-pf) *::after{box-sizing:border-box;margin:0}:where(html.rs-pf) a{color:inherit}:where(html.rs-pf) :is(h1,h2,h3){text-wrap:balance}
+html.rs-pf,html.rs-pf body{background:#fff!important;margin:0}
+html.rs-pf #rsPrint .rs-paper{box-shadow:none;border-radius:0;padding:0;color:#0B1420;font-size:10.5pt}
+html.rs-pf #rsPrint .tw,html.rs-pf #rsPrint .rs-fish-wrap{overflow:visible}
+html.rs-pf #rsPrint .tw>table{min-width:0}
+html.rs-pf #rsPrint .rs-form tr,html.rs-pf #rsPrint .rs-tbl tr,html.rs-pf #rsPrint .rs-box,html.rs-pf #rsPrint .rs-call,html.rs-pf #rsPrint .rs-try{break-inside:avoid}
+html.rs-pf #rsPrint h2,html.rs-pf #rsPrint h3{break-after:avoid}
+html.rs-pf #rsPrint [contenteditable]:hover,html.rs-pf #rsPrint [contenteditable]:focus{background-color:transparent;box-shadow:none}
+/* keep every fill and color in the PDF, and print lines and text darker so nothing looks washed out */
+html.rs-pf,html.rs-pf *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+html.rs-pf #rsPrint .rs-lead,html.rs-pf #rsPrint .rs-note,html.rs-pf #rsPrint .rs-tbl small,html.rs-pf #rsPrint .rs-hint{color:#1E2A38}
+html.rs-pf #rsPrint .rs-form td,html.rs-pf #rsPrint .rs-tbl td,html.rs-pf #rsPrint .rs-form th,html.rs-pf #rsPrint .rs-tbl th{border-color:#6F7E90!important}
+html.rs-pf #rsPrint .rs-form th,html.rs-pf #rsPrint .rs-tbl th{color:#0B1420;background:#DDE5EE}
+html.rs-pf #rsPrint .rs-box>.f,html.rs-pf #rsPrint .rs-meta label .f{border-color:#6F7E90}
+html.rs-pf #rsPrint .rs-paper .f[data-ph]:empty::before{color:#3F4D5E}
+html.rs-pf #rsPrint .rs-fish,html.rs-pf #rsPrint .rs-combo{min-width:0;width:100%}
+html.rs-pf #rsPrint .rs-form.eq tbody tr:not(.sub) td{height:12mm}
+html.rs-pf #rsPrint .rs-chart,html.rs-pf #rsPrint .rs-sec,html.rs-pf #rsPrint .rs-score{break-inside:avoid}
+html.rs-pf #rsPrint .rs-kick{display:none}
+/* the printed page is always wide enough: keep the side-by-side layouts (some browsers measure print against a narrow default page) */
+html.rs-pf .rs-a3doc{grid-template-columns:1fr 1fr}html.rs-pf .rs-a3doc>div:first-child{border-right:2px solid #0C2340;border-bottom:0}
+html.rs-pf .rs-a3h1{grid-template-columns:1fr auto}
+html.rs-pf .rs-why{grid-template-columns:1fr 46px 1fr}html.rs-pf .rs-why .ar{display:block}html.rs-pf .rs-why .wa{margin-top:0}
+html.rs-pf .rs-form{font-size:13px}html.rs-pf .rs-form th{font-size:11px;padding:6px 7px}
+html.rs-pf .rs-paper .tw{margin-right:1px}
+/* A3: fill the sheet (A3 landscape, 9 mm margins) */
+html.rs-pf #rsPrint .rs-a3page h1,html.rs-pf #rsPrint .rs-a3page .rs-lead{display:none}
+html.rs-pf #rsPrint .rs-a3page .rs-a3doc{height:244mm}
+html.rs-pf #rsPrint .rs-a3page .rs-sec{break-inside:auto}
+html.rs-pf #rsPrint .rs-a3page .rs-a3doc .rs-sec>.f{min-height:0}
 
 /* sign-in dialog from auth.js (this page doesn't load the main stylesheet) */
 .auth-dlg{margin:auto;border:0;padding:0;background:transparent;max-width:min(520px,calc(100vw - 24px));width:100%;color:#0C1B2E;font-family:var(--f-body)}
