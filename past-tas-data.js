@@ -54,6 +54,25 @@ window.TM_PAST_TAS = [
     photo: 'past-tas/carlos-rabat.jpg',
     linkedin: 'https://www.linkedin.com/in/carlos-rabat-a535aa221/'
   },
+  // from his spotlight form, 2026-12-06
+  {
+    name: 'Abdallah Alakayleh',
+    years: 'Fall 2021 – Summer 2022',
+    now: 'Reliability Engineer II, Rheem Manufacturing, Montgomery, AL',
+    photo: 'past-tas/abdallah-alakayleh.jpg',
+    linkedin: 'https://www.linkedin.com/in/aalakayleh',
+    projects: ['Redesigned work instructions to support mistake-proofing', 'Built physical prototypes as visual assembly references', 'Supported the PLC system and camera vision implementation'],
+    story: 'The lab taught me how simple solutions can make a significant difference in preventing mistakes and improving processes. It shaped the way I approach engineering problems, with a focus on prevention rather than correction.',
+    bio: ['Abdallah worked as a teaching assistant in the Tiger Motors Lab while pursuing his doctoral studies at Auburn University. He earned his Ph.D. in Industrial and Systems Engineering in 2026 and holds a Lean Six Sigma Green Belt certification from Auburn University. After graduation, he joined Rheem Manufacturing as a Reliability Engineer II, where he supports new product development, continuous improvement initiatives, reliability testing and data-driven engineering decisions.'],
+    pics: [
+      { src: 'past-tas/abdallah-alakayleh-6.jpg', cap: 'With the Tiger Motors Lab team at the lean manufacturing training for GE Aviation, Spring 2022' },
+      { src: 'past-tas/abdallah-alakayleh-1.jpg', cap: 'The lab team during the GE Aviation training, Spring 2022' },
+      { src: 'past-tas/abdallah-alakayleh-5.jpg', cap: 'Taking notes during a training run' },
+      { src: 'past-tas/abdallah-alakayleh-2.jpg', cap: 'With fellow TAs in the lab' },
+      { src: 'past-tas/abdallah-alakayleh-4.jpg', cap: 'In the Lego lab' },
+      { src: 'past-tas/abdallah-alakayleh-3.jpg', cap: 'Between the Lego lab stations' }
+    ]
+  },
   // from his spotlight form, 2026-12-05
   {
     name: 'Jonathan White',
