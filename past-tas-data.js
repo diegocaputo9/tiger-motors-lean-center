@@ -53,5 +53,33 @@ window.TM_PAST_TAS = [
     name: 'Carlos Rabat',
     photo: 'past-tas/carlos-rabat.jpg',
     linkedin: 'https://www.linkedin.com/in/carlos-rabat-a535aa221/'
+  },
+  // from his spotlight form, 2026-12-05
+  {
+    name: 'Jonathan White',
+    years: '2018 – 2021',
+    now: 'Technical Leader, GE Aerospace',
+    photo: 'past-tas/jonathan-white.jpg',
+    linkedin: 'https://www.linkedin.com/in/jwhiteei',
+    projects: ['Implemented the andon lights', 'Initial LightGuide setup', 'Ergonomic stations'],
+    story: 'Deeply embedded lean principles, which has enabled a high level of execution at GE Aerospace.',
+    bio: ['Jonathan worked in the Tiger Motors Lab from his freshman year through his Master’s degree. He left the lab for an offer at GE Aerospace that followed their Tiger Motors tour. At GE Aerospace, Jonathan owned multiple products as an Industrial Engineer and led the new product introduction (NPI) for the LEAP-1B HPT Durability upgrade in Auburn. He is now a Technical Leader at the site.'],
+    pics: [
+      { src: 'past-tas/jonathan-white-1.jpg', cap: 'With Tom after coming back to guest lecture' },
+      { src: 'past-tas/jonathan-white-2.jpg', cap: 'With LightGuide in the Lego lab' },
+      { src: 'past-tas/jonathan-white-3.jpg', cap: 'With an engine at GE Aerospace' },
+      { src: 'past-tas/jonathan-white-4.jpg', cap: 'The CFM LEAP-1B engine' }
+    ]
+  },
+  // from his spotlight form, 2026-12-05
+  {
+    name: 'Gang Hao',
+    years: 'Fall 2012 – Spring 2015',
+    now: 'Simulation Engineer, Magna International',
+    photo: 'past-tas/gang-hao.jpg',
+    linkedin: 'https://www.linkedin.com/in/gang-hao-a4a0511b/',
+    projects: ['Helped develop the Kanban systems and standardized work instructions', 'Developed PLC programming instructional modules for hands-on learning and training'],
+    story: 'My experience as a Teaching Assistant in Tiger Motors gave me a deep and comprehensive understanding of lean manufacturing principles and practices, including Kanban systems, Value Stream Mapping and PLC programming. The knowledge and practical skills I gained continue to benefit me in my current professional role.',
+    bio: ['I worked as a Teaching Assistant in Tiger Motors from Fall 2012 to Spring 2015. Those three years of hands-on experience laid a solid foundation for my professional career.', 'I currently work at Magna International, one of the world’s largest automotive parts manufacturers. I develop manufacturing line simulation models, help Magna’s plants optimize their operations, and support the design of efficient and robust future manufacturing facilities.', 'My professional journey began at Tiger Motors, and the knowledge, practical skills and manufacturing mindset I developed there continue to benefit me throughout my career. I am truly grateful for this experience and its lasting impact on my professional growth.']
   }
 ];
