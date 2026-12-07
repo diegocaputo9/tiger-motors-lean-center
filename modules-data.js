@@ -141,7 +141,9 @@ var M = [
      o:['After customers start reporting defects','During the earliest stages of development, before production, mainly through engineering','Once the product is in full production, through manufacturing fixes','At final inspection'], 
      e:'Engineering has the most power to design defects out before launch. Once a product is in production, changes get much harder, and teams have to rely on manufacturing fixes. That’s why companies use tools like DFMEA and PFMEA, with risk priority numbers, to decide where to focus before production starts.'}
   ]}},
-  {k:'jit', n:'04', name:'Just in Time', role:'Pillar', seq:true, items:[
+  // parts: the Train-the-Trainer guide runs Just in Time over two weeks (part A = steps 1–4, part B = steps 5–9).
+  // The pages show it as a quiet tag next to the step number; it only matters to groups following the guide.
+  {k:'jit', n:'04', name:'Just in Time', role:'Pillar', seq:true, parts:[{t:'A', from:1, to:4}, {t:'B', from:5, to:9}], items:[
     {id:'jit.lecture.current-state-vsm', step:1, verb:'learn',   type:'lecture', title:'Current State VSM', short:'Current State VSM', src:'Video lecture · YouTube', url:'https://youtu.be/j6aTC0uZgWg'},
     {id:'jit.lab.current-state-vsm', step:2, verb:'apply',   type:'lab',     title:'Current State VSM', short:'Current State VSM', src:'Lab activity · 360° environment', url:'https://storage.net-fs.com/hosting/8253122/5/'},
     {id:'jit.lecture.smed', step:3, verb:'learn',   type:'lecture', title:'SMED', short:'SMED', src:'Video lecture · YouTube', url:'https://youtu.be/tHWlLqAcs90'},
@@ -246,5 +248,7 @@ function isLaunch(t){return t==='lab'||t==='immersive';}
 // every linked resource in the five Lean House elements (except items marked optional:true), plus each module quiz
 var REQUIRED = []; SEQ.forEach(function(k){ (BYK[k].items||[]).forEach(function(it){ if(it.url && it.id && !it.optional) REQUIRED.push(it.id); }); if(BYK[k].quiz) REQUIRED.push(BYK[k].quiz.id); });
 var SQ = [['S','SAFETY'],['Q','QUALITY'],['D','DELIVERY'],['C','COST'],['M','MORALE']];
-return {TYPES:TYPES, VERBS:VERBS, M:M, BYK:BYK, SEQ:SEQ, SQ:SQ, REQUIRED:REQUIRED, esc:esc, icon:icon, ext:ext, isLaunch:isLaunch, hasMaterial:hasMaterial};
+// which part (A, B) a stepped item belongs to, for modules split over two sessions in the trainer guide
+function partOf(m, it){ var p = (m.parts || []).filter(function(x){ return it.step >= x.from && it.step <= x.to; })[0]; return p ? p.t : ''; }
+return {TYPES:TYPES, VERBS:VERBS, M:M, BYK:BYK, SEQ:SEQ, SQ:SQ, REQUIRED:REQUIRED, esc:esc, icon:icon, ext:ext, isLaunch:isLaunch, hasMaterial:hasMaterial, partOf:partOf};
 })();

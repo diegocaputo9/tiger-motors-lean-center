@@ -759,7 +759,10 @@ html[data-mode="light"]{--bg-rgb:244,246,249}
 .feed{stroke-dasharray:4 4;animation:flowx 1.2s linear infinite}
 /* coming soon */
 .soon{display:inline-flex;align-items:center;gap:8px}
-.soon::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px rgba(232,119,34,.18)}
+/* planned content: hatched, solid hairline and a calendar icon, so it never reads as a locked quiz (dashed + lock) */
+.soon::before{content:"";flex:none;width:15px;height:15px;background:currentColor;opacity:.75;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18'/%3E%3C/svg%3E") center/contain no-repeat}
+.rc.none[data-type="none"],.mini.none{border-style:solid;background:repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in srgb,currentColor 5%,transparent) 9px 10px)}
+.rc.none[data-type="none"] h4.soon,.mini.none b.soon{display:inline-flex;align-items:center;gap:8px;font:600 12px/1.4 var(--f-label);letter-spacing:.1em;text-transform:uppercase}
 
 /* =========================================================
    RESPONSIVE
@@ -2231,3 +2234,9 @@ html[data-mode="light"] .hero-social a{color:rgba(7,18,31,.55)}
 html[data-mode="light"] .hero-social a:hover,html[data-mode="light"] .hero-social a:focus-visible{color:#07121F;background:rgba(7,18,31,.07)}
 @media (max-width:480px){.hero-social{margin-top:16px}}
 @media (prefers-reduced-motion:reduce){.hero-social a:hover{transform:none}}
+/* Just in Time is split in two for groups following the trainer guide: a quiet tag beside the step number, nothing more */
+/* house panel: Part A / Part B as a hairline with a small muted label */
+.p-part{display:flex;align-items:center;gap:10px;font:500 11px var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);opacity:.8}
+.p-part::after{content:"";flex:1;height:1px;background:var(--line)}
+.rc-part{margin-left:auto;font:500 11px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);opacity:.8;white-space:nowrap}
+.rc-top .rc-part+.rc-step{margin-left:10px}

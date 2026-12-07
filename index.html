@@ -37,11 +37,11 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=65d4bf97">
+<link rel="stylesheet" href="styles.css?v=e4405f2d">
 
 <style>[data-at]::before{content:"\40"}</style>
 <script src="mail.js?v=67f459bb" defer></script>
-<script src="i18n.js?v=b9fc26fe" defer></script>
+<script src="i18n.js?v=57020359" defer></script>
 <script src="feedback.js?v=a4658785" defer></script>
 <script src="install.js?v=cb9719a8" defer></script>
 <script src="viewer.js?v=25e1b16d" defer></script>
@@ -764,7 +764,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
       <a href="#lab">Explore the Lab</a><a href="#lean-house">Lean House</a><a href="modules">Modules</a><a href="#project">About</a><a href="testimonials">Testimonials</a><a href="#contact">Contact</a><a href="https://www.linkedin.com/company/tigermotorslean" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@tigermotorslean" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/tigermotorslean/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/tigermotorslean" target="_blank" rel="noopener">Facebook</a><a href="#install" class="fl-inst" data-install><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M12 7.5v6M9.3 10.8L12 13.5l2.7-2.7M8.5 20.5h7"/></svg>Install the app</a><button type="button" class="fl-reset" data-reset-progress hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5v4h4"/></svg>Reset my progress</button>
     </div>
   </div>
-  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 7, 2026 · Revision 281</p></div>
+  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 7, 2026 · Revision 283</p></div>
 </footer>
 
 <dialog class="bdlg" id="bioDlg" aria-labelledby="bdlg-h">
@@ -779,7 +779,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
 <div class="toast" id="toast" role="status"><i></i><span>Opening 360° experience</span></div>
 
 <script src="news-data.js?v=0"></script>
-<script src="modules-data.js?v=5b49a574"></script>
+<script src="modules-data.js?v=1cc22262"></script>
 <script>
 (function(){
 "use strict";
@@ -837,7 +837,20 @@ function renderPanel(k){
   // Module 1 starts with the Lean House quick tour, a tracked element like the resources below it
   if(m.intro) h += '<div class="p-group p-intro"><div class="p-verb"><b>START HERE</b></div><div class="p-list"><a class="mini" data-item="'+esc(m.intro.id)+'" data-tour href="#lean-house">'+
     '<span class="ic">'+icon('eye')+'</span><span><b>'+esc(m.intro.title)+'</b></span>'+icon('arrow','go')+'</a></div></div>';
-  if(m.seq){
+  if(m.parts){
+    // modules split in two for the trainer guide (Just in Time): each part gets the usual verb groups, ordered by their
+    // first step, with only the verbs that part has; a hairline label marks where part B starts
+    m.parts.forEach(function(p){
+      var inPart = m.items.filter(function(it){ return it.step >= p.from && it.step <= p.to; });
+      var first = function(v){ var st = inPart.filter(function(it){ return it.verb === v; }).map(function(it){ return it.step; }); return st.length ? Math.min.apply(null, st) : 99; };
+      var vk = Object.keys(VERBS).filter(function(v){ return first(v) < 99; }).sort(function(a, b){ return first(a) - first(b); });
+      h += '<div class="p-part" title="Part '+p.t+' in the Train-the-Trainer guide"><span>Part '+p.t+'</span></div>';
+      vk.forEach(function(v){
+        var list = inPart.filter(function(it){ return it.verb === v; }).sort(function(a, b){ return a.step - b.step; });
+        h += '<div class="p-group"><div class="p-verb"><b>'+VERBS[v].t+'</b></div><div class="p-list">'+list.map(mini).join('')+'</div></div>';
+      });
+    });
+  } else if(m.seq){
     var ord = m.items.filter(function(it){return it.step;}).sort(function(a,b){return a.step-b.step;}).concat(m.items.filter(function(it){return !it.step;}));
     h += '<div class="p-group"><div class="p-verb"><b>SEQUENCE</b></div><div class="p-list">'+ord.map(mini).join('')+'</div></div>';
   } else {

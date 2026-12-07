@@ -906,6 +906,16 @@ window.TM_I18N = {
 "Schritt $1 von $2",
 "Passo $1 di $2"
 ],
+"re:^Part ([AB])$": [
+"Parte $1",
+"Teil $1",
+"Parte $1"
+],
+"re:^Part ([AB]) in the Train-the-Trainer guide$": [
+"Parte $1 en la guía para líderes de equipo",
+"Teil $1 im Leitfaden für Teamleiter",
+"Parte $1 nella guida per i responsabili del gruppo"
+],
 "re:^Step (\\d+)$": [
 "Paso $1",
 "Schritt $1",
