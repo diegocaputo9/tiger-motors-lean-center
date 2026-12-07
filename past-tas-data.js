@@ -54,6 +54,17 @@ window.TM_PAST_TAS = [
     photo: 'past-tas/carlos-rabat.jpg',
     linkedin: 'https://www.linkedin.com/in/carlos-rabat-a535aa221/'
   },
+  // from her spotlight form, 2026-12-07
+  {
+    name: 'Waad Tarman',
+    years: 'Fall 2022 – Fall 2023',
+    now: 'Ph.D. candidate, Industrial and Systems Engineering, Auburn University',
+    photo: 'past-tas/waad-tarman.jpg',
+    linkedin: 'https://www.linkedin.com/in/waadtarman/',
+    projects: ['Check pieces'],
+    story: 'Being a TA in the LEGO Lab has been one of the most meaningful parts of my time here. The lab gives students a chance to experience a manufacturing system together: to see problems emerge, listen to one another, and work out how to improve. What has stayed with me most is the people. I’m grateful for the students, fellow TAs, and everyone who brought their energy and care to the lab. Dr. Tom Devall’s approach has shaped how I think about Lean: learn by doing, respect the people doing the work, and keep improving together. I’ve learned as much from being part of that team as I have from teaching in it.',
+    bio: ['Waad Tarman is a Ph.D. candidate in Industrial and Systems Engineering at Auburn University. Her research focuses on the reliability of lead-free solder joints in electronic assemblies. At Auburn, Waad has served as Instructor of Record for Electronics Manufacturing Systems and supported courses in Lean Systems, Project Management and Six Sigma. She served as a student liaison to the GEA Board of Directors and as president of Auburn’s GEA and SMTA student chapters. Her honors include the SMTA JoAnn Stromberg Student Leader Scholarship, multiple GEA scholarships and leadership awards, and the Charles Hutchins Educational Grant.']
+  },
   // from his spotlight form, 2026-12-06
   {
     name: 'Abdallah Alakayleh',
