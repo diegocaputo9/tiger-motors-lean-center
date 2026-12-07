@@ -73,6 +73,22 @@ window.TM_PAST_TAS = [
       { src: 'past-tas/abdallah-alakayleh-3.jpg', cap: 'Between the Lego lab stations' }
     ]
   },
+  // from his spotlight form, 2026-12-07
+  {
+    name: 'Dipo Olutade',
+    years: 'Fall 2021 – Spring 2022',
+    now: 'Continuous Improvement Specialist',
+    photo: 'past-tas/dipo-olutade.jpg',
+    projects: ['Jidoka check fixture to confirm a quality build at the station', '5S project for the lab', 'Reprogrammed the automated line: Omron cameras, robotic arm and andon system', 'Developed training material for the class'],
+    story: 'Working in the lab helped me understand the principles of lean and its two building blocks, run an automated factory and its metrics, including OEE, takt time and cycle time, and train operators to run a lean production system.',
+    bio: ['Dipo is an operational excellence project manager focused on improving processes through targeted improvement projects. He holds a Green Belt and is a PMI-certified Project Manager, and he is interested in improving people, processes and products.'],
+    pics: [
+      { src: 'past-tas/dipo-olutade-2.jpg', cap: 'Lean manufacturing training for GE Aviation in the Tiger Motors Lab' },
+      { src: 'past-tas/dipo-olutade-4.jpg', cap: 'Reviewing the line metrics during the GE Aviation training' },
+      { src: 'past-tas/dipo-olutade-1.jpg', cap: 'With fellow TAs in the lab' },
+      { src: 'past-tas/dipo-olutade-3.jpg', cap: 'On the line in the Tiger Motors Lab' }
+    ]
+  },
   // from his spotlight form, 2026-12-05
   {
     name: 'Jonathan White',
