@@ -41,7 +41,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
 
 <style>[data-at]::before{content:"\40"}</style>
 <script src="mail.js?v=67f459bb" defer></script>
-<script src="i18n.js?v=17d8f8bc" defer></script>
+<script src="i18n.js?v=b9fc26fe" defer></script>
 <script src="feedback.js?v=a4658785" defer></script>
 <script src="install.js?v=cb9719a8" defer></script>
 <script src="viewer.js?v=25e1b16d" defer></script>
@@ -764,7 +764,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
       <a href="#lab">Explore the Lab</a><a href="#lean-house">Lean House</a><a href="modules">Modules</a><a href="#project">About</a><a href="testimonials">Testimonials</a><a href="#contact">Contact</a><a href="https://www.linkedin.com/company/tigermotorslean" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@tigermotorslean" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/tigermotorslean/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/tigermotorslean" target="_blank" rel="noopener">Facebook</a><a href="#install" class="fl-inst" data-install><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M12 7.5v6M9.3 10.8L12 13.5l2.7-2.7M8.5 20.5h7"/></svg>Install the app</a><button type="button" class="fl-reset" data-reset-progress hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5v4h4"/></svg>Reset my progress</button>
     </div>
   </div>
-  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 6, 2026 · Revision 280</p></div>
+  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 7, 2026 · Revision 281</p></div>
 </footer>
 
 <dialog class="bdlg" id="bioDlg" aria-labelledby="bdlg-h">
@@ -836,7 +836,7 @@ function renderPanel(k){
   var h = '<div class="p-head"><span class="p-kicker">'+esc(kicker)+'</span><h3>'+esc(m.name)+'</h3><p>'+esc(countsText(m))+'</p></div><div class="p-groups">';
   // Module 1 starts with the Lean House quick tour, a tracked element like the resources below it
   if(m.intro) h += '<div class="p-group p-intro"><div class="p-verb"><b>START HERE</b></div><div class="p-list"><a class="mini" data-item="'+esc(m.intro.id)+'" data-tour href="#lean-house">'+
-    '<span class="ic">'+icon('eye')+'</span><span><b>'+esc(m.intro.title)+'</b><small class="tour-note" data-tour-note>Tracked · counts toward your certificate</small></span>'+icon('arrow','go')+'</a></div></div>';
+    '<span class="ic">'+icon('eye')+'</span><span><b>'+esc(m.intro.title)+'</b></span>'+icon('arrow','go')+'</a></div></div>';
   if(m.seq){
     var ord = m.items.filter(function(it){return it.step;}).sort(function(a,b){return a.step-b.step;}).concat(m.items.filter(function(it){return !it.step;}));
     h += '<div class="p-group"><div class="p-verb"><b>SEQUENCE</b></div><div class="p-list">'+ord.map(mini).join('')+'</div></div>';
@@ -1954,8 +1954,8 @@ if('IntersectionObserver' in window && !reduce){
 </script>
 
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
-<script defer src="auth.js?v=a00741e4"></script>
-<script defer src="quiz.js?v=bf855d11"></script>
+<script defer src="auth.js?v=899f751a"></script>
+<script defer src="quiz.js?v=ba4523dd"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7c29d6c7d06f4afba228776982c5e17a"}'></script><!-- End Cloudflare Web Analytics -->
 <script>
 /* dialogs open from where they were clicked: the open animation scales from that point */

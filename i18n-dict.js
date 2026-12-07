@@ -3201,6 +3201,21 @@ window.TM_I18N = {
 "Quiz zu Modul $1",
 "Quiz del modulo $1"
 ],
+"re:^Take the quick tour and complete all (\\d+) resources to unlock$": [
+"Haz el recorrido rápido y completa los $1 recursos para desbloquearlo",
+"Machen Sie die Kurztour und schließen Sie alle $1 Ressourcen ab, um es freizuschalten",
+"Fai il tour rapido e completa tutte le $1 risorse per sbloccarlo"
+],
+"Take the quick tour and complete both resources to unlock": [
+"Haz el recorrido rápido y completa los dos recursos para desbloquearlo",
+"Machen Sie die Kurztour und schließen Sie beide Ressourcen ab, um es freizuschalten",
+"Fai il tour rapido e completa entrambe le risorse per sbloccarlo"
+],
+"Take the quick tour and complete all the resources in this module to unlock the quiz": [
+"Haz el recorrido rápido y completa todos los recursos de este módulo para desbloquear el cuestionario",
+"Machen Sie die Kurztour und schließen Sie alle Ressourcen dieses Moduls ab, um das Quiz freizuschalten",
+"Fai il tour rapido e completa tutte le risorse di questo modulo per sbloccare il quiz"
+],
 "re:^Complete all (\\d+) resources to unlock$": [
 "Completa los $1 recursos para desbloquearlo",
 "Schließen Sie alle $1 Ressourcen ab, um es freizuschalten",

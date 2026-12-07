@@ -20,6 +20,8 @@ var esc = TM.esc;
 function auth(){ return window.TMAuth; }
 function done(id){ var A = auth(); return !!(A && A.state.done[id]); }
 function resources(m){ return (m.items || []).filter(function(it){ return it.url && it.id && !it.optional; }); }
+// the quick tour (Module 1's intro) also unlocks that module's quiz when it is required for this learner, as the server checks
+function tourNeeded(m){ var A = auth(); return !!(m.intro && m.intro.id && A && A.required && A.required().indexOf(m.intro.id) > -1); }
 
 /* ---------- best score: this device, plus the account when signed in ---------- */
 function localBest(){ try { return JSON.parse(localStorage.getItem(BEST_KEY) || '{}') || {}; } catch(e){ return {}; } }
@@ -38,14 +40,18 @@ function saveBest(id, score){
 
 /* ---------- the card ---------- */
 function status(k){
-  var m = TM.BYK[k], qz = m.quiz, res = resources(m), n = res.filter(function(it){ return done(it.id); }).length;
+  var m = TM.BYK[k], qz = m.quiz, res = resources(m), tour = tourNeeded(m);
+  if(tour) res = [{ id: m.intro.id }].concat(res);
+  var n = res.filter(function(it){ return done(it.id); }).length;
   var passed = done(qz.id), b = best(qz.id), total = qz.q.length;
-  return { m: m, qz: qz, n: n, of: res.length, open: passed || n === res.length, passed: passed, best: b, total: total };
+  return { m: m, qz: qz, n: n, of: res.length, tour: tour, tourDone: tour && done(m.intro.id), open: passed || n === res.length, passed: passed, best: b, total: total };
 }
 function cardHTML(k, mini){
   var s = status(k), title = 'Module ' + (+s.m.n) + ' quiz', line, act, cls;
   if(!s.open){
-    cls = 'q-lock'; line = s.of === 2 ? 'Complete both resources to unlock' : 'Complete all ' + s.of + ' resources to unlock';
+    cls = 'q-lock';
+    var nres = s.tour ? s.of - 1 : s.of, rl = nres === 2 ? 'both resources' : 'all ' + nres + ' resources';
+    line = s.tour && !s.tourDone ? 'Take the quick tour and complete ' + rl + ' to unlock' : 'Complete ' + rl + ' to unlock';
     act = mini ? '<span class="q-count">' + LOCK + '<b>' + s.n + '/' + s.of + '</b></span>'
                : '<span class="rc-act q-act" aria-disabled="true"><span>Locked</span>' + LOCK + '</span>';
   } else {
@@ -78,7 +84,7 @@ function paint(){
       el.disabled = c.cls === 'q-lock';
       if(c.cls === 'q-lock') el.removeAttribute('data-quiz-open'); else el.setAttribute('data-quiz-open', k);
     }
-    el.title = c.cls === 'q-lock' ? 'Complete all the resources in this module to unlock the quiz' : '';
+    el.title = c.cls === 'q-lock' ? (status(k).tour ? 'Take the quick tour and complete all the resources in this module to unlock the quiz' : 'Complete all the resources in this module to unlock the quiz') : '';
   });
 }
 

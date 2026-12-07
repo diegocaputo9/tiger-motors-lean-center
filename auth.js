@@ -591,7 +591,8 @@ function paintChecks(){
     }
   });
 }
-// the quick tour (first element of Module 1) says whether it counts for this learner
+// the quick tour (first element of Module 1) used to carry a "Tracked · counts toward your certificate" note;
+// it was removed from the tiles on 2026-12-07 at the user's request, so this only fills a note if one is ever added back
 function paintTour(){
   var need = isRequired(TOUR_ID);
   $$('[data-tour-note]').forEach(function(n){
