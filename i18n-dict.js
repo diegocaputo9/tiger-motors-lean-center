@@ -5728,6 +5728,7 @@ window.TM_I18N = {
 "Hartzell Engine Tech elevates manufacturing practices through Tiger Motors training": ["Hartzell Engine Tech mejora sus prácticas de manufactura con la formación de Tiger Motors", "Hartzell Engine Tech verbessert seine Fertigung durch das Tiger-Motors-Training", "Hartzell Engine Tech migliora le pratiche produttive con la formazione Tiger Motors"],
 "New": ["Nuevo", "Neu", "Nuovo"],
 "NEW": ["NUEVO", "NEU", "NUOVO"],
+"re:^\\+ (\\d+) more$": ["+ $1 más", "+ $1 weitere", "+ altri $1"],
 "Still to do from earlier modules": ["Pendiente de módulos anteriores", "Noch offen aus früheren Modulen", "Ancora da fare nei moduli precedenti"],
 "re:^(\\d+) items? needed for the certificate$": ["$1 pendiente(s) para el certificado", "$1 noch für das Zertifikat nötig", "$1 necessari per il certificato"],
 "Continue the Lean House": ["Continuar la Casa Lean", "Mit dem Lean House weitermachen", "Continua la Lean House"],
