@@ -2250,6 +2250,6 @@ html[data-mode="light"] .hero-social a:hover,html[data-mode="light"] .hero-socia
 .rc-part{margin-left:auto;font:500 11px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);opacity:.8;white-space:nowrap}
 .rc-top .rc-part+.rc-step{margin-left:10px}
 
-/* Small note on activities that are still being built */
-.wip-note{display:inline-block;margin-top:6px;padding:1px 7px;border-radius:999px;border:1px dashed rgba(232,119,34,.55);color:#B85A12;font:500 10.5px var(--f-label);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.mini .wip-note{display:block;width:max-content;margin-top:4px}
+/* Small inline note on activities whose videos are being re-recorded */
+.wip-note{display:inline-block;vertical-align:middle;margin-left:6px;padding:0 6px;border-radius:999px;border:1px dashed rgba(232,119,34,.6);color:#D06A1A;font:500 9.5px/1.6 var(--f-label);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;position:relative;top:-1px}
+.rc-act .wip-note{margin-left:8px;margin-right:auto;top:0}

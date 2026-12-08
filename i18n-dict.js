@@ -3196,10 +3196,15 @@ window.TM_I18N = {
 "Wie läuft der Kurs bisher?",
 "Come sta andando il corso finora?"
 ],
-"Work in progress": [
-"En desarrollo",
-"In Arbeit",
-"In lavorazione"
+"Refresh coming": [
+"Mejora en camino",
+"Update folgt",
+"Aggiornamento in arrivo"
+],
+"The content is final. The videos are being re-recorded to look better.": [
+"El contenido es definitivo. Los videos se están volviendo a grabar para que se vean mejor.",
+"Der Inhalt ist final. Die Videos werden neu aufgenommen, damit sie besser aussehen.",
+"Il contenuto è definitivo. I video vengono registrati di nuovo per avere un aspetto migliore."
 ],
 "CI & Jidoka": [
 "CI y Jidoka",

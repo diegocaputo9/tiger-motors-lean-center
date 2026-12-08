@@ -197,7 +197,7 @@ var M = [
     {id:'ci.lecture.leadership', step:3, verb:'learn',   type:'lecture', title:'Leadership', src:'Video lecture · YouTube', url:'https://youtu.be/Hy6FQlziOVI'},
     {id:'ci.reading.continuous-improvement', step:4, verb:'explore', type:'reading', title:'Continuous Improvement', src:'Reading · kaizen.com', url:'https://kaizen.com/insights/continuous-improvement-operational-excellence/'},
     {id:'ci.video360.kaizen-production-run', step:5, verb:'experience', type:'video360', title:'Kaizen Production Run', src:'360° video with students · YouTube', url:'https://www.youtube.com/watch?v=BlooJxLysDA'},
-    {id:'ci.lab.ci-jidoka', step:6, verb:'apply', type:'lab', title:'CI & Jidoka', short:'CI & Jidoka', src:'Lab activity · 360° environment', url:'https://storage.net-fs.com/hosting/8253122/7/', optional:true, wip:true, added:'2026-12-08'}
+    {id:'ci.lab.ci-jidoka', step:6, verb:'apply', type:'lab', title:'Continuous Improvement', short:'Continuous Improvement', src:'Lab activity · 360° environment', url:'https://storage.net-fs.com/hosting/8253122/7/', wip:true, added:'2026-12-08'}
   ],
   quiz:{added:'2026-11-03', id:'ci.quiz', pass:8, q:[
     {t:'mc', q:'The name “TIM WOOD” is a memory aid for the seven wastes. Which list matches it?',
