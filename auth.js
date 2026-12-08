@@ -493,6 +493,8 @@ function contentHTML(){
   return '<p class="ab-stats"><b>About ' + Math.round(min / 60) + ' hours of learning material</b><span>' + parts.map(function(t){ return '<i>' + t + '</i>'; }).join('') + '</span></p>';
 }
 var FEEDBACK = '<button type="button" class="ab-link" data-feedback="course">Share feedback on the course</button>';
+var MIDFEEDBACK = '<button type="button" class="ab-link" data-feedback="midcourse">Halfway there? Share feedback so far</button>';
+function fbBtn(p){ return p === 100 ? FEEDBACK : (p >= 50 ? MIDFEEDBACK : ''); }
 function bannerHTML(){
   var s = stats();
   if(!state.user){
@@ -501,7 +503,7 @@ function bannerHTML(){
       '<div class="ab-txt"><p class="ab-k">Free account</p><h2 class="ab-h">Create a free account to track your progress' + (CFG.certificates ? ' and earn a certificate of completion' : '') + '</h2>' +
       '<p>Every lecture, reading and lab you open is checked off automatically' + (CFG.certificates ? ', and when you complete all the Lean House modules you get a certificate of completion' : '') + '. Your progress is saved to your account, so you can pick up on any device.' +
       (local ? ' <b>You have already opened ' + local + ' resource' + (local > 1 ? 's' : '') + ' on this device. Create an account to keep ' + (local > 1 ? 'them' : 'it') + '.</b>' : '') + '</p>' + catchupHTML() + contentHTML() + '</div>' +
-      '<div class="ab-act"><button type="button" class="btn btn-primary" data-acct="signup">Create free account</button><button type="button" class="ab-link" data-acct="signin">I already have an account</button>' + (s.pct === 100 ? FEEDBACK : '') + '</div>';
+      '<div class="ab-act"><button type="button" class="btn btn-primary" data-acct="signup">Create free account</button><button type="button" class="ab-link" data-acct="signin">I already have an account</button>' + fbBtn(s.pct) + '</div>';
   }
   var name = firstName();
   var mods = (TM.SEQ || []).map(function(k){
@@ -515,7 +517,7 @@ function bannerHTML(){
   }
   return '<div class="ab-ico" aria-hidden="true">' + ring(s.pct, 54) + '<b>' + s.pct + '%</b></div>' +
     '<div class="ab-txt"><p class="ab-k">Your progress</p><h2 class="ab-h">' + (name ? 'Hi ' + esc(name) + ', ' : '') + 'you have completed ' + s.done + ' of ' + s.total + ' resources</h2><ul class="ab-mods">' + mods + '</ul>' + catchupHTML() + contentHTML() + '</div>' +
-    '<div class="ab-act">' + cert + (s.pct === 100 ? FEEDBACK : '') + '</div>';
+    '<div class="ab-act">' + cert + fbBtn(s.pct) + '</div>';
 }
 // the box above the Lean House folds into a slim bar and opens again; it starts open, and folding is
 // remembered on this device (separately for the signed-in progress box and the signed-out invite)

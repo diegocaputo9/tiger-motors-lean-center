@@ -35,6 +35,7 @@ function build(){
 
 var TEXT = {
   site: { h: 'We want to hear your feedback', sub: 'Suggestions, ideas, or something that did not work. Every message is read by the Lean Team.', ph: 'What could we improve?' },
+  midcourse: { h: 'You are halfway there! How is it going?', sub: 'Tell the Lean Team what is working, what is confusing, or what you would change so far. Your notes shape the rest of the course.', ph: 'How is the course going so far?' },
   course: { h: 'You finished the course! Help us improve it', sub: 'Tell the Lean Team what to improve on the website, the platform or the materials, which topics you would like added to the course, or anything else you want to share.', ph: 'What should we improve or add?' }
 };
 var kind = 'site';
@@ -60,7 +61,7 @@ function send(e){
   fetch(SB_URL + '/rest/v1/rpc/submit_feedback', {
     method: 'POST',
     headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ p_message: msg, p_email: mail, p_page: location.pathname + (kind === 'course' ? ' (completed the course)' : ''), p_lang: document.documentElement.lang || 'en', p_website: f.website.value })
+    body: JSON.stringify({ p_message: msg, p_email: mail, p_page: location.pathname + (kind === 'course' ? ' (completed the course)' : kind === 'midcourse' ? ' (halfway through the course)' : ''), p_lang: document.documentElement.lang || 'en', p_website: f.website.value })
   }).then(function(r){
     if(r.ok){ f.reset(); f.hidden = true; dlg.querySelector('.fbk-done').hidden = false; return; }
     return r.json().then(function(j){ fail((j && j.message) || 'We could not send your feedback. Please check your connection and try again.'); });

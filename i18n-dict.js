@@ -3176,6 +3176,36 @@ window.TM_I18N = {
 "Etwa $1 Stunden Lernmaterial",
 "Circa $1 ore di materiale didattico"
 ],
+"Halfway there? Share feedback so far": [
+"¿Vas por la mitad? Comparte tu opinión hasta ahora",
+"Halbzeit? Geben Sie uns bisheriges Feedback",
+"A metà strada? Lasciaci un feedback finora"
+],
+"You are halfway there! How is it going?": [
+"¡Vas por la mitad! ¿Cómo te va?",
+"Sie haben die Hälfte geschafft! Wie läuft es?",
+"Sei a metà strada! Come sta andando?"
+],
+"Tell the Lean Team what is working, what is confusing, or what you would change so far. Your notes shape the rest of the course.": [
+"Cuéntale al equipo Lean qué funciona, qué resulta confuso o qué cambiarías hasta ahora. Tus comentarios dan forma al resto del curso.",
+"Sagen Sie dem Lean Team, was funktioniert, was unklar ist oder was Sie bisher ändern würden. Ihr Feedback prägt den Rest des Kurses.",
+"Racconta al team Lean cosa funziona, cosa è poco chiaro o cosa cambieresti finora. I tuoi commenti danno forma al resto del corso."
+],
+"How is the course going so far?": [
+"¿Cómo va el curso hasta ahora?",
+"Wie läuft der Kurs bisher?",
+"Come sta andando il corso finora?"
+],
+"Work in progress": [
+"En desarrollo",
+"In Arbeit",
+"In lavorazione"
+],
+"CI & Jidoka": [
+"CI y Jidoka",
+"CI & Jidoka",
+"CI e Jidoka"
+],
 "Share feedback on the course": [
 "Comparte tu opinión sobre el curso",
 "Feedback zum Kurs geben",

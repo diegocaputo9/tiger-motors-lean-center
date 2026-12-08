@@ -37,12 +37,12 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=c26cb2ab">
+<link rel="stylesheet" href="styles.css?v=c8734ebe">
 
 <style>[data-at]::before{content:"\40"}</style>
 <script src="mail.js?v=67f459bb" defer></script>
-<script src="i18n.js?v=1e635aab" defer></script>
-<script src="feedback.js?v=a4658785" defer></script>
+<script src="i18n.js?v=eb84a2cb" defer></script>
+<script src="feedback.js?v=46126bc9" defer></script>
 <script src="install.js?v=cb9719a8" defer></script>
 <script src="viewer.js?v=25e1b16d" defer></script>
 </head>
@@ -764,7 +764,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
       <a href="#lab">Explore the Lab</a><a href="#lean-house">Lean House</a><a href="modules">Modules</a><a href="#project">About</a><a href="testimonials">Testimonials</a><a href="#contact">Contact</a><a href="https://www.linkedin.com/company/tigermotorslean" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@tigermotorslean" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/tigermotorslean/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/tigermotorslean" target="_blank" rel="noopener">Facebook</a><a href="#install" class="fl-inst" data-install><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M12 7.5v6M9.3 10.8L12 13.5l2.7-2.7M8.5 20.5h7"/></svg>Install the app</a><button type="button" class="fl-reset" data-reset-progress hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5v4h4"/></svg>Reset my progress</button>
     </div>
   </div>
-  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 7, 2026 · Revision 287</p></div>
+  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 8, 2026 · Revision 288</p></div>
 </footer>
 
 <dialog class="bdlg" id="bioDlg" aria-labelledby="bdlg-h">
@@ -779,7 +779,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
 <div class="toast" id="toast" role="status"><i></i><span>Opening 360° experience</span></div>
 
 <script src="news-data.js?v=0"></script>
-<script src="modules-data.js?v=1cc22262"></script>
+<script src="modules-data.js?v=3af9d02d"></script>
 <script>
 (function(){
 "use strict";
@@ -825,7 +825,7 @@ function countsText(m){
 }
 function mini(it){
   var t = TYPES[it.type];
-  var inner = '<span class="ic">'+icon(it.type)+'</span><span>'+(it.step?'<em class="m-step">Step '+it.step+'</em>':'')+'<b>'+esc(it.title)+'</b><small>'+esc(t.label)+'</small></span>';
+  var inner = '<span class="ic">'+icon(it.type)+'</span><span>'+(it.step?'<em class="m-step">Step '+it.step+'</em>':'')+'<b>'+esc(it.title)+'</b><small>'+esc(t.label)+'</small>'+(it.wip?'<span class="wip-note">Work in progress</span>':'')+'</span>';
   if(!it.url) return '<div class="mini">'+inner+'<small class="placeholder">'+esc(it.pending||'')+'</small></div>';
   return '<a class="mini'+(isLaunch(it.type)?' launch':'')+'" data-item="'+esc(it.id)+'" '+ext(it.url)+'>'+inner+icon('out','go')+'</a>';
 }
@@ -1967,7 +1967,7 @@ if('IntersectionObserver' in window && !reduce){
 </script>
 
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
-<script defer src="auth.js?v=58440d94"></script>
+<script defer src="auth.js?v=8f105a2d"></script>
 <script defer src="quiz.js?v=ba4523dd"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7c29d6c7d06f4afba228776982c5e17a"}'></script><!-- End Cloudflare Web Analytics -->
 <script>
