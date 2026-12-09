@@ -119,8 +119,8 @@ td.p i em{display:block;height:100%;background:#E87722}
       '</div>'+
       '<div class="grid2"><div class="card"><h2>Sign-ups per week</h2><div class="cols">'+cols+'</div></div><div class="card"><h2>How far learners are in the house</h2><div class="bars">'+buckets+'</div></div></div>'+
       '<div class="grid2"><div class="card"><h2>Completed per Lean House element</h2><div class="bars">'+els+'</div></div><div class="card"><h2>Most opened resources</h2><div class="bars">'+tops+'</div></div></div>'+
-      '<div class="card"><div class="tbl-top"><h2 style="margin:0">Learners ('+n+')</h2><div style="display:flex;gap:10px;flex-wrap:wrap"><input id="q" type="search" placeholder="Search name, email or organization" value="'+esc(q)+'"><button class="dl" type="button" id="csv">Download CSV</button></div></div><div class="tw"><table><thead><tr>'+
-        th('name','Name')+th('email','Email')+th('organization','Organization')+th('created_at','Signed up')+th('last_sign_in_at','Last sign-in')+th('confirmed','Confirmed')+th('pct','Progress')+th('certificate_id','Certificate')+th('cert_updates','Cert. news')+
+      '<div class="card"><div class="tbl-top"><h2 style="margin:0">Learners ('+n+') <span class="muted" style="font-size:13px;font-weight:400">· '+certs+' certificates, '+rows.filter(function(u){return u.certificate_email_status==='sent';}).length+' emailed</span></h2><div style="display:flex;gap:10px;flex-wrap:wrap"><input id="q" type="search" placeholder="Search name, email or organization" value="'+esc(q)+'"><button class="dl" type="button" id="csv">Download CSV</button></div></div><div class="tw"><table><thead><tr>'+
+        th('name','Name')+th('email','Email')+th('organization','Organization')+th('created_at','Signed up')+th('last_sign_in_at','Last sign-in')+th('confirmed','Confirmed')+th('pct','Progress')+th('certificate_id','Certificate')+th('certificate_emailed_at','Cert. emailed')+th('cert_updates','Cert. news')+
       '</tr></thead><tbody id="tb"></tbody></table></div></div>'+
       '</div>';
     table();
@@ -143,13 +143,14 @@ td.p i em{display:block;height:100%;background:#E87722}
         '<td><span class="pill'+(u.confirmed?' y':'')+'">'+(u.confirmed?'Yes':'Pending')+'</span></td>'+
         '<td class="p"><i><em style="width:'+u.pct+'%"></em></i>'+u.pct+'%</td>'+
         '<td>'+(u.certificate_id?'<a href="certificate?id='+encodeURIComponent(u.certificate_id)+'" target="_blank" rel="noopener">'+esc(u.certificate_id)+'</a>':'—')+'</td>'+
+        '<td>'+(!u.certificate_id?'—':u.certificate_email_status==='sent'?'<span class="pill y">'+fmt(u.certificate_emailed_at)+'</span>':'<span class="pill">'+esc(u.certificate_email_status==='skipped'?'Not sent':u.certificate_email_status==='held'?'Paused':u.certificate_email_status==='failed'?'Failed':'Sending')+'</span>')+'</td>'+
         '<td>'+(u.cert_updates?'<span class="pill y">Yes</span>':'No')+'</td></tr>';
-    }).join(''):'<tr><td colspan="9" class="muted">No learners match.</td></tr>';
+    }).join(''):'<tr><td colspan="10" class="muted">No learners match.</td></tr>';
   }
   function csv(){
-    var head=['first_name','last_name','email','organization','signed_up','last_sign_in','confirmed','progress_pct','resources_done','certificate_id','certificate_issued','wants_certification_news'].concat(SEQ.map(function(k){return k+'_pct';}));
+    var head=['first_name','last_name','email','organization','signed_up','last_sign_in','confirmed','progress_pct','resources_done','certificate_id','certificate_issued','certificate_email_status','certificate_emailed','wants_certification_news'].concat(SEQ.map(function(k){return k+'_pct';}));
     var lines=[head.join(',')].concat(filtered().map(function(u){
-      var v=[u.first_name,u.last_name,u.email,u.organization,u.created_at,u.last_sign_in_at||'',u.confirmed,u.pct,(u.items||[]).length,u.certificate_id||'',u.certificate_issued_at||'',u.cert_updates].concat(SEQ.map(function(k){return Math.round(modPct(u.items,k)*100);}));
+      var v=[u.first_name,u.last_name,u.email,u.organization,u.created_at,u.last_sign_in_at||'',u.confirmed,u.pct,(u.items||[]).length,u.certificate_id||'',u.certificate_issued_at||'',u.certificate_email_status||'',u.certificate_emailed_at||'',u.cert_updates].concat(SEQ.map(function(k){return Math.round(modPct(u.items,k)*100);}));
       return v.map(function(x){ x=String(x==null?'':x); return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x; }).join(',');
     }));
     var blob=new Blob([lines.join('\n')],{type:'text/csv'}), a=document.createElement('a');
