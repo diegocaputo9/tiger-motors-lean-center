@@ -1149,7 +1149,7 @@ html[data-mode="light"] .house-mods{background:rgba(255,255,255,.6)}
    Free learner accounts: nav button, banner, checkmarks, dialog
    ========================================================= */
 .acct-nav{position:relative;flex:none;margin-left:8px}
-.acct-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 12px;border-radius:999px;border:1px solid var(--line-2);background:rgba(20,40,64,.45);color:var(--text);font:600 13.5px var(--f-body);cursor:pointer;transition:border-color .2s,background .2s}
+.acct-btn{text-decoration:none;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 12px;border-radius:999px;border:1px solid var(--line-2);background:rgba(20,40,64,.45);color:var(--text);font:600 13.5px var(--f-body);cursor:pointer;transition:border-color .2s,background .2s}
 .acct-btn svg{width:18px;height:18px}
 .acct-btn:hover{border-color:rgba(232,119,34,.7)}
 .acct-btn.signed{position:relative;padding:0 14px 0 6px}

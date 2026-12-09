@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://static.cloudflareinsights.com https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' data: blob: https://txmcwrwxqbribdhyprqu.supabase.co wss://txmcwrwxqbribdhyprqu.supabase.co https://cloudflareinsights.com https://static.cloudflareinsights.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://auburn.app.box.com https://*.box.com https://cloud.3dvista.com https://storage.net-fs.com https://kaizen.com https://www.6sigma.us; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script>/* clickjacking guard: this site may only be shown inside its own pages */if(self!==top){try{if(top.location.hostname!==location.hostname)throw 0}catch(e){document.documentElement.style.display='none';try{top.location=self.location.href}catch(_){}}}</script>
 <title>Tiger Motors Lean Education Center · Lean Manufacturing Lab at Auburn University</title>
 <meta name="description" content="Hands-on lean manufacturing lab at Auburn University Industrial and Systems Engineering. Tour the learning factory in 360°, take free Lean House modules and simulations, and book lean training for your team.">
@@ -39,7 +40,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=5976a088">
+<link rel="stylesheet" href="styles.css?v=1284bd07">
 
 <style>[data-at]::before{content:"\40"}</style>
 <script src="mail.js?v=67f459bb" defer></script>
@@ -766,7 +767,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
       <a href="#lab">Explore the Lab</a><a href="#lean-house">Lean House</a><a href="modules">Modules</a><a href="#project">About</a><a href="testimonials">Testimonials</a><a href="#contact">Contact</a><a href="https://www.linkedin.com/company/tigermotorslean" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@tigermotorslean" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/tigermotorslean/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/tigermotorslean" target="_blank" rel="noopener">Facebook</a><a href="#install" class="fl-inst" data-install><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12.5" rx="2"/><path d="M12 7.5v6M9.3 10.8L12 13.5l2.7-2.7M8.5 20.5h7"/></svg>Install the app</a><button type="button" class="fl-reset" data-reset-progress hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5v4h4"/></svg>Reset my progress</button>
     </div>
   </div>
-  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 9, 2026 · Revision 291</p></div>
+  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 9, 2026 · Revision 292</p></div>
 </footer>
 
 <dialog class="bdlg" id="bioDlg" aria-labelledby="bdlg-h">
@@ -918,7 +919,7 @@ function updateNext(animate){
       html = done+'<button type="button" class="btn btn-primary pn-go" data-go="1"><span>Next module</span> <b>'+esc(n.name)+'</b>'+icon('right')+'</button>';
     } else if(TMAuth.config.certificates){
       var all = TMAuth.stats().pct === 100, user = TMAuth.state.user;
-      html = done+(all ? (user ? '<button type="button" class="btn btn-primary pn-go" data-acct="cert">Get my certificate</button>' : '<button type="button" class="btn btn-primary pn-go" data-acct="signup">Create a free account to get your certificate</button>') : '<a class="btn btn-primary pn-go" href="modules">See what is left</a>');
+      html = done+(all ? (user ? '<button type="button" class="btn btn-primary pn-go" data-acct="cert">Get my certificate</button>' : '<a href="?signup" class="btn btn-primary pn-go" data-acct="signup">Create a free account to get your certificate</a>') : '<a class="btn btn-primary pn-go" href="modules">See what is left</a>');
       if(all) html += '<button type="button" class="ab-link pn-fb" data-feedback="course">Share feedback on the course</button>';
     }
   }
@@ -1969,7 +1970,7 @@ if('IntersectionObserver' in window && !reduce){
 </script>
 
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
-<script defer src="auth.js?v=8f105a2d"></script>
+<script defer src="auth.js?v=c29e6d2d"></script>
 <script defer src="quiz.js?v=ba4523dd"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7c29d6c7d06f4afba228776982c5e17a"}'></script><!-- End Cloudflare Web Analytics -->
 <script>

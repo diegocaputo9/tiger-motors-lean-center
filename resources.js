@@ -88,7 +88,7 @@ function gate(){
   body.innerHTML = '<div class="rs-gate"><div class="lock">' + ICON.lock + '</div><h3>For team leads and instructors</h3>' +
     '<p>Everything you need to run the Lean course with your own group. Sign in with your free account to open it.</p>' +
     '<ul><li>Train-the-Trainer guide: kickoff, the weekly rhythm and discussion questions for every module</li><li>Fill-in templates: 5S audit, standardized work, value stream map, A3 and more</li><li>Final reflection and a 30-60-90 day action plan</li></ul>' +
-    '<div class="rs-acts"><button type="button" class="rs-btn pri" data-acct="signin">Sign in</button><button type="button" class="rs-btn" data-acct="signup">Create free account</button></div></div>';
+    '<div class="rs-acts"><a href="?signin" class="rs-btn pri" data-acct="signin">Sign in</a><a href="?signup" class="rs-btn" data-acct="signup">Create free account</a></div></div>';
 }
 function fetchList(){
   if(list) return Promise.resolve(list);

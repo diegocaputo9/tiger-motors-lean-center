@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://static.cloudflareinsights.com https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' data: blob: https://txmcwrwxqbribdhyprqu.supabase.co wss://txmcwrwxqbribdhyprqu.supabase.co https://cloudflareinsights.com https://static.cloudflareinsights.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://auburn.app.box.com https://*.box.com https://cloud.3dvista.com https://storage.net-fs.com https://kaizen.com https://www.6sigma.us; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script>/* clickjacking guard: this site may only be shown inside its own pages */if(self!==top){try{if(top.location.hostname!==location.hostname)throw 0}catch(e){document.documentElement.style.display='none';try{top.location=self.location.href}catch(_){}}}</script>
 <script>/* clean addresses: show /modules instead of /modules.html; when the files are opened straight from a folder, links get .html back */
 (function(){var p=location.pathname;if(/^https?:$/.test(location.protocol)){var c=p.replace(/\/index\.html$/,'/').replace(/\.html$/,'');if(c!==p&&history.replaceState)history.replaceState(null,'',c+location.search+location.hash);}
@@ -14,7 +15,7 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=5976a088">
+<link rel="stylesheet" href="styles.css?v=1284bd07">
 <style>
 body{background:#EDF0F3;color:#0C1B2E}
 .ad-top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #E2E7EC}
@@ -68,7 +69,7 @@ td.p i em{display:block;height:100%;background:#E87722}
 <script src="modules-data.js?v=e4c4bdd9"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
 <script>window.TM_ACCOUNTS_FORCE=true;</script>
-<script src="auth.js?v=8f105a2d"></script>
+<script src="auth.js?v=c29e6d2d"></script>
 <script>
 (function(){
   var app=document.getElementById('app'), TM=window.TM, A=window.TMAuth, rows=[], meta=null, sortKey='created_at', sortDir=-1, q='';
@@ -80,7 +81,7 @@ td.p i em{display:block;height:100%;background:#E87722}
   var shown=false;
   A.onChange(function(st){
     if(!st.ready) return;
-    if(!st.user){ shown=false; app.innerHTML='<div class="gate"><h1>Learner dashboard</h1><p>Sign in with an admin email to see sign-ups and progress. We will email you a one-time sign-in link.</p><button class="btn btn-primary" type="button" data-acct="signin">Sign in</button></div>'; return; }
+    if(!st.user){ shown=false; app.innerHTML='<div class="gate"><h1>Learner dashboard</h1><p>Sign in with an admin email to see sign-ups and progress. We will email you a one-time sign-in link.</p><a href="?signin" class="btn btn-primary" data-acct="signin">Sign in</a></div>'; return; }
     if(shown) return; shown=true; load();
   });
   async function load(){

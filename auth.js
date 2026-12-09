@@ -316,11 +316,21 @@ async function onSession(session){
   state.ready = true;
   emit();
   resumePending();
+  openFromLink();
+}
+// the Sign in / Create account controls are real links (?signin, ?signup), so they work without JavaScript and
+// security scanners see where they go; here they open the dialog, and a link followed from elsewhere does the same
+var linkView = (location.search.match(/[?&](signin|signup)\b/) || [])[1];
+function openFromLink(){
+  if(!linkView) return; var v = linkView; linkView = null;
+  try { history.replaceState(null, '', location.pathname + location.search.replace(/([?&])(signin|signup)\b&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch(e){}
+  if(!state.user) openDialog(v);
 }
 if(sb){
   sb.auth.onAuthStateChange(function(ev, session){ setTimeout(function(){ onSession(session); }, 0); });
 } else {
   state.done = loadLocal(); state.watch = loadWatchLocal(); state.ready = true;
+  setTimeout(openFromLink, 0);
 }
 if(/access_token=|error_code=|error=access_denied/.test(hash)){
   setTimeout(function(){ try { history.replaceState(null, '', location.pathname + location.search); } catch(e){} }, 1500);
@@ -457,7 +467,7 @@ function paintNav(){
     box.innerHTML = '<span class="acct-skel" aria-hidden="true"></span>'; return;
   }
   if(!state.user){
-    box.innerHTML = '<button type="button" class="acct-btn" data-acct="signin" aria-label="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Sign in</span></button>';
+    box.innerHTML = '<a href="?signin" class="acct-btn" data-acct="signin" aria-label="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Sign in</span></a>';
     pillSave(box);
     return;
   }
@@ -503,7 +513,7 @@ function bannerHTML(){
       '<div class="ab-txt"><p class="ab-k">Free account</p><h2 class="ab-h">Create a free account to track your progress' + (CFG.certificates ? ' and earn a certificate of completion' : '') + '</h2>' +
       '<p>Every lecture, reading and lab you open is checked off automatically' + (CFG.certificates ? ', and when you complete all the Lean House modules you get a certificate of completion' : '') + '. Your progress is saved to your account, so you can pick up on any device.' +
       (local ? ' <b>You have already opened ' + local + ' resource' + (local > 1 ? 's' : '') + ' on this device. Create an account to keep ' + (local > 1 ? 'them' : 'it') + '.</b>' : '') + '</p>' + catchupHTML() + contentHTML() + '</div>' +
-      '<div class="ab-act"><button type="button" class="btn btn-primary" data-acct="signup">Create free account</button><button type="button" class="ab-link" data-acct="signin">I already have an account</button>' + fbBtn(s.pct) + '</div>';
+      '<div class="ab-act"><a href="?signup" class="btn btn-primary" data-acct="signup">Create free account</a><a href="?signin" class="ab-link" data-acct="signin">I already have an account</a>' + fbBtn(s.pct) + '</div>';
   }
   var name = firstName();
   var mods = (TM.SEQ || []).map(function(k){
