@@ -128,6 +128,22 @@ window.TM_PAST_TAS = [
     story: 'The lab helped me develop myself more than I developed parts of the lab. It had many smart people and very supportive leadership from Dr. Devall, who was always there to provide the leadership the lab needed to grow organically. I have seen it grow from a simple empty basement that no one knew about to a mini assembly plant with almost every key feature of a manufacturing system. It shaped my understanding of lean manufacturing, leadership and management: I learned skills and experienced concepts that many experienced manufacturing professionals don’t fully comprehend.',
     bio: ['Dr. Aldubaisi is an assistant professor at Yamamah University in Khobar, Saudi Arabia, where he teaches lean six sigma, industrial automation and manufacturing processes. He is also the co-op coordinator for the College of Engineering. His research focuses on reliability and maintenance in energy and power systems. Before joining YU he was a professor of practice at New Mexico State University, and before that he worked in manufacturing as a reliability engineer and continuous improvement consultant.']
   },
+  // from her spotlight form, 2026-12-10
+  {
+    name: 'Ashley Soileau',
+    years: 'Fall 2018',
+    now: 'Assistant Professor of Operations Management, Lipscomb University, Nashville, TN',
+    photo: 'past-tas/ashley-soileau.jpg',
+    linkedin: 'https://www.linkedin.com/in/ashley-soileau/',
+    projects: ['Kanban system for managing incoming demand'],
+    story: 'Being part of the Tiger Motors LEGO Lab allowed me to explore two of my greatest professional passions: teaching and manufacturing. I had the unique opportunity to first learn Lean manufacturing concepts as a student and then teach those same concepts as a teaching assistant to both students and local automotive industry professionals. Today, as a professor of operations management, I continue to teach many of the same principles I learned in the lab.',
+    bio: ['Dr. Ashley Soileau is an Assistant Professor of Operations Management in the College of Business at Lipscomb University and an Affiliated Assistant Research Professor with the Interdisciplinary Center for Advanced Manufacturing Systems (ICAMS) at Auburn University. She previously served as a research fellow with the National Institute of Standards and Technology (NIST) through the competitive Graduate Fellowships for STEM Diversity program.',
+      'Her doctoral research, Data and Information Flow Improvements in Manufacturing, examined inefficiencies in manufacturing information flows and opportunities to improve operational decision-making. Her current research focuses on smart manufacturing, digital transformation, and the adoption of emerging technologies, including artificial intelligence, automation, and data analytics, with an emphasis on overcoming technology adoption barriers and advancing practical solutions for small- and medium-sized manufacturers. She holds a B.S., M.S., and Ph.D. in Industrial and Systems Engineering from Auburn University.'],
+    pics: [
+      { src: 'past-tas/ashley-soileau-1.jpg', cap: 'Teaching high school students in the LEGO Lab' },
+      { src: 'past-tas/ashley-soileau-2.jpg', cap: 'With fellow TA Delanie “Blue” (Caldwell) Wright before their master’s graduation' }
+    ]
+  },
   // from his spotlight form, 2026-12-05
   {
     name: 'Gang Hao',
