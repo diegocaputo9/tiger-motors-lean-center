@@ -163,7 +163,7 @@ window.TM_PAST_TAS = [
     photo: 'past-tas/raja-chezhian.jpg',
     linkedin: 'https://www.linkedin.com/in/raja-chezhian-0bb20729',
     projects: ['Vision system implementation', 'Robotic end-of-arm tooling and programming'],
-    story: 'Hands-on real-world experience of implementing lean principles, being able to interact and share the learning to undergraduate students and a TA helped me be ready to take on real world challenges.',
+    story: 'Hands-on real-world experience of implementing lean principles, being able to interact and share the learning with undergraduate students as a TA helped me be ready to take on real world challenges.',
     bio: ['Experienced management professional focused on project management, increasing equipment efficiencies and profit-generating manufacturing strategies, with hands-on knowledge to achieve measurable results.', 'Raja was part of the team that got the Tiger Motors lab started, from the first official lab on January 19, 2012.'],
     pics: [
       { src: 'past-tas/raja-chezhian-1.jpg', cap: 'Tiger Motors’ first official lab, January 19, 2012, with the team that got the lab started' },
