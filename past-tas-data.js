@@ -154,5 +154,21 @@ window.TM_PAST_TAS = [
     projects: ['Helped develop the Kanban systems and standardized work instructions', 'Developed PLC programming instructional modules for hands-on learning and training'],
     story: 'My experience as a Teaching Assistant in Tiger Motors gave me a deep and comprehensive understanding of lean manufacturing principles and practices, including Kanban systems, Value Stream Mapping and PLC programming. The knowledge and practical skills I gained continue to benefit me in my current professional role.',
     bio: ['I worked as a Teaching Assistant in Tiger Motors from Fall 2012 to Spring 2015. Those three years of hands-on experience laid a solid foundation for my professional career.', 'I currently work at Magna International, one of the world’s largest automotive parts manufacturers. I develop manufacturing line simulation models, help Magna’s plants optimize their operations, and support the design of efficient and robust future manufacturing facilities.', 'My professional journey began at Tiger Motors, and the knowledge, practical skills and manufacturing mindset I developed there continue to benefit me throughout my career. I am truly grateful for this experience and its lasting impact on my professional growth.']
+  },
+  // from his spotlight form, 2026-12-10
+  {
+    name: 'Raja Chezhian',
+    years: 'Spring 2011 – Spring 2012',
+    now: 'Advanced Manufacturing Engineering Manager, Lear Corporation',
+    photo: 'past-tas/raja-chezhian.jpg',
+    linkedin: 'https://www.linkedin.com/in/raja-chezhian-0bb20729',
+    projects: ['Vision system implementation', 'Robotic end-of-arm tooling and programming'],
+    story: 'Hands-on real-world experience of implementing lean principles, being able to interact and share the learning to undergraduate students and a TA helped me be ready to take on real world challenges.',
+    bio: ['Experienced management professional focused on project management, increasing equipment efficiencies and profit-generating manufacturing strategies, with hands-on knowledge to achieve measurable results.', 'Raja was part of the team that got the Tiger Motors lab started, from the first official lab on January 19, 2012.'],
+    pics: [
+      { src: 'past-tas/raja-chezhian-1.jpg', cap: 'Tiger Motors’ first official lab, January 19, 2012, with the team that got the lab started' },
+      { src: 'past-tas/raja-chezhian-2.jpg', cap: 'The original product: 277 pieces, 15 workstations, a 74.2-second takt' },
+      { src: 'past-tas/raja-chezhian-3.jpg', cap: 'An early workstation: Velcro-backed work instructions, stock on hand and wheels for flexibility' }
+    ]
   }
 ];
