@@ -2921,6 +2921,91 @@ window.TM_I18N = {
 "Zu LinkedIn hinzufügen",
 "Aggiungi a LinkedIn"
 ],
+"The learning materials on this site are free and available without an account. This page explains what information we collect when you create a free account or send us something through the site, how we use it, and the choices you have.": [
+"Los materiales de aprendizaje de este sitio son gratuitos y están disponibles sin cuenta. Esta página explica qué información recopilamos cuando creas una cuenta gratuita o nos envías algo a través del sitio, cómo la usamos y qué opciones tienes.",
+"Die Lernmaterialien auf dieser Website sind kostenlos und ohne Konto verfügbar. Diese Seite erklärt, welche Informationen wir erheben, wenn Sie ein kostenloses Konto anlegen oder uns über die Website etwas senden, wie wir sie verwenden und welche Wahlmöglichkeiten Sie haben.",
+"I materiali didattici di questo sito sono gratuiti e disponibili senza account. Questa pagina spiega quali informazioni raccogliamo quando crei un account gratuito o ci invii qualcosa tramite il sito, come le usiamo e quali scelte hai."
+],
+"Account details: your name, email address and organization or school, and whether you asked for news about the official certification.": [
+"Datos de la cuenta: tu nombre, tu correo electrónico y tu organización o escuela, y si pediste recibir noticias sobre la certificación oficial.",
+"Kontodaten: Ihr Name, Ihre E-Mail-Adresse und Ihre Organisation oder Schule sowie ob Sie Neuigkeiten zur offiziellen Zertifizierung erhalten möchten.",
+"Dati dell'account: il tuo nome, il tuo indirizzo email e la tua organizzazione o scuola, e se hai chiesto di ricevere notizie sulla certificazione ufficiale."
+],
+"Learning activity: which resources you open, how much of each lecture you watch and your quiz results, with dates, so we can show your progress and issue your certificate.": [
+"Actividad de aprendizaje: qué recursos abres, cuánto ves de cada clase y tus resultados en los cuestionarios, con fechas, para mostrar tu progreso y emitir tu certificado.",
+"Lernaktivität: welche Materialien Sie öffnen, wie viel Sie von jeder Vorlesung ansehen und Ihre Quizergebnisse, jeweils mit Datum, damit wir Ihren Fortschritt anzeigen und Ihr Zertifikat ausstellen können.",
+"Attività di apprendimento: quali risorse apri, quanto guardi di ogni lezione e i risultati dei quiz, con le date, per mostrarti i tuoi progressi e rilasciare il tuo certificato."
+],
+"Anything you choose to send us through a form on the site, such as feedback, a testimonial or a Past TA Spotlight entry, including any contact details or photos you add.": [
+"Todo lo que decidas enviarnos mediante un formulario del sitio, como comentarios, un testimonio o una participación en Past TA Spotlight, incluidos los datos de contacto o fotos que añadas.",
+"Alles, was Sie uns über ein Formular auf der Website senden, etwa Feedback, einen Erfahrungsbericht oder einen Beitrag für Past TA Spotlight, einschließlich Kontaktdaten oder Fotos, die Sie hinzufügen.",
+"Tutto ciò che scegli di inviarci tramite un modulo del sito, come un feedback, una testimonianza o una candidatura a Past TA Spotlight, compresi i recapiti o le foto che aggiungi."
+],
+"Basic technical information that every website receives when you visit, such as your IP address and browser type.": [
+"Información técnica básica que cualquier sitio web recibe cuando lo visitas, como tu dirección IP y el tipo de navegador.",
+"Grundlegende technische Informationen, die jede Website bei einem Besuch erhält, etwa Ihre IP-Adresse und Ihren Browsertyp.",
+"Informazioni tecniche di base che ogni sito web riceve quando lo visiti, come il tuo indirizzo IP e il tipo di browser."
+],
+"To issue, email and verify your certificate of completion. Anyone with your certificate link can see the name and date printed on it.": [
+"Para emitir, enviarte por correo y verificar tu certificado de finalización. Cualquier persona con el enlace de tu certificado puede ver el nombre y la fecha impresos en él.",
+"Um Ihr Abschlusszertifikat auszustellen, per E-Mail zu senden und zu verifizieren. Jeder mit dem Link zu Ihrem Zertifikat kann den darauf gedruckten Namen und das Datum sehen.",
+"Per rilasciare, inviarti via email e verificare il tuo certificato di completamento. Chiunque abbia il link al tuo certificato può vedere il nome e la data stampati su di esso."
+],
+"To read and answer what you send us. Testimonials and Past TA Spotlight entries are published only after review and with your consent.": [
+"Para leer y responder lo que nos envías. Los testimonios y las participaciones en Past TA Spotlight solo se publican tras revisarlos y con tu consentimiento.",
+"Um zu lesen und zu beantworten, was Sie uns senden. Erfahrungsberichte und Beiträge für Past TA Spotlight werden nur nach Prüfung und mit Ihrer Zustimmung veröffentlicht.",
+"Per leggere e rispondere a ciò che ci invii. Le testimonianze e le candidature a Past TA Spotlight vengono pubblicate solo dopo una revisione e con il tuo consenso."
+],
+"To understand, in aggregate, how people use the site so we can improve it, and to keep it secure and working.": [
+"Para entender, de forma agregada, cómo se usa el sitio y así mejorarlo, y para mantenerlo seguro y en funcionamiento.",
+"Um zusammengefasst zu verstehen, wie die Website genutzt wird, damit wir sie verbessern können, und um sie sicher und funktionsfähig zu halten.",
+"Per capire, in forma aggregata, come viene usato il sito così da migliorarlo, e per mantenerlo sicuro e funzionante."
+],
+"Who handles it": [
+"Quién la gestiona",
+"Wer sie verarbeitet",
+"Chi la gestisce"
+],
+"We do not sell your information or share it with advertisers. Only the Tiger Motors Lean Education Center team can see learner records and submissions. A few service providers process it on our behalf, only to run the site: website hosting, our database and sign-in service, and an email delivery service.": [
+"No vendemos tu información ni la compartimos con anunciantes. Solo el equipo del Tiger Motors Lean Education Center puede ver los registros de los estudiantes y los envíos. Algunos proveedores la procesan en nuestro nombre, únicamente para hacer funcionar el sitio: el alojamiento web, nuestro servicio de base de datos e inicio de sesión y un servicio de envío de correos.",
+"Wir verkaufen Ihre Informationen nicht und geben sie nicht an Werbetreibende weiter. Nur das Team des Tiger Motors Lean Education Center kann Lerndaten und Einsendungen einsehen. Einige Dienstleister verarbeiten sie in unserem Auftrag, ausschließlich für den Betrieb der Website: das Webhosting, unser Datenbank- und Anmeldedienst und ein E-Mail-Versanddienst.",
+"Non vendiamo le tue informazioni né le condividiamo con inserzionisti. Solo il team del Tiger Motors Lean Education Center può vedere i dati degli studenti e i contenuti inviati. Alcuni fornitori le trattano per nostro conto, solo per far funzionare il sito: l'hosting del sito, il nostro servizio di database e di accesso e un servizio di invio email."
+],
+"Some materials are shown from other services, such as video players, document viewers and the 360° lab tours. When they load, those services receive your IP address and may store data in your browser under their own privacy policies.": [
+"Algunos materiales se muestran desde otros servicios, como reproductores de video, visores de documentos y los recorridos 360° del laboratorio. Al cargarse, esos servicios reciben tu dirección IP y pueden guardar datos en tu navegador según sus propias políticas de privacidad.",
+"Einige Materialien werden über andere Dienste angezeigt, etwa Videoplayer, Dokumentbetrachter und die 360°-Laborrundgänge. Beim Laden erhalten diese Dienste Ihre IP-Adresse und können nach ihren eigenen Datenschutzrichtlinien Daten in Ihrem Browser speichern.",
+"Alcuni materiali vengono mostrati tramite altri servizi, come lettori video, visualizzatori di documenti e i tour a 360° del laboratorio. Quando vengono caricati, questi servizi ricevono il tuo indirizzo IP e possono salvare dati nel tuo browser secondo le proprie informative sulla privacy."
+],
+"On your device": [
+"En tu dispositivo",
+"Auf Ihrem Gerät",
+"Sul tuo dispositivo"
+],
+"The site does not use advertising or tracking cookies. It keeps a few settings in your browser so it works as you expect, such as your sign-in, language, light or dark mode, and your progress if you are not signed in. You can clear them at any time in your browser settings.": [
+"El sitio no usa cookies publicitarias ni de seguimiento. Guarda algunos ajustes en tu navegador para funcionar como esperas, como tu inicio de sesión, el idioma, el modo claro u oscuro y tu progreso si no has iniciado sesión. Puedes borrarlos cuando quieras desde la configuración de tu navegador.",
+"Die Website verwendet keine Werbe- oder Tracking-Cookies. Sie speichert einige Einstellungen in Ihrem Browser, damit sie wie erwartet funktioniert, etwa Ihre Anmeldung, die Sprache, den hellen oder dunklen Modus und Ihren Fortschritt, wenn Sie nicht angemeldet sind. Sie können diese jederzeit in Ihren Browsereinstellungen löschen.",
+"Il sito non usa cookie pubblicitari o di tracciamento. Conserva alcune impostazioni nel tuo browser per funzionare come ti aspetti, come l'accesso, la lingua, la modalità chiara o scura e i tuoi progressi se non hai effettuato l'accesso. Puoi cancellarle in qualsiasi momento dalle impostazioni del browser."
+],
+"How long we keep it": [
+"Cuánto tiempo la conservamos",
+"Wie lange wir sie aufbewahren",
+"Per quanto tempo la conserviamo"
+],
+"We keep your account and learning activity until you ask us to delete them. When an account is deleted, we remove your details, progress and quiz results but keep the certificate record (name, date and certificate ID), so a certificate you have shared can still be verified. If you would like that removed too, just tell us. Messages and other submissions are kept only as long as we need them to review, publish or answer them.": [
+"Conservamos tu cuenta y tu actividad de aprendizaje hasta que nos pidas eliminarlas. Cuando se elimina una cuenta, borramos tus datos, tu progreso y tus resultados en los cuestionarios, pero conservamos el registro del certificado (nombre, fecha e ID del certificado) para que un certificado que hayas compartido siga pudiendo verificarse. Si también quieres que lo eliminemos, solo dínoslo. Los mensajes y otros envíos se conservan solo el tiempo necesario para revisarlos, publicarlos o responderlos.",
+"Wir bewahren Ihr Konto und Ihre Lernaktivität auf, bis Sie uns um Löschung bitten. Wird ein Konto gelöscht, entfernen wir Ihre Angaben, Ihren Fortschritt und Ihre Quizergebnisse, behalten aber den Zertifikatseintrag (Name, Datum und Zertifikats-ID), damit ein von Ihnen geteiltes Zertifikat weiterhin verifiziert werden kann. Wenn Sie auch dessen Löschung wünschen, sagen Sie uns einfach Bescheid. Nachrichten und andere Einsendungen bewahren wir nur so lange auf, wie wir sie zum Prüfen, Veröffentlichen oder Beantworten benötigen.",
+"Conserviamo il tuo account e la tua attività di apprendimento finché non ci chiedi di eliminarli. Quando un account viene eliminato, cancelliamo i tuoi dati, i progressi e i risultati dei quiz, ma conserviamo il record del certificato (nome, data e ID del certificato), così un certificato che hai condiviso può ancora essere verificato. Se vuoi che eliminiamo anche quello, basta dircelo. I messaggi e gli altri contenuti inviati vengono conservati solo per il tempo necessario a esaminarli, pubblicarli o rispondere."
+],
+"You can sign out at any time. To see, correct or delete your information, stop certification emails, or remove something you sent us, email <a href=\"/#contact\" data-mail=\"contact tigermotorslean.com\">contact<span data-at=\"\"></span>tigermotorslean.com</a>.": [
+"Puedes cerrar sesión en cualquier momento. Para ver, corregir o eliminar tu información, dejar de recibir correos sobre la certificación o retirar algo que nos hayas enviado, escribe a <a href=\"/#contact\" data-mail=\"contact tigermotorslean.com\">contact<span data-at=\"\"></span>tigermotorslean.com</a>.",
+"Sie können sich jederzeit abmelden. Um Ihre Informationen einzusehen, zu korrigieren oder zu löschen, E-Mails zur Zertifizierung abzubestellen oder etwas zurückzuziehen, das Sie uns gesendet haben, schreiben Sie an <a href=\"/#contact\" data-mail=\"contact tigermotorslean.com\">contact<span data-at=\"\"></span>tigermotorslean.com</a>.",
+"Puoi uscire in qualsiasi momento. Per vedere, correggere o eliminare le tue informazioni, interrompere le email sulla certificazione o ritirare qualcosa che ci hai inviato, scrivi a <a href=\"/#contact\" data-mail=\"contact tigermotorslean.com\">contact<span data-at=\"\"></span>tigermotorslean.com</a>."
+],
+"Last updated December 2026.": [
+"Última actualización: diciembre de 2026.",
+"Zuletzt aktualisiert: Dezember 2026.",
+"Ultimo aggiornamento: dicembre 2026."
+],
 "Privacy for free learner accounts": [
 "Privacidad de las cuentas gratuitas",
 "Datenschutz für kostenlose Lernkonten",
