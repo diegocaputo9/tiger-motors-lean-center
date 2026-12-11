@@ -5,6 +5,7 @@
    Lab coordinates are metres with X east, Y north, Z up; three.js is Y up, so lab (x, y, z) becomes (x, z, -y). */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -158,7 +159,7 @@ const KIND_NAME = { blue: 'Speedster (blue card)', orange: 'Trail SUV (orange ca
 
 /* ------------------------------------------------------------------ load */
 const L = await (await fetch('lab3d/layout.json', { cache: 'no-cache' })).json();
-const gltf = await new Promise((res, rej) => new GLTFLoader().load('lab3d/lab.glb?v=' + L.version, res, e => { if (e.total) $('#loadBar').style.setProperty('--p', Math.round(e.loaded / e.total * 100) + '%'); }, rej));
+const gltf = await new Promise((res, rej) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load((new URLSearchParams(location.search).get('glb') ? 'lab3d/lab_' + new URLSearchParams(location.search).get('glb').replace(/\W/g, '') + '.glb?t=' + Date.now() : 'lab3d/lab.glb?v=' + L.version), res, e => { if (e.total) $('#loadBar').style.setProperty('--p', Math.round(e.loaded / e.total * 100) + '%'); }, rej));
 const lab = gltf.scene; scene.add(lab);
 const N = {};                                                            // every named object in the model, by the name it has in Blender
 const own = o => (o.userData && o.userData.name) || '';
@@ -627,9 +628,9 @@ for (let n = 1; n <= 15; n++) { const s = ST[n], d = s.d, o = OPV[d.op], line = 
   p.working = () => s.state === 'busy' && !S.freeze && !(S.lineStop && line); ops[n] = p; }
 function opsReset() { for (const n in ops) { const p = ops[n], o = OPV[ST[n].d.op]; p.path = null; p.state = 'work'; p.raiseTo = 0; p.wave = false; p.at(p.home[0], p.home[1]).face(-o[0], -o[1]).snap(); } }
 
-/* ------------------------------------------------------------------ a digital kanban screen at every station */
+/* ------------------------------------------------------------------ e-kanban tablets: one per cell, at stations 1, 6 and 11 (as in the lab) */
 const tabs = {};
-for (let n = 1; n <= 15; n++) { const d = ST[n].d, o = OPV[d.op], line = d.cell === 3, lp = line ? [-.62, .52, 1.5] : [-.5, -.02, 1.07];
+for (const n of [1, 6, 11]) { const d = ST[n].d, o = OPV[d.op], line = d.cell === 3, lp = line ? [-.62, .52, 1.5] : [-.5, -.02, 1.07];
   const tex = canvasTex(320, 200, g => { g.fillStyle = '#071320'; g.fillRect(0, 0, 320, 200); }); tex.flipY = true;
   const g = new THREE.Group(), body = new THREE.Mesh(new THREE.BoxGeometry(.3, .2, .018), PM('#15171A')), scr = new THREE.Mesh(new THREE.PlaneGeometry(.272, .172), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
   body.castShadow = true; scr.position.z = .0095; g.add(body, scr);
@@ -810,24 +811,24 @@ function cuesB() {
   const X = { leaders: [], cards: [] }, it = keep(makePerson({ shirt: '#7FA8D9', role: 'it' })); it.at(L.plc.desks[1][0] + .66, L.plc.desks[1][1]).face(-1, 0).snap();
   const allOps = fn => { for (let n = 1; n <= 15; n++) fn(ops[n], n); };
   return [
-    { title: 'A connected plant', text: 'Every station has a screen. An e-kanban system tells each operator what to build next, and the overhead dashboards show the whole plant.', dur: 9,
+    { title: 'A connected plant', text: 'Each cell has an e-kanban tablet, at stations 1, 6 and 11. It tells the cell what to build next, and the overhead dashboards show the whole plant.', dur: 9,
       cam: { a: [23, -7.5, 9.2], b: [18.5, -8.5, 8.6], la: [12.5, 1.6, .8], lb: [11.5, 1.8, .8] } },
-    { title: 'The signal is digital', text: 'The screen at station 7 says what to build, and when. It is fast and accurate, and it is one more thing that can be attacked.', dur: 8,
-      cam: { a: [14.15, -1.5, 1.72], b: [14.4, -1.7, 1.62], la: [15.42, -2.6, 1.1] } },
+    { title: 'The signal is digital', text: 'The tablet at station 6 says what to build, and when. It is fast and accurate, and it is one more thing that can be attacked.', dur: 8,
+      cam: { a: [14.15, .2, 1.72], b: [14.4, 0, 1.62], la: [15.42, -.9, 1.1] } },
     { title: '2:14 pm. Someone gets in', text: 'From outside the plant, an attacker reaches the e-kanban server and starts sending orders that nobody planned.', dur: 8,
       cam: { a: [-4.1, 4.4, 2.0], b: [-3.7, 4.8, 1.85], la: [-1.9, 7.1, 1.35] }, at: [[3.4, () => { S.tab = 'glitch'; keepCue(callout(V(L.plc.cabinet[0] + 1.1, L.plc.cabinet[1] - .3, 2.1), () => ['Kanban server', 'Intrusion', 'bad'])); }]] },
     { title: 'The screens stop making sense', text: 'Build 97 of a model that does not exist. Operators are trained for this: if you cannot trust the signal, stop and call. Fifteen andons go yellow.', dur: 9,
       cam: { a: [12.9, .9, 3.5], b: [11.6, .9, 3.0], la: [6.5, 2.5, 1.35] },
       at: [[.8, () => allOps((p, n) => setTimeout(() => { if (D.on) { p.raiseTo = 1; p.wave = true; S.lampOv[n] = 'y'; } }, ((15 - n) % 15) * 170 / (window.__speed || 1)))], [2.2, () => { S.freeze = true; }]] },
     { title: 'Stop. Call. Wait.', text: 'Nobody builds from a screen they do not trust. A wrong car built fast is still a wrong car.', dur: 7,
-      cam: { a: [9.2, .95, 1.95], b: [8.85, 1.1, 1.82], la: [7.8, 2.75, 1.45] },
-      enter() { keepCue(callout(() => ops[12].head(), () => ['Station 12', 'Signal not trusted', 'bad'])); } },
+      cam: { a: [11.0, .95, 1.95], b: [10.65, 1.1, 1.82], la: [9.6, 2.75, 1.45] },
+      enter() { keepCue(callout(() => ops[11].head(), () => ['Station 11', 'Signal not trusted', 'bad'])); } },
     { title: 'Three cell leaders, one minute', text: 'The leaders arrive fast. Their first decision: the screens are off limits until someone proves they are clean.', dur: 6, max: 12, until: () => X.leaders[2] && !X.leaders[2].path,
       cam: { a: [-.55, .35, 2.5], b: [1.2, .3, 2.25], follow: () => { const q = X.leaders[2].g.position; return [q.x, -q.z, 1.3]; } },
       enter() { const dest = [[[DOOR, WALK], [13.7, WALK], [13.7, 4.5]], [[DOOR, WALK], [13.7, WALK], [13.7, -2.3]], [[DOOR, WALK], [6.6, WALK]]];
         dest.forEach((path, i) => { const p = keep(makePerson(LEADER)); p.at(DOOR, 6.9 - i * 1.0).face(0, -1).snap().go(path, { speed: 2.5, face: i === 0 ? [0, 1] : i === 1 ? [0, -1] : [0, 1] }); p.state = 'talk'; X.leaders.push(p);
           keep(callout(() => p.head(), () => ['Cell ' + (i + 1) + ' leader', '', ''])); }); } },
-    { title: 'Cut the connection', text: 'IT pulls the kanban server off the plant network. The station screens go dark on purpose. The attacker is now talking to nobody.', dur: 8,
+    { title: 'Cut the connection', text: 'IT pulls the kanban server off the plant network. The tablets go dark on purpose. The attacker is now talking to nobody.', dur: 8,
       cam: { a: [-1.5, 6.9, 2.7], b: [-1.9, 6.5, 2.45], la: [-3.5, 5.0, 1.1] }, enter() { it.state = 'work'; },
       at: [[3, () => { S.tab = 'cards'; S.isolated = true; allOps(p => { p.wave = false; }); }]] },
     { title: 'Back to cards', text: 'The plant was designed to run on paper kanban, and the cards are still in the drawer. A leader loads the Heijunka box: this is the build sequence now.', dur: 7, max: 12,
@@ -955,7 +956,7 @@ function frame(now) {
   paintTags(); renderer.render(scene, camera); requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__lab = { S, ST, sm, L, goTo, setMode, startAttack, camera, orbit, N, openCard, believed, lampOf, D, people, ops, demoNext,
+window.__lab = { renderer, S, ST, sm, L, goTo, setMode, startAttack, camera, orbit, N, openCard, believed, lampOf, D, people, ops, demoNext,
   step: sec => { for (let i = 0; i < sec * 20; i++) { tick(.05); narrate(); } },
   /* one frame of a recording (used to make the home page's preview clip): advance the plant by dt, put the camera at eye looking at look */
   shot: (dt, eye, look) => { window.__capturing = true; tick(dt); visuals(dt); camera.position.set(eye[0], eye[2], -eye[1]); orbit.target.set(look[0], look[2], -look[1]); camera.lookAt(orbit.target);

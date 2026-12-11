@@ -79,6 +79,24 @@ mat('lamp_g', '#0F4A26', 0.3, emit='#22E06A', emit_strength=3.0)
 mat('tool_red', '#C82420', 0.5);          mat('tool_dark', '#2A2C30', 0.5, 0.5)
 mat('cone', '#F0531C', 0.6);              mat('cabinet', '#9AA1A8', 0.45, 0.6)
 mat('door', '#9A6A3E', 0.55)
+mat('desk_leg', '#E4E5E2', 0.38, 0.15);   mat('alu_slot', '#6F757C', 0.5, 0.8)
+mat('lgs_white', '#F2F3F1', 0.35);        mat('lens', '#0C0D10', 0.12, 0.2)
+mat('logo_red', '#C3202A', 0.4);          mat('wire', '#18191B', 0.7)
+mat('pc_black', '#141518', 0.45, 0.2);    mat('led_green', '#0A2A12', 0.3, emit='#1FE070', emit_strength=2.5)
+
+def bsdf(m): return next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+def vc_mat(name, rough, metal):
+    """A material whose colour comes from the mesh's vertex colours (exported to the web as COLOR_0)."""
+    m = mat(name, '#FFFFFF', rough, metal); nt = m.node_tree
+    a = next((n for n in nt.nodes if n.type == 'VERTEX_COLOR'), None) or nt.nodes.new('ShaderNodeVertexColor')
+    a.layer_name = 'Col'; nt.links.new(a.outputs['Color'], bsdf(m).inputs['Base Color'])
+    return m
+vc_mat('vc_plastic', 0.5, 0.0); vc_mat('vc_metal', 0.38, 0.9)
+VC_CLASS = {k: 'vc_plastic' for k in ('bench', 'desk_leg', 'rubber', 'plastic_black', 'lgs_white', 'logo_red', 'lens', 'wire', 'bin_white', 'bin_black',
+            'bin_red', 'bin_blue', 'paper', 'part_white', 'part_red', 'part_black', 'part_blue', 'tray_red', 'tray_green', 'tool_red', 'pc_black', 'sign', 'blue', 'belt', 'roller_red', 'wood', 'wood_dark', 'cnc_dark', 'cnc', 'tool_dark', 'cabinet', 'door', 'cone', 'pegboard')}
+VC_CLASS.update({k: 'vc_metal' for k in ('alu', 'alu_slot', 'galv', 'steel', 'roller')})
+import re as _re
+VC_OBJ = _re.compile(r'^(st\d\d|conveyor|sm\d|smed_table|heijunka|fg_table|cart\d|rawstock\d|asrs_rack_[ab]|cubbies|cones)$')
 
 # ---------------------------------------------------------------- mesh helpers
 def rot(rx=0, ry=0, rz=0): return Euler((rx, ry, rz)).to_matrix().to_4x4()
@@ -102,9 +120,36 @@ class G:
         T = Matrix.Translation(c) @ rot(rx, ry, rz)
         if M is not None: T = M @ T
         s._paint(bmesh.ops.create_cone(s.bm, cap_ends=True, segments=seg, radius1=r, radius2=r, depth=h, matrix=T, calc_uvs=True)['verts'], m)
+    def prism(s, pts, x0, x1, m, M=None):
+        """A side profile pts [(y, z), ...] (convex, counter-clockwise seen from +x) extruded along x from x0 to x1."""
+        a = [s.bm.verts.new((x0, y, z)) for y, z in pts]; b = [s.bm.verts.new((x1, y, z)) for y, z in pts]
+        fs = [s.bm.faces.new(list(reversed(a))), s.bm.faces.new(b)]
+        n = len(pts)
+        for i in range(n):
+            j = (i+1) % n; fs.append(s.bm.faces.new((a[i], a[j], b[j], b[i])))
+        if M is not None: bmesh.ops.transform(s.bm, matrix=M, verts=a+b)
+        i = s.mi(m)
+        for f in fs: f.material_index = i
     def done(s, M=None, bevel=0.0):
         me = bpy.data.meshes.new(s.name); s.bm.normal_update(); s.bm.to_mesh(me); s.bm.free()
+        if VC_OBJ.match(s.name): return s._done_vc(me, M, bevel)
         for m in s.mats: me.materials.append(MAT[m])
+        return s._finish(me, M, bevel)
+    def _done_vc(s, me, M, bevel):
+        """Fewer draw calls: plain plastics share one material and plain metals another, the colour of each face
+        stored as a vertex colour. Lamps, screens and glass keep their own materials."""
+        cls = [VC_CLASS.get(m, m) for m in s.mats]; keep = []
+        for c in cls:
+            if c not in keep: keep.append(c)
+        remap = [keep.index(c) for c in cls]
+        col = me.color_attributes.new('Col', 'FLOAT_COLOR', 'CORNER')
+        for p in me.polygons:
+            src = s.mats[p.material_index]; rgba = list(bsdf(MAT[src]).inputs['Base Color'].default_value) if src in VC_CLASS else [1, 1, 1, 1]
+            for li in p.loop_indices: col.data[li].color = rgba
+            p.material_index = remap[p.material_index]
+        for c in keep: me.materials.append(MAT[c])
+        return s._finish(me, M, bevel)
+    def _finish(s, me, M, bevel):
         o = bpy.data.objects.new(s.name, me); COL.objects.link(o)
         if M is not None: o.matrix_world = M
         if bevel:
@@ -149,8 +194,104 @@ def station_panels(key, M, y, z, spread=0.38):
     quad('poster_%s_b' % key, M @ Matrix.Translation((spread, y, z)), 0.60, 0.42, 'sign')
     quad('num_%s' % key, M @ Matrix.Translation((0, y-0.012, z+0.12)), 0.20, 0.27, 'sign')
 
-# ---------------------------------------------------------------- stations 1-10: white benches
+# ---------------------------------------------------------------- stations 1-10: white benches (v0.6, from the station 8 photo)
+def bin_hd(g, M, w, d, h, color, part=None):
+    """A stack-and-hang parts bin: tall back, sloped sides, low front with a white label.
+    Local frame: x across, y from the front lip (0) to the back (d), z up from the bottom."""
+    t = 0.004
+    prof = [(0, 0), (d, 0), (d, h), (0.32*d, 0.9*h), (0, 0.55*h)]
+    g.prism(prof, -w/2, -w/2+t, color, M=M); g.prism(prof, w/2-t, w/2, color, M=M)
+    g.box((0, d-t/2, h/2), (w, t, h), color, M=M)
+    g.box((0, t/2, 0.275*h), (w, t, 0.55*h), color, M=M)
+    g.box((0, d/2, t/2), (w, d, t), color, M=M)
+    g.box((0, -0.0015, 0.30*h), (w*0.62, 0.002, 0.034), 'paper', M=M)
+    if part:
+        g.box((0, d*0.55, 0.17*h), (w-2*t-0.004, d*0.62, 0.30*h), part, M=M)
+        for k in range(2):
+            g.box(((k-0.5)*w*0.3, d*(0.3+0.12*k), 0.33*h), (0.032, 0.016, 0.0192), part, rz=random.uniform(-0.6, 0.6), M=M)
+
+def bins_hd(g, y, z, tilt, width, n, depth=0.28, h=0.12):
+    """A row of bins on a tilted shelf whose centre is (0, y, z) in the station's frame."""
+    w = width/n; R = rot(rx=tilt)
+    for i in range(n):
+        if random.random() < 0.06: continue
+        x = -width/2 + w*(i+0.5)
+        Mb = Matrix.Translation((x, y, z)) @ R @ Matrix.Translation((0, -depth/2, 0.007))
+        part = random.choice(PART_MIX) if random.random() < 0.85 else None
+        bin_hd(g, Mb, w*0.94, depth, h, random.choice(BIN_MIX), part)
+
+def alu_post(g, c, size):
+    """An aluminium T-slot profile with a dark slot down the middle of each face."""
+    g.box(c, size, 'alu')
+    sx, sy, sz = size; lng = max(range(3), key=lambda i: size[i])
+    for ax in range(3):
+        if ax == lng: continue
+        for s in (-1, 1):
+            off = [0, 0, 0]; off[ax] = s*(size[ax]/2+0.0005)
+            dim = list(size); dim[ax] = 0.001
+            other = [i for i in range(3) if i not in (ax, lng)][0]; dim[other] = 0.008
+            g.box((c[0]+off[0], c[1]+off[1], c[2]+off[2]), tuple(dim), 'alu_slot')
+
+def station_free_side(n, d):
+    """+1 if there is room for a monitor on the operator's right, -1 on the left, 0 if neither."""
+    M = frame(d['pos'], d['op'])
+    for side in (1, -1):
+        p = M @ Vector((side*1.15, 0.1, 0))
+        if all(math.hypot(p.x-o['pos'][0], p.y-o['pos'][1]) > 0.95 for k, o in L['stations'].items() if int(k) != n): return side
+    return 0
+
 def bench_station(n, d):
+    """Stations 1-10. Only station 8 has the Light Guide projector (tall frame), the monitor and the PC (from the photos)."""
+    key = 'st%02d' % n; M = frame(d['pos'], d['op']); g = G(key); T = 0.15; UX = 0.74; UY = 0.30; lgs = n == 8
+    top = 2.63 if lgs else 2.08
+    # sit-stand desk: top, telescoping T-legs, feet, under-frame, crossbar, height paddle
+    g.box((0, 0, 0.92), (1.52, 0.76, 0.035), 'bench')
+    for x in (-0.62, 0.62):
+        g.box((x, 0.06, 0.29), (0.085, 0.065, 0.50), 'desk_leg'); g.box((x, 0.06, 0.70), (0.07, 0.052, 0.36), 'bench')
+        g.box((x, 0.0, 0.022), (0.075, 0.70, 0.044), 'desk_leg')
+        for y in (-0.33, 0.33): g.cyl((x, y, 0.004), 0.022, 0.008, 'rubber', seg=10)
+        g.box((x, 0.0, 0.885), (0.045, 0.62, 0.04), 'desk_leg')
+    g.box((0, 0.06, 0.885), (1.20, 0.05, 0.04), 'desk_leg'); g.box((0, 0.06, 0.52), (1.16, 0.04, 0.06), 'desk_leg')
+    g.box((0.58, -0.34, 0.885), (0.09, 0.05, 0.025), 'plastic_black')
+    # aluminium frame on the back edge: two posts and the top rail the posters and number plate hang from
+    for x in (-UX, UX): alu_post(g, (x, UY, (0.94+top)/2), (0.04, 0.04, top-0.94))
+    alu_post(g, (0, UY, 2.06), (1.44, 0.04, 0.04))
+    if lgs:
+        # station 8 only: taller frame carrying the Light Guide Systems projector over the desk
+        alu_post(g, (0, UY, 2.61), (1.44, 0.04, 0.04))
+        for x in (-0.30, 0.30): alu_post(g, (x, UY-0.20, 2.61), (0.04, 0.36, 0.04))
+        alu_post(g, (0, UY-0.36, 2.61), (0.64, 0.04, 0.04))
+        g.box((0, 0.10, 2.47), (0.52, 0.30, 0.22), 'lgs_white')
+        g.box((0, -0.051, 2.51), (0.40, 0.002, 0.07), 'logo_red'); g.box((0, -0.051, 2.45), (0.40, 0.002, 0.03), 'plastic_black')
+        g.cyl((0, 0.08, 2.355), 0.045, 0.02, 'lens', seg=16)
+        g.cyl((0.12, 0.02, 2.24), 0.004, 0.24, 'wire', seg=6); g.cyl((0.12, 0.02, 2.11), 0.012, 0.03, 'bin_white', seg=8)
+    # two shelves of bins
+    for z in (1.17, 1.45):
+        g.box((0, 0.17, z), (1.44, 0.34, 0.010), 'galv', rx=T)
+        g.box((0, 0.012, z-0.035), (1.44, 0.012, 0.035), 'galv', rx=T)
+        for x in (-0.70, 0.70): g.box((x, 0.17, z+0.02), (0.012, 0.34, 0.05), 'galv', rx=T)
+        bins_hd(g, 0.17, z, T, 1.38, 9)
+    # trays, work papers, barcode scanner on its holster
+    g.box((0.53, -0.17, 0.947), (0.27, 0.16, 0.02), 'tray_red'); g.box((0.53, 0.03, 0.947), (0.27, 0.16, 0.02), 'tray_green')
+    g.box((-0.45, -0.17, 0.939), (0.30, 0.22, 0.003), 'paper'); g.box((0.18, -0.2, 0.939), (0.26, 0.2, 0.003), 'paper')
+    g.box((-UX-0.04, UY-0.03, 1.30), (0.04, 0.05, 0.10), 'plastic_black'); g.box((-UX-0.04, UY-0.06, 1.37), (0.035, 0.08, 0.04), 'tool_red')
+    if lgs:
+        # station 8 only: foot pedal, the PC tower with its green light, cables up the right post, the monitor on an arm
+        g.box((0.25, -0.15, 0.03), (0.13, 0.20, 0.05), 'plastic_black', rx=-0.15)
+        g.box((0.42, 0.12, 0.25), (0.20, 0.42, 0.44), 'pc_black'); g.box((0.42, -0.092, 0.43), (0.012, 0.002, 0.012), 'led_green')
+        g.box((UX+0.03, UY+0.02, 1.70), (0.012, 0.012, 1.80), 'wire'); g.box((UX+0.05, UY+0.03, 1.40), (0.008, 0.008, 1.60), 'wire')
+        side = station_free_side(n, d) or 1; mx = side*(UX+0.36)
+        g.box((side*(UX+0.10), UY-0.02, 1.28), (0.22, 0.04, 0.04), 'plastic_black')
+        g.box((mx, 0.21, 1.28), (0.56, 0.03, 0.34), 'plastic_black'); g.box((mx, 0.194, 1.28), (0.54, 0.002, 0.32), 'screen')
+    g.done(M, bevel=0.003)
+    if lgs: andon(key, M, UX+0.045, UY-0.03, 2.13)
+    else: andon(key, M, UX, UY, 2.125)                                          # stack light on top of the right post
+    quad('poster_%s_a' % key, M @ Matrix.Translation((-0.36, UY-0.035, 1.86)), 0.58, 0.36, 'sign')
+    quad('poster_%s_b' % key, M @ Matrix.Translation((0.36, UY-0.035, 1.86)), 0.58, 0.36, 'sign')
+    if lgs: quad('num_%s' % key, M @ Matrix.Translation((UX-0.06, UY-0.04, 2.50)), 0.15, 0.20, 'sign')
+    else: quad('num_%s' % key, M @ Matrix.Translation((0, UY-0.03, 2.17)), 0.15, 0.20, 'sign')   # plate centred on the top rail
+
+def bench_station_v05(n, d):
     key = 'st%02d' % n; M = frame(d['pos'], d['op']); g = G(key); T = 0.26
     g.box((0, 0, 0.92), (1.52, 0.76, 0.035), 'bench')
     for x in (-0.62, 0.62):
@@ -479,7 +620,8 @@ def export_glb(path):
     bpy.context.view_layer.objects.active = COL.objects[0]
     import logging; logging.disable(logging.CRITICAL)
     bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', use_selection=True, export_apply=True, export_yup=True,
-                              export_cameras=False, export_lights=False, export_animations=False)
+                              export_cameras=False, export_lights=False, export_animations=False,
+                              export_meshopt_compression_enable=True, export_vertex_color='MATERIAL')   # needs the page's MeshoptDecoder
     logging.disable(logging.NOTSET)
     for o in hidden: o.hide_viewport = True
     print('exported', path, round(os.path.getsize(path)/1e6, 2), 'MB')
