@@ -81,7 +81,7 @@ document.querySelectorAll('[data-feedback]').forEach(function(b){
 });
 if(document.querySelector('.fbk-note') && !document.getElementById('fbk-hand')){
   var fl = document.createElement('link'); fl.id = 'fbk-hand'; fl.rel = 'stylesheet';
-  fl.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap'; document.head.appendChild(fl);
+  fl.href = '/fonts/caveat.css'; document.head.appendChild(fl);
 }
 
 var css = document.createElement('style');

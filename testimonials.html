@@ -2,7 +2,7 @@
 <html lang="en" class="fit-wide">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://static.cloudflareinsights.com https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' data: blob: https://txmcwrwxqbribdhyprqu.supabase.co wss://txmcwrwxqbribdhyprqu.supabase.co https://cloudflareinsights.com https://static.cloudflareinsights.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://auburn.app.box.com https://*.box.com https://cloud.3dvista.com https://storage.net-fs.com https://kaizen.com https://www.6sigma.us; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://static.cloudflareinsights.com https://www.youtube.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' data: blob: https://txmcwrwxqbribdhyprqu.supabase.co wss://txmcwrwxqbribdhyprqu.supabase.co https://cloudflareinsights.com https://static.cloudflareinsights.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://auburn.app.box.com https://*.box.com https://cloud.3dvista.com https://storage.net-fs.com https://kaizen.com https://www.6sigma.us; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>/* clickjacking guard: this site may only be shown inside its own pages */if(self!==top){try{if(top.location.hostname!==location.hostname)throw 0}catch(e){document.documentElement.style.display='none';try{top.location=self.location.href}catch(_){}}}</script>
 <title>Lean Training Testimonials · Tiger Motors Lean Lab, Auburn University</title>
@@ -32,9 +32,9 @@ else if(location.protocol==='file:')document.addEventListener('click',function(e
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Tiger Motors">
 <meta name="application-name" content="Tiger Motors">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..500;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="preload" href="fonts/fraunces-400-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css?v=4a7bb061">
 <style>
 h1,h2,h3,h4{text-wrap:balance}
 
@@ -175,6 +175,15 @@ html[data-mode="light"] .filters{background:rgba(12,35,64,.06)}
 .q cite{display:block;margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font:600 13.5px/1.4 var(--f-body);font-style:normal;color:var(--ink)}
 .q cite small{display:block;font:500 12px var(--f-label);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-top:3px}
 .q.long blockquote{font-size:16px}
+/* long testimonials open with "Read more"; the script picks how much to show so the highlighted line stays in view */
+.q.clip:not(.open):not(.exm) blockquote.full{overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 2.6em),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 2.6em),transparent)}
+.q blockquote.ex{margin-top:12px}
+.q .more{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:4px 0 -8px;padding:0;border:0;background:none;cursor:pointer;font:600 14px/1 var(--f-body);color:var(--orange-2)}
+.q .more svg{width:14px;height:14px;transition:transform .25s}
+.q.open .more svg{transform:rotate(180deg)}
+.q .more:hover span{text-decoration:underline;text-underline-offset:3px}
+.q .more:focus-visible{outline:2px solid var(--orange-2);outline-offset:3px;border-radius:3px}
+.q .more[hidden]{display:none}
 .q.hl{background:linear-gradient(160deg,#16365A,#0C2340);border-color:rgba(232,119,34,.45)}
 .q.hl::before{color:rgba(232,119,34,.25)}
 
@@ -256,9 +265,11 @@ html[data-mode="light"] .share .err{color:#B42318}
 html[data-mode="light"] .share .done .ok{color:#1C7A55}
 @media (prefers-reduced-motion:reduce){mark{transition:none;background-size:100% 100%}.q{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
-<script src="i18n.js?v=0e2c87ed" defer></script>
-<script src="feedback.js?v=46126bc9" defer></script>
+<script src="i18n.js?v=8ddef032" defer></script>
+<script src="feedback.js?v=d87b0243" defer></script>
 <style>/* legal pages row at the bottom of the footer */.foot-legal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}.legal{display:flex;flex-wrap:wrap;gap:6px 22px}.legal a{display:inline-block;padding:5px 0;font-size:13px;color:inherit;opacity:.7;text-decoration:none;transition:opacity .2s}.legal a:hover{opacity:1}.foot-legal .site-rev{margin-top:0}</style>
+<script type="application/ld+json" id="ld-page">{"@context":"https://schema.org","@type":"CollectionPage","name":"Testimonials · Tiger Motors Lean Education Center","url":"https://tigermotorslean.com/testimonials","description":"How the Tiger Motors lab was built, and what students, engineers, professors and industry partners say about learning Lean in it.","isPartOf":{"@id":"https://tigermotorslean.com/#website"},"about":{"@id":"https://tigermotorslean.com/#org"},"inLanguage":"en"}</script>
+<script type="application/ld+json" id="ld-crumbs">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tiger Motors Lean Education Center","item":"https://tigermotorslean.com/"},{"@type":"ListItem","position":2,"name":"Testimonials","item":"https://tigermotorslean.com/testimonials"}]}</script>
 </head>
 <body>
 <header class="top">
@@ -361,7 +372,7 @@ html[data-mode="light"] .share .done .ok{color:#1C7A55}
     <style>.foot-links{display:flex;flex-wrap:wrap;gap:6px 18px;width:100%;margin-top:10px;font-size:13px}.foot-links a{color:inherit;opacity:.75;text-decoration:none;padding:6px 0}.foot-links a:hover{opacity:1;text-decoration:underline}</style><nav class="foot-links" aria-label="Site pages"><a href="modules">Learning modules</a><a href="train">Hands-on Lean training</a><a href="testimonials">Testimonials</a><a href="past-tas">Past TAs</a><a href="news">News</a><a href="https://eng.auburn.edu/insy/" target="_blank" rel="noopener">Auburn Industrial and Systems Engineering</a></nav>
     <button type="button" class="fbk-open" data-feedback>We want to hear your feedback</button>
   </div>
-  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 13, 2026 · Revision 300</p></div>
+  <div class="wrap foot-legal"><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a></nav><p class="site-rev">Last updated December 15, 2026 · Revision 301</p></div>
 </footer>
 
 <script>
@@ -534,11 +545,57 @@ var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lb
 grid.addEventListener('click',function(e){ var b=e.target.closest('[data-lb]'); if(!b) return; var id=b.getAttribute('data-lb').split('.'), p=PHOTOS[+id[0]], im=p.imgs?p.imgs[+id[1]]:p; lbImg.style.visibility='hidden'; lbImg.removeAttribute('src'); var z=PSZ[im.src], r=z?z[0]/z[1]:0, fw=Math.min(1200,innerWidth*.94), fh=innerHeight*.82; lbImg.style.width=r?Math.round(Math.min(fw,fh*r))+'px':''; lbImg.style.height=r?Math.round(Math.min(fw,fh*r)/r)+'px':''; lbImg.onload=lbImg.onerror=function(){ lbImg.style.visibility=''; }; lbImg.src=im.src; lbImg.alt=im.alt||p.cap; lbCap.textContent=p.cap; if(lb.showModal) lb.showModal(); else lb.setAttribute('open',''); });
 document.getElementById('lbClose').addEventListener('click',function(){ lb.close(); });
 lb.addEventListener('click',function(e){ if(e.target===lb) lb.close(); });
+/* ---- "Read more" for long testimonials ----
+   A quote that runs past about 11 lines starts collapsed to about 8 lines. If its highlighted line would fall
+   below that, the card shows just the highlighted sentence instead, and "Read more" opens the whole message. */
+var CLIP_AT=300, CLIP_LINES=8;
+var MORE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+function excerpt(v){
+  // the highlighted sentence, plus the sentences around it when it is short, so it reads well on its own
+  var all=v.q.join(' ');
+  var ss=all.replace(/\b(Mr|Mrs|Ms|Dr|St|Prof)\.\s/g,'$1\u0001 ').split(/(?<=[.!?"”])\s+(?=[A-Z“"])/).map(function(x){return x.replace(/\u0001/g,'.');});
+  var k=-1; ss.forEach(function(x,n){ if(k<0&&x.indexOf(v.mk)>=0) k=n; }); if(k<0) return '';
+  var a=k, b=k, len=function(){ return ss.slice(a,b+1).join(' ').length; };
+  if(len()<170&&a>0&&ss[a-1].length<260) a--;
+  if(len()<170&&b<ss.length-1&&ss[b+1].length<200) b++;
+  return (a>0?'… ':'')+markUp(ss.slice(a,b+1).join(' '),v.mk)+(b<ss.length-1?' …':'');
+}
+function fitQuote(fig){
+  if(fig.classList.contains('open')) return;
+  var full=fig.querySelector('blockquote.full'), ex=fig.querySelector('blockquote.ex'), btn=fig.querySelector('.more');
+  full.hidden=false; full.style.maxHeight=''; fig.classList.remove('exm'); if(ex) ex.hidden=true; btn.hidden=false;
+  var lh=parseFloat(getComputedStyle(full).lineHeight)||25, clip=lh*CLIP_LINES;
+  if(full.scrollHeight<=clip+lh*3){ fig.classList.remove('clip'); btn.hidden=true; return; } // barely longer: show it all
+  fig.classList.add('clip');
+  var mark=full.querySelector('mark');
+  if(mark){
+    var bottom=mark.getBoundingClientRect().bottom-full.getBoundingClientRect().top;
+    if(bottom>clip-lh*1.5){
+      if(bottom<=lh*(CLIP_LINES+3)) clip=bottom+lh*1.6;              // a few more lines keeps the highlight in view
+      else if(ex){ fig.classList.add('exm'); ex.hidden=false; full.hidden=true; return; } // highlight is far down: show it on its own
+    }
+  }
+  full.style.maxHeight=Math.round(clip)+'px';
+}
+function fitAll(){ [].forEach.call(grid.querySelectorAll('.q .more'),function(b){ fitQuote(b.closest('.q')); }); }
+grid.addEventListener('click',function(e){
+  var b=e.target.closest('.more'); if(!b) return;
+  var fig=b.closest('.q'), full=fig.querySelector('blockquote.full'), ex=fig.querySelector('blockquote.ex'), open=!fig.classList.contains('open');
+  fig.classList.toggle('open',open); b.setAttribute('aria-expanded',open?'true':'false'); b.querySelector('span').textContent=open?'Show less':'Read more';
+  if(open){ full.hidden=false; full.style.maxHeight=''; fig.classList.remove('exm'); if(ex) ex.hidden=true; }
+  else { fitQuote(fig); var t=fig.getBoundingClientRect().top; if(t<0) fig.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }
+});
+var fitT; addEventListener('resize',function(){ clearTimeout(fitT); fitT=setTimeout(fitAll,150); });
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitAll);
 function render(f){
   var list=VOICES.filter(function(v){return f==='all'||v.g===f;});
   var html=list.map(function(v){
     var len=v.q.join(' ').length;
-    return '<figure class="q'+(v.hl?' hl':'')+(len>520?' long':'')+'"><span class="tag">'+esc(GROUPS[v.g].l)+'</span><blockquote data-i18n-skip>'+v.q.map(function(p){return '<p>'+markUp(p,v.mk)+'</p>';}).join('')+'</blockquote>'+
+    var clip=len>CLIP_AT, id='qf'+VOICES.indexOf(v), ex=clip&&v.mk?excerpt(v):'';
+    return '<figure class="q'+(v.hl?' hl':'')+(len>520?' long':'')+(clip?' clip':'')+'"><span class="tag">'+esc(GROUPS[v.g].l)+'</span>'+
+      (ex?'<blockquote class="ex" data-i18n-skip hidden><p>'+ex+'</p></blockquote>':'')+
+      '<blockquote class="full" id="'+id+'" data-i18n-skip>'+v.q.map(function(p){return '<p>'+markUp(p,v.mk)+'</p>';}).join('')+'</blockquote>'+
+      (clip?'<button type="button" class="more" aria-expanded="false" aria-controls="'+id+'"><span>Read more</span>'+MORE_ICON+'</button>':'')+
       '<cite data-i18n-skip>'+esc(v.who)+(v.org?'<small>'+esc(v.org)+'</small>':'')+'</cite></figure>';
   });
   // spread the photos evenly through the list (CSS columns then scatter them across the page)
@@ -552,6 +609,7 @@ function render(f){
   for(var k=0;k<np;k++){ var a=first+Math.floor((k+.5)*span/np); while(at[a]!==undefined&&a<n) a++; at[a]=free[k]; }
   html.forEach(function(h,k){ if(k in pinned) out.push(photo(PHOTOS[pinned[k]],pinned[k],f==='all')); out.push(h); if((k+1) in at) out.push(photo(PHOTOS[at[k+1]],at[k+1],f==='all')); });
   grid.innerHTML=out.join('');
+  fitAll();
   fSub.textContent = GROUPS[f] ? GROUPS[f].d : '';
   reveal();
 }

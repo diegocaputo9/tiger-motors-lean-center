@@ -23,13 +23,13 @@ code = js.read_text()
 code = re.sub(r"var dictionaryVersion = '[^']*';", "var dictionaryVersion = '" + version + "';", code)
 js.write_text(code)
 
-ASSETS = ['styles.css', 'auth.js', 'i18n.js', 'i18n-dict.js', 'modules-data.js', 'feedback.js', 'viewer.js', 'quiz.js', 'ta-pages.css', 'past-tas-data.js', 'install.js', 'modules-play.js', 'flow-lesson.js', 'flow-lesson.css', 'resources.js', 'resources.css', 'mail.js']
+ASSETS = ['styles.css', 'auth.js', 'i18n.js', 'i18n-dict.js', 'modules-data.js', 'feedback.js', 'viewer.js', 'quiz.js', 'ta-pages.css', 'past-tas-data.js', 'install.js', 'modules-play.js', 'flow-lesson.js', 'flow-lesson.css', 'resources.js', 'resources.css', 'mail.js', 'fonts/fonts.css', 'news-data.js']
 ver = {a: hashlib.sha1(open(a, 'rb').read()).hexdigest()[:8] for a in ASSETS}
 for page in glob.glob('*.html'):
     s = open(page, encoding='utf-8').read()
     out = s
     for a, v in ver.items():
-        out = re.sub(r'((?:href|src)=")' + re.escape(a) + r'(?:\?v=[0-9a-f]+)?(")', r'\g<1>' + a + '?v=' + v + r'\2', out)
+        out = re.sub(r'((?:href|src)="/?)' + re.escape(a) + r'(?:\?v=[0-9a-f]+)?(")', r'\g<1>' + a + '?v=' + v + r'\2', out)
     out = re.sub(r'(<p class="site-rev">)[^<]*(</p>)', r'\g<1>' + stamp + r'\2', out)
     if out != s:
         open(page, 'w', encoding='utf-8').write(out)

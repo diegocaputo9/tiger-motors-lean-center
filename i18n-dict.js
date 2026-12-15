@@ -1,5 +1,90 @@
 /* Spanish, German and Italian for every piece of site text: { "English": ["Español", "Deutsch", "Italiano"] }. Edit here; see i18n.js. */
 window.TM_I18N = {
+"Page not found · Tiger Motors Lean Education Center": [
+"Página no encontrada · Tiger Motors Lean Education Center",
+"Seite nicht gefunden · Tiger Motors Lean Education Center",
+"Pagina non trovata · Tiger Motors Lean Education Center"
+],
+"Error 404 · Page not found": [
+"Error 404 · Página no encontrada",
+"Fehler 404 · Seite nicht gefunden",
+"Errore 404 · Pagina non trovata"
+],
+"We couldn’t find that page.": [
+"No encontramos esa página.",
+"Diese Seite haben wir nicht gefunden.",
+"Non abbiamo trovato questa pagina."
+],
+"The link may be old or mistyped. Everything on the site is still here, and these are good places to pick up from.": [
+"Puede que el enlace sea antiguo o tenga un error. Todo el sitio sigue aquí, y estos son buenos lugares para continuar.",
+"Der Link ist vielleicht veraltet oder falsch geschrieben. Alles auf der Website ist weiterhin da, und hier können Sie gut weitermachen.",
+"Il link potrebbe essere vecchio o contenere un errore. Tutto il sito è ancora qui, e questi sono buoni punti da cui ripartire."
+],
+"Go to the home page": [
+"Ir a la página de inicio",
+"Zur Startseite",
+"Vai alla home page"
+],
+"Popular pages": [
+"Páginas populares",
+"Beliebte Seiten",
+"Pagine più visitate"
+],
+"The free online Lean course, one element at a time, with a certificate when you finish.": [
+"El curso Lean gratuito en línea, un elemento a la vez, con un certificado al terminar.",
+"Der kostenlose Lean-Onlinekurs, ein Element nach dem anderen, mit Zertifikat zum Abschluss.",
+"Il corso Lean online gratuito, un elemento alla volta, con un certificato alla fine."
+],
+"Every lecture, reading, podcast and lab activity, in order.": [
+"Cada clase, lectura, pódcast y actividad de laboratorio, en orden.",
+"Jede Vorlesung, Lektüre, jeder Podcast und jede Laboraktivität, der Reihe nach.",
+"Ogni lezione, lettura, podcast e attività di laboratorio, in ordine."
+],
+"Train your team": [
+"Capacita a tu equipo",
+"Ihr Team schulen",
+"Forma il tuo team"
+],
+"Bring hands-on Lean training to your workplace.": [
+"Lleva la capacitación Lean práctica a tu lugar de trabajo.",
+"Bringen Sie praxisnahes Lean-Training an Ihren Arbeitsplatz.",
+"Porta la formazione Lean pratica nel tuo luogo di lavoro."
+],
+"What students, engineers and industry partners say about the lab.": [
+"Lo que dicen del laboratorio estudiantes, ingenieros y socios de la industria.",
+"Was Studierende, Ingenieure und Industriepartner über das Labor sagen.",
+"Cosa dicono del laboratorio studenti, ingegneri e partner industriali."
+],
+"Start learning": [
+"Empieza a aprender",
+"Jetzt lernen",
+"Inizia a imparare"
+],
+"Open the modules": [
+"Abrir los módulos",
+"Module öffnen",
+"Apri i moduli"
+],
+"Read their stories": [
+"Lee sus historias",
+"Ihre Geschichten lesen",
+"Leggi le loro storie"
+],
+"Contact us": [
+"Contáctanos",
+"Kontakt",
+"Contattaci"
+],
+"Read more": [
+"Leer más",
+"Weiterlesen",
+"Leggi di più"
+],
+"Show less": [
+"Mostrar menos",
+"Weniger anzeigen",
+"Mostra meno"
+],
 "Tiger Motors Lean Education Center, home": [
 "Tiger Motors Lean Education Center, inicio",
 "Tiger Motors Lean Education Center, Startseite",
