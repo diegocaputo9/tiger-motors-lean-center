@@ -1,5 +1,5 @@
 /* Past teaching assistants shown on tigermotorslean.com/past-tas, most recent first.
-   Only `name` is needed; every other field is optional and simply not shown when it is missing.
+   Only `name` is needed (story and bio can be one paragraph or a list of paragraphs); every other field is optional and simply not shown when it is missing.
    Photos go in the past-tas/ folder (resize them to about 1200px wide first, see tools/make-thumbs.py).
    Until the list has names, the page shows blank cards.
 
@@ -142,6 +142,20 @@ window.TM_PAST_TAS = [
     pics: [
       { src: 'past-tas/ashley-soileau-1.jpg', cap: 'Teaching high school students in the LEGO Lab' },
       { src: 'past-tas/ashley-soileau-2.jpg', cap: 'With fellow TA Delanie “Blue” (Caldwell) Wright before their master’s graduation' }
+    ]
+  },
+  // from her spotlight form, 2026-12-16. TA semesters not given and not found online (Adelphi lists her Auburn Ph.D. as 2018)
+  {
+    name: 'Zahra Sedighi Maman',
+    now: 'Associate Professor of Decision Sciences and Director of the MS in Business Analytics, Adelphi University, New York',
+    photo: 'past-tas/zahra-sedighi-maman.jpg',
+    linkedin: 'https://www.linkedin.com/in/zahra-sedighi-maman-652b4353/',
+    links: [{ t: 'Adelphi profile', u: 'https://www.adelphi.edu/faculty/profiles/profile.php?PID=0870' }],
+    projects: ["Redesigned the Kanban cards", "Improved the standardized work instructions", "Refined the production simulations", "Explored a video-based quality inspection system at each workstation", "Hands-on Lean training for an Alabama automotive company"],
+    story: ["My experience in the Tiger Motors Lab had a lasting impact on my career as an educator. One of the most valuable aspects of Dr. Devall’s course was the wealth of practical knowledge and managerial experience he brought from the automotive industry. Through his firsthand experiences, he demonstrated how Lean principles extend beyond textbooks to address complex operational and managerial challenges in manufacturing environments.", "What made the Tiger Motors Lab particularly remarkable was its ability to recreate the complexities and challenges of an actual automotive production line through a LEGO-based simulation. From production bottlenecks, inventory buildup, and quality issues to workflow inefficiencies and coordination across workstations, the lab allowed both students and manufacturing professionals to experience firsthand many of the challenges manufacturing organizations face. Dr. Devall’s ability to connect these experiences with academic principles made learning engaging, practical, and meaningful.", "After graduating from Auburn, I carried many of these lessons into my own classroom at Adelphi University. Beyond teaching MBA students Lean principles such as just-in-time production, quality management, Kanban systems, inventory management, standardized work, and 5S, I encourage them to develop a continuous improvement mindset, critically evaluate processes, identify sources of waste, and understand how operational decisions create value for organizations and their customers.", "What I learned from Dr. Devall went far beyond Lean production. His approach helped shape my teaching philosophy and reinforced my belief that effective education is not simply about transferring knowledge but about transforming how students think, approach problems, and make decisions. As an educator, I strive to create learning experiences that connect theory with practice, translate knowledge into action, and develop the analytical and managerial skills necessary to become effective leaders. These principles continue to guide how I design and deliver my courses.", "It is particularly rewarding to know that the knowledge and perspectives I gained at the Tiger Motors Lab continue to reach a new generation of business professionals through my teaching. I am deeply grateful to Dr. Devall for his mentorship, his generosity in sharing his industry experience, and the lasting influence he has had on my development as an educator."],
+    bio: ["Zahra is an Associate Professor of Analytics and Director of the MS in Business Analytics program at Adelphi University’s Robert B. Willumstad School of Business. She holds a Ph.D. and an M.Eng. in Industrial and Systems Engineering from Auburn University. Her research focuses on data-driven decision-making in healthcare informatics to improve clinical insight and operational efficiency. Since 2019, she has served as a judge for the Innovative Applications in Analytics Award (IAAA) and is an Associate Editor of the Journal of Modelling in Management. Her research has been published in journals including Scientific Reports, International Journal of Medical Informatics, Risk Analysis, Biomedical Signal Processing and Control, Expert Systems with Applications, and Applied Ergonomics.", "In the lab she took Dr. Devall’s Lean Production course, then served as a teaching assistant: preparing the lab, guiding students through the hands-on production exercises, and helping lead a day of Lean training for an Alabama automotive company. A fond memory is welcoming John Shook, a pioneer in bringing the Toyota Production System to the United States, to the lab and speaking with him personally."],
+    pics: [
+      { src: 'past-tas/zahra-sedighi-maman-1.jpg', cap: 'On an Auburn Engineering banner, inspecting LEGO cars built by students in the Lean Production Lab' }
     ]
   },
   // from his spotlight form, 2026-12-05
