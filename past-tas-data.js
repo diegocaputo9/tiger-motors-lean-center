@@ -42,6 +42,7 @@ window.TM_PAST_TAS = [
   // started from the home page photo and public sources; to be completed when they send the spotlight form
   {
     name: 'Carly Walker',
+    years: 'Spring 2025 – Spring 2026',
     now: 'Graduate student, Industrial and Systems Engineering, Auburn University',
     photo: 'past-tas/carly-walker.jpg',
     linkedin: 'https://www.linkedin.com/in/carly-walker-14a0a527b/',
@@ -51,6 +52,8 @@ window.TM_PAST_TAS = [
   },
   {
     name: 'Carlos Rabat',
+    years: 'Spring 2024 – Spring 2025',
+    now: 'Graduate student, Industrial and Systems Engineering, Auburn University',
     photo: 'past-tas/carlos-rabat.jpg',
     linkedin: 'https://www.linkedin.com/in/carlos-rabat-a535aa221/'
   },
@@ -103,7 +106,7 @@ window.TM_PAST_TAS = [
   // from his spotlight form, 2026-12-05
   {
     name: 'Jonathan White',
-    years: '2018 – 2021',
+    years: 'Spring 2018 – Spring 2021',
     now: 'Technical Leader, GE Aerospace',
     photo: 'past-tas/jonathan-white.jpg',
     linkedin: 'https://www.linkedin.com/in/jwhiteei',
@@ -131,7 +134,7 @@ window.TM_PAST_TAS = [
   // from her spotlight form, 2026-12-10
   {
     name: 'Ashley Soileau',
-    years: 'Fall 2018',
+    years: 'Fall 2017 – Fall 2018',
     now: 'Assistant Professor of Operations Management, Lipscomb University, Nashville, TN',
     photo: 'past-tas/ashley-soileau.jpg',
     linkedin: 'https://www.linkedin.com/in/ashley-soileau/',
@@ -144,9 +147,10 @@ window.TM_PAST_TAS = [
       { src: 'past-tas/ashley-soileau-2.jpg', cap: 'With fellow TA Delanie “Blue” (Caldwell) Wright before their master’s graduation' }
     ]
   },
-  // from her spotlight form, 2026-12-16. TA semesters not given and not found online (Adelphi lists her Auburn Ph.D. as 2018)
+  // from her spotlight form, 2026-12-16. TA semesters not given and not found online; estimated from her Auburn Ph.D. (2018, per Adelphi), assuming she was not in the lab her last year
   {
     name: 'Zahra Sedighi Maman',
+    years: 'Fall 2017 – Fall 2018',
     now: 'Associate Professor of Decision Sciences and Director of the MS in Business Analytics, Adelphi University, New York',
     photo: 'past-tas/zahra-sedighi-maman.jpg',
     linkedin: 'https://www.linkedin.com/in/zahra-sedighi-maman-652b4353/',

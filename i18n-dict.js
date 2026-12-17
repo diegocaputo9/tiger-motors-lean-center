@@ -5031,6 +5031,56 @@ window.TM_I18N = {
 "Nur damit wir dich kontaktieren können. Sie wird nie auf der Website angezeigt.",
 "Solo per poterti contattare. Non viene mai mostrata sul sito."
 ],
+"Starting term": [
+"Semestre de inicio",
+"Erstes Semester",
+"Semestre di inizio"
+],
+"Starting year": [
+"Año de inicio",
+"Erstes Jahr",
+"Anno di inizio"
+],
+"Ending term": [
+"Semestre final",
+"Letztes Semester",
+"Semestre finale"
+],
+"Ending year": [
+"Año final",
+"Letztes Jahr",
+"Anno finale"
+],
+"Started": [
+"Comenzó",
+"Begonnen",
+"Iniziato"
+],
+"Ended": [
+"Terminó",
+"Beendet",
+"Terminato"
+],
+"Term": [
+"Semestre",
+"Semester",
+"Semestre"
+],
+"Year": [
+"Año",
+"Jahr",
+"Anno"
+],
+"Please choose the term and year you started and ended as a TA.": [
+"Elige el semestre y el año en que comenzaste y terminaste como TA.",
+"Bitte wähle Semester und Jahr, in denen du als TA angefangen und aufgehört hast.",
+"Scegli il semestre e l'anno in cui hai iniziato e finito come TA."
+],
+"The ending term must come after the starting term.": [
+"El semestre final debe ser posterior al inicial.",
+"Das letzte Semester muss nach dem ersten liegen.",
+"Il semestre finale deve venire dopo quello iniziale."
+],
 "When were you a TA?": [
 "¿Cuándo fuiste TA?",
 "Wann warst du TA?",

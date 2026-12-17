@@ -139,6 +139,10 @@ html[data-mode="light"] .mode .i-moon{display:block}
 .fl .drop{text-transform:none;letter-spacing:0;font:400 14.5px/1.45 var(--f-body)}
 .tf input[type=text],.tf input[type=email],.tf input[type=url],.tf textarea{font:400 16px/1.5 var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--line-2);border-radius:8px;padding:11px 12px;width:100%;text-transform:none;letter-spacing:0}
 .tf textarea{min-height:110px;resize:vertical}
+.terms{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px 10px;align-items:center;margin-top:8px}
+.terms .tlab{font:500 12px var(--f-label);letter-spacing:.1em;color:var(--ink-2)}
+.tf select{font:400 16px/1.5 var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--line-2);border-radius:8px;padding:11px 12px;width:100%;min-width:0;text-transform:none;letter-spacing:0}
+.tf select:focus{outline:none;border-color:var(--orange-2);box-shadow:0 0 0 3px rgba(232,119,34,.2)}
 .tf input:focus,.tf textarea:focus{outline:none;border-color:var(--orange-2);box-shadow:0 0 0 3px rgba(232,119,34,.2)}
 .tf .bad{border-color:var(--err)!important}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
