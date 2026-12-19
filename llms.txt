@@ -1,0 +1,44 @@
+# Tiger Motors Lean Education Center
+
+> A free online Lean manufacturing course from Auburn University, built around a real learning factory: the Tiger Motors lab, a 4,000 sq ft production line in Industrial and Systems Engineering that simulates high-volume automotive assembly. Learners work through the Lean House (People, Standardization, Jidoka, Just in Time, Continuous Improvement) with lectures, readings, podcasts, 360° videos of the lab and hands-on lab activities, then earn a certificate of completion. Companies can also book in-person Lean training in the lab.
+
+Key facts:
+
+- Cost: the online course is free. A free account is needed only to save progress and receive the certificate.
+- Format: self-paced, online, in English (site interface also in Spanish, German and Italian).
+- What makes it different: every Lean concept is shown in a working production line. Learners watch the same plant run as a mass system, then with Lean tools, then with kaizen, and see the results change.
+- Certificate: issued automatically when all modules and quizzes are complete. It can be added to LinkedIn and a résumé.
+- Who it is for: students, engineers, supervisors, operators and anyone learning Lean manufacturing or the Toyota Production System.
+- Institution: Auburn University, Department of Industrial and Systems Engineering, Auburn, Alabama, USA. Supported by the NSF IUSE: EDU program (award DUE 2417082).
+- Industry partners who have trained in the lab include Honda, GE Aerospace and Brose.
+
+## Online Lean course
+
+- [Learning modules](https://tigermotorslean.com/modules): the full course in order, with progress tracking, quizzes and the certificate.
+- [People](https://tigermotorslean.com/modules#mod-people): the foundation of the Lean House: respect for people, teamwork and the NUMMI story.
+- [Standardization](https://tigermotorslean.com/modules#mod-std): standard work, 5S (with a 5S lab activity) and a mass production run without Lean tools.
+- [Jidoka](https://tigermotorslean.com/modules#mod-jidoka): built-in quality, andon and error-proofing (poka-yoke).
+- [Just in Time](https://tigermotorslean.com/modules#mod-jit): current and future state value stream mapping (VSM), SMED, linked cell design, pull and kanban, and a Lean production run.
+- [Continuous Improvement](https://tigermotorslean.com/modules#mod-ci): the seven wastes, kaizen, leadership and a kaizen production run.
+
+## Lean training for companies
+
+- [Train with us](https://tigermotorslean.com/train): hands-on Lean training for industry teams in the Auburn learning factory, in-person group sessions, online modules and custom programs, and the business case for hands-on training.
+- [Lean resource library](https://tigermotorslean.com/train): a train-the-trainer guide and free Lean templates, many with live calculators: 5S audit checklist, red tag log, standardized work combination table, andon log, error-proofing idea sheet, value stream mapping worksheet, takt time worksheet, SMED changeover worksheet, seven wastes walk, fishbone diagram, 5 Whys analysis, A3 problem solving and a 30-60-90 day action plan.
+
+## About the lab
+
+- [Home](https://tigermotorslean.com/): what the lab is, a 360° tour of the learning factory, the Lean House, partners and the team.
+- [Testimonials](https://tigermotorslean.com/testimonials): how the lab was built and what students, engineers, professors and industry partners say about it.
+- [Past teaching assistants](https://tigermotorslean.com/past-tas): the graduate students who have run the lab and the projects they built.
+- [News](https://tigermotorslean.com/news): grants, industry training, awards and outreach.
+
+## Contact
+
+- Email: contact@tigermotorslean.com
+- Address: 345 W Magnolia Ave, Auburn, AL 36849, USA
+- [LinkedIn](https://www.linkedin.com/company/tigermotorslean) · [YouTube](https://www.youtube.com/@tigermotorslean) · [Instagram](https://www.instagram.com/tigermotorslean/) · [Facebook](https://www.facebook.com/tigermotorslean)
+
+## Optional
+
+- [Privacy](https://tigermotorslean.com/privacy): what data the site collects and how to delete an account.
