@@ -17,11 +17,13 @@ const OPA = { '-y': 0, '+x': Math.PI / 2, '+y': Math.PI, '-x': -Math.PI / 2 };
 const local = (pos, op, lx, ly, z = 0) => { const a = OPA[op], c = Math.cos(a), s = Math.sin(a); return V(pos[0] + lx * c - ly * s, pos[1] + lx * s + ly * c, z); };
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0 && !matchMedia('(pointer: fine)').matches;   // phones and tablets: walk with a thumb stick
+const phone = () => innerWidth <= 700;
 
 /* ------------------------------------------------------------------ renderer and scene */
 const canvas = $('#view');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, touch ? 1.75 : 2));      // phones: a little lighter so it stays smooth
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x07121F);
@@ -32,11 +34,11 @@ scene.add(new THREE.HemisphereLight(0xF2F6FF, 0x6F757C, 0.42));
 const sun = new THREE.DirectionalLight(0xFFFFFF, 2.5);               // stands in for the rows of ceiling lights
 sun.position.set(11.7, 24, 5); sun.target.position.set(11.7, 0, -1.15); sun.castShadow = true;
 Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 9, bottom: -9, near: 1, far: 60 });
-sun.shadow.camera.updateProjectionMatrix(); sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = 4;
+sun.shadow.camera.updateProjectionMatrix(); sun.shadow.mapSize.set(touch ? 2048 : 4096, touch ? 2048 : 4096); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = 4;
 scene.add(sun, sun.target);
 
 function resize() { const w = innerWidth, h = innerHeight, side = w > 900 && !document.body.classList.contains('nopanel') && !document.body.classList.contains('demo') ? 396 : 0;      // keep the lab centred in the space left of the side panel
-  renderer.setSize(w, h, false); camera.aspect = (w + side) / h; if (side) camera.setViewOffset(w + side, h, side, 0, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); }
+  renderer.setSize(w, h, false); camera.aspect = (w + side) / h; camera.fov = camera.aspect < 1 ? Math.min(75, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(25)) * 1.25 / camera.aspect))) : 50; /* tall phone screens: a wider view so the lab is not cropped */ if (side) camera.setViewOffset(w + side, h, side, 0, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 
 /* ------------------------------------------------------------------ painted surfaces (numbers, posters, labels, screens) */
@@ -400,7 +402,7 @@ function paintTags() {
 const orbit = new OrbitControls(camera, canvas); orbit.enableDamping = true; orbit.dampingFactor = .08; orbit.maxPolarAngle = Math.PI * .495; orbit.minDistance = 1.2; orbit.maxDistance = 46;
 const walk = new PointerLockControls(camera, document.body); let walking = false, fly = null, stopId = 'overview';
 const keys = {}; addEventListener('keydown', e => { keys[e.code] = true; }); addEventListener('keyup', e => { keys[e.code] = false; });
-function goTo(id, instant) { const s = L.camera_stops.find(s => s.id === id); if (!s) return; stopId = id; auto = null; if (walking) walk.unlock();
+function goTo(id, instant) { const s = L.camera_stops.find(s => s.id === id); if (!s) return; stopId = id; auto = null; if (walking) endWalk();
   const eye = V(...s.eye), look = V(...s.look);
   if (instant || reduce) { camera.position.copy(eye); orbit.target.copy(look); orbit.update(); } else fly = { a: camera.position.clone(), b: eye, ta: orbit.target.clone(), tb: look, t: 0 };
   document.querySelectorAll('#stops button[data-stop]').forEach(b => b.setAttribute('aria-pressed', b.dataset.stop === id)); }
@@ -408,15 +410,31 @@ const stopsEl = $('#stops');
 stopsEl.innerHTML = L.camera_stops.map(s => `<button type="button" data-stop="${s.id}" aria-pressed="false">${s.name}</button>`).join('') +
   '<i></i><button type="button" class="walk" id="walkBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 7.5v6m0 0l-3 6m3-6l3 6M8 10.5l4-2 4 2"/></svg>Walk around</button>';
 stopsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.stop) goTo(b.dataset.stop); else startWalk(); });
-function startWalk() { fly = null; orbit.enabled = false; camera.position.set(Math.min(26, Math.max(L.rooms.hall.x[0] + .6, orbit.target.x)), 1.65, Math.min(-.6, Math.max(-7, orbit.target.z + 2.5))); camera.lookAt(orbit.target.x, 1.3, orbit.target.z); walk.lock(); }
+function startWalk() { fly = null; auto = null; orbit.enabled = false; camera.position.set(Math.min(26, Math.max(L.rooms.hall.x[0] + .6, orbit.target.x)), 1.65, touch ? -(L.path.y[0] + L.path.y[1]) / 2 : Math.min(-.6, Math.max(-7, orbit.target.z + 2.5))); /* touch: start in the open aisle */ if (touch) camera.lookAt(camera.position.x + (camera.position.x > 18 ? -6 : 6), 1.5, camera.position.z); else camera.lookAt(orbit.target.x, 1.3, orbit.target.z); if (touch) { tw.on = true; document.body.classList.add('twalk'); walkOn(); } else walk.lock(); }
 document.addEventListener('pointerlockerror', () => { orbit.enabled = true; });
-walk.addEventListener('lock', () => { walking = true; orbit.enabled = false; $('#hint').classList.add('on'); document.querySelectorAll('#stops button[data-stop]').forEach(b => b.setAttribute('aria-pressed', 'false')); });
-walk.addEventListener('unlock', () => { walking = false; orbit.enabled = true; $('#hint').classList.remove('on');
-  const d = new THREE.Vector3(); camera.getWorldDirection(d); orbit.target.copy(camera.position).addScaledVector(d, 3); orbit.target.y = 1.1; orbit.update(); });
+function walkOn() { walking = true; orbit.enabled = false; card.classList.remove('on'); cardKey = null; $('#hint').classList.add('on'); document.querySelectorAll('#stops button[data-stop]').forEach(b => b.setAttribute('aria-pressed', 'false')); }
+function walkOff() { walking = false; orbit.enabled = true; $('#hint').classList.remove('on');
+  const d = new THREE.Vector3(); camera.getWorldDirection(d); orbit.target.copy(camera.position).addScaledVector(d, 3); orbit.target.y = 1.1; orbit.update(); }
+walk.addEventListener('lock', walkOn); walk.addEventListener('unlock', walkOff);
+function endWalk() { if (tw.on) { tw.on = false; tw.f = tw.r = 0; tw.stick = tw.look = null; joyKnob.style.transform = ''; document.body.classList.remove('twalk'); walkOff(); } else walk.unlock(); }
+/* touch walking: the stick moves you (push further to go faster), a drag anywhere else turns your head */
+const tw = { on: false, f: 0, r: 0, stick: null, look: null }, joy = $('#joy'), joyKnob = joy.querySelector('i'), eul = new THREE.Euler(0, 0, 0, 'YXZ');
+$('#walkDone').onclick = () => endWalk();
+joy.addEventListener('pointerdown', e => { e.preventDefault(); tw.stick = e.pointerId; joy.setPointerCapture(e.pointerId); joyMove(e); });
+joy.addEventListener('pointermove', e => { if (e.pointerId === tw.stick) joyMove(e); });
+const joyEnd = e => { if (e.pointerId !== tw.stick) return; tw.stick = null; tw.f = tw.r = 0; joyKnob.style.transform = ''; };
+joy.addEventListener('pointerup', joyEnd); joy.addEventListener('pointercancel', joyEnd);
+function joyMove(e) { const b = joy.getBoundingClientRect(), R = b.width / 2; let x = e.clientX - b.left - R, y = e.clientY - b.top - R; const m = Math.hypot(x, y), k = m > R * .8 ? R * .8 / m : 1; x *= k; y *= k;
+  joyKnob.style.transform = `translate(${x}px,${y}px)`; const dz = v => Math.abs(v) < .12 ? 0 : v; tw.r = dz(x / (R * .8)); tw.f = dz(-y / (R * .8)); }
+canvas.addEventListener('pointerdown', e => { if (!tw.on || tw.look) return; tw.look = { id: e.pointerId, x: e.clientX, y: e.clientY }; });
+addEventListener('pointermove', e => { if (!tw.on || !tw.look || e.pointerId !== tw.look.id) return; const dx = e.clientX - tw.look.x, dy = e.clientY - tw.look.y; tw.look.x = e.clientX; tw.look.y = e.clientY;
+  eul.setFromQuaternion(camera.quaternion); eul.y += dx * .0055; eul.x = Math.max(-1.25, Math.min(1.25, eul.x + dy * .0045)); camera.quaternion.setFromEuler(eul); });
+const lookEnd = e => { if (tw.look && e.pointerId === tw.look.id) tw.look = null; };
+addEventListener('pointerup', lookEnd); addEventListener('pointercancel', lookEnd);
 const inside = (x, y) => { const R = L.rooms, m = .35, r = k => x > R[k].x[0] + m && x < R[k].x[1] - m && y > R[k].y[0] + m && y < R[k].y[1] - m;
   return r('hall') || r('bay') || r('wareagle') || r('plc') || (x > 11.35 && x < 26.65 && Math.abs(y) < .4 && (x < 18.6 || (x > 19.3 && x < 20.5))) || (Math.abs(x - R.hall.x[0]) < .4 && y > L.plc.door[0] + .1 && y < L.plc.door[1] - .1); };
 let bobPh = 0, bobAmp = 0;                                               // footsteps: a small rise and fall while walking
-function walkStep(dt) { const sp = (keys.ShiftLeft || keys.ShiftRight ? 4.2 : 1.9) * dt, f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0), r = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
+function walkStep(dt) { const stick = Math.hypot(tw.f, tw.r), sp = (keys.ShiftLeft || keys.ShiftRight || stick > .97 ? 4.2 : 1.9) * dt, f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) + tw.f, r = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + tw.r;
   const bob = () => { camera.position.y = 1.65 + (reduce ? 0 : Math.sin(bobPh) * .032 * bobAmp); };
   camera.position.y = 1.65; if (!f && !r) { bobAmp += (0 - bobAmp) * Math.min(1, dt * 8); bob(); return; } const p = camera.position.clone(); walk.moveForward(f * sp); walk.moveRight(r * sp); camera.position.y = 1.65;
   if (!inside(camera.position.x, -camera.position.z)) { const q = camera.position.clone(); camera.position.set(q.x, 1.65, p.z); if (!inside(q.x, -p.z)) { camera.position.set(p.x, 1.65, q.z); if (!inside(p.x, -q.z)) camera.position.copy(p); } }
@@ -521,7 +539,7 @@ function paintPanel() {
   paintLog();
 }
 function setMode(m) { const wasDemo = D.on; stopDemo(); auto = null; if (wasDemo && !/^demo/.test(m)) goTo('overview', true); if (/^demo/.test(m)) { document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); return startDemo(m); }
-  S.mode = m; resetSim(); document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); card.classList.remove('on'); cardKey = null; paintPanel();
+  S.mode = m; resetSim(); if (phone() && (m === 'A' || m === 'B')) { document.body.classList.remove('nopanel'); resize(); } document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m)); card.classList.remove('on'); cardKey = null; paintPanel();
   if (m === 'A') say('The plant is running to takt. Cause a disruption to begin.', ''); if (m === 'B') goTo('overview'); }
 document.querySelector('.modes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.mode); });
 function startAttack(a) { S.attack = a; S.attackAt = S.t; S.found = false; S.wrong = 0; S.response = 0; if (a === 'plc') S.lineSpeed = 1.38; say('An attack has started somewhere in the plant.', 'warn'); paintPanel(); }
@@ -709,7 +727,7 @@ function demoNext() { if (!D.on || D.switching) return; const c = D.cues[D.i]; i
   cueDone(c); cueGo(D.i + 1); }
 function startDemo(id, at = 0) {
   stopDemo(); resetSim(); opsReset(); S.mode = id; Object.assign(D, { on: true, id, i: -1, t: 0, paused: false, tmp: [] }); D.cues = ({ demoA: cuesA, demoB: cuesB, demoC: cuesC })[id]();
-  document.body.classList.add('demo'); $('#dPause').textContent = 'Pause'; resize(); orbit.enabled = false; fly = null; auto = null; if (walking) walk.unlock(); card.classList.remove('on'); cardKey = null;
+  document.body.classList.add('demo'); $('#dPause').textContent = 'Pause'; resize(); orbit.enabled = false; fly = null; auto = null; if (walking) endWalk(); card.classList.remove('on'); cardKey = null;
   for (let j = 0; j < at; j++) {                                         // going back: replay the story up to the step before, without showing it
     D.i = j; D.t = 0; D.fired = 0; const c = D.cues[j]; c.enter && c.enter(); const ats = c.at || [];
     for (let k = 0; k < 1200; k++) { const dt = .05; D.t += dt; tick(dt); updatePeople(dt); animsTick(dt); c.tick && c.tick(dt);
@@ -933,6 +951,7 @@ addEventListener('wheel', () => { auto = null; }, { capture: true, passive: true
 addEventListener('keydown', () => { auto = null; });
 
 /* ------------------------------------------------------------------ run */
+if (phone()) document.body.classList.add('nopanel');
 resetSim(); paintPanel(); goTo('overview', true); if (!reduce) { auto = { t: 0, a0: -2.25 }; autoTick(0); }
 document.body.classList.add('intro'); setTimeout(() => document.body.classList.remove('intro'), reduce ? 0 : 2600);
 $('#loading').classList.add('gone'); $('#ver').textContent = 'model v' + L.version + ' · preview';

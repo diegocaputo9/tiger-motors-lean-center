@@ -8,7 +8,7 @@
 <title>Tiger Motors Lab in 3D · Preview</title>
 <meta name="description" content="Walk through a 3D model of the Tiger Motors Lean manufacturing lab at Auburn University: orbit the production line, step into each work cell and see how the stations, flow and Lean tools are laid out.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -165,7 +165,37 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hint{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);padding:9px 16px;border-radius:999px;font:500 13px var(--f-body);color:var(--text);z-index:6;display:none}
 .hint.on{display:block}
 .hint kbd{font:500 12px var(--f-mono);padding:2px 6px;border-radius:5px;border:1px solid var(--line-2);margin:0 2px}
-@media (max-width:900px){.panel{top:auto;height:44vh;width:auto;left:16px}.stops{display:none}.card{width:auto;right:16px}.ver{display:none}.modes button small{display:none}}
+@media (max-width:900px){.panel{top:auto;height:44vh;width:auto;left:16px}.card{width:auto;right:16px}.ver{display:none}.modes button small{display:none}
+  .stops{right:16px;max-width:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.stops::-webkit-scrollbar{display:none}.stops button{flex:none}
+  .stops .walk{order:-2}.stops i{order:-1}}
+/* phones: two-row top bar, stops scroll along the bottom, the panel is a sheet that starts hidden */
+@media (max-width:700px){
+  .top{left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);flex-wrap:wrap;gap:8px}
+  .brand{padding:6px 12px 6px 8px;gap:8px}.brand b{font-size:14px}.brand small{display:none}
+  .modes{order:3;flex:1 1 100%;margin:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px}.modes::-webkit-scrollbar{display:none}
+  .modes button{min-height:38px;padding:0 13px;font-size:13.5px}.mgrp{padding-left:8px;margin-left:2px}.mlab{font-size:11px}.mlab b{font-size:11px}
+  .stops{left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);padding:6px;border-radius:16px}
+  .stops button{min-height:40px}
+  .panel{left:10px;right:10px;top:auto;bottom:calc(env(safe-area-inset-bottom) + 74px);height:min(56vh,480px);border-radius:18px}
+  .pshow{top:auto;right:10px;bottom:calc(env(safe-area-inset-bottom) + 74px);min-height:40px;padding:0 14px 0 10px;font-size:13.5px}
+  .card{left:10px;right:10px;top:calc(env(safe-area-inset-top) + 118px);max-height:calc(100vh - 230px);overflow:auto;padding:14px}
+  .hint{bottom:calc(env(safe-area-inset-bottom) + 74px);max-width:calc(100vw - 20px);white-space:normal;text-align:center}
+  .cine .bar{height:3vh}
+  .cap{bottom:calc(3vh + env(safe-area-inset-bottom) + 10px);width:calc(100vw - 20px);padding:14px 16px 12px;border-radius:18px;gap:6px}
+  .cap p{font-size:14.5px}.capbtns span{display:none}.capbtns button{min-height:38px;padding:0 13px}
+  .endcard{width:calc(100vw - 20px);padding:20px 18px 18px}
+  .splash{top:36%}
+}
+/* walking with a touch screen: a thumb stick on the left, drag anywhere else to look */
+.joy{position:fixed;left:calc(env(safe-area-inset-left) + 18px);bottom:calc(env(safe-area-inset-bottom) + 84px);width:124px;height:124px;border-radius:50%;display:none;z-index:6;touch-action:none;
+  background:rgba(8,18,31,.42);border:1px solid var(--line-2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.joy i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,155,77,.85);box-shadow:0 6px 18px rgba(0,0,0,.45);will-change:transform}
+.twalk .joy{display:block}
+.twalk .panel,.twalk .pshow,.twalk .card{display:none!important}
+.hint .tw{display:none}.twalk .hint .kb{display:none}.twalk .hint .tw{display:inline}
+.hint button{margin-left:10px;min-height:32px;padding:0 14px;border-radius:999px;border:0;background:var(--orange-2);color:#1A0C02;font:600 13px var(--f-body)}
+.twalk .hint{bottom:auto;white-space:nowrap;top:calc(env(safe-area-inset-top) + 118px);display:flex;align-items:center;gap:4px;padding:6px 6px 6px 14px}
+@media (min-width:701px){.twalk .hint{top:auto;bottom:86px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -201,7 +231,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <nav class="stops glass" id="stops" aria-label="Camera stops"></nav>
-<div class="hint glass" id="hint">Walking: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to move, mouse to look, <kbd>Shift</kbd> to go faster, <kbd>Esc</kbd> to stop</div>
+<div class="hint glass" id="hint"><span class="kb">Walking: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to move, mouse to look, <kbd>Shift</kbd> to go faster, <kbd>Esc</kbd> to stop</span><span class="tw">Stick to walk · drag to look</span><button type="button" class="tw" id="walkDone">Done</button></div>
+<div class="joy" id="joy" aria-hidden="true"><i></i></div>
 
 <div class="cine" id="cine" aria-live="polite">
   <i class="bar t"></i><i class="bar b"></i>
@@ -215,7 +246,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div class="fade" id="fade"></div>
 <div class="splash" id="splash" aria-hidden="true"><b>Tiger Motors Lab</b><span>Integrated Manufacturing Facility · Auburn University</span></div>
 <div class="loading" id="loading"><div><span id="loadTxt">Loading the lab…</span><i id="loadBar"></i></div></div>
-<script type="module" src="lab3d/app.js?v=0.4.0"></script>
+<script type="module" src="lab3d/app.js?v=0.5.5"></script>
 <script>
 /* back to the home page: return to the exact spot the visitor left (history keeps the scroll); otherwise open the home page */
 (function(){ var a=document.querySelector('.top .brand'); if(!a) return;
