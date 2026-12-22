@@ -57,6 +57,24 @@ window.TM_PAST_TAS = [
     photo: 'past-tas/carlos-rabat.jpg',
     linkedin: 'https://www.linkedin.com/in/carlos-rabat-a535aa221/'
   },
+  // from his spotlight form, 2026-12-22
+  {
+    name: 'Md Monir Hossain',
+    years: 'Spring 2022 – Spring 2024',
+    now: 'Professor, Food Engineering and Tea Technology, Shahjalal University of Science & Technology (SUST), Bangladesh',
+    photo: 'past-tas/md-monir-hossain.jpg',
+    linkedin: 'https://www.linkedin.com/in/monir-hossain-0947b8162/',
+    links: [{ t: 'Facebook', u: 'https://www.facebook.com/monirsmonir' }],
+    projects: ['Machine vision inspection at station 10 that flags missing parts (digital poka-yoke)', 'Ran the Lean lab activities'],
+    story: ["In addition to regularly conducting Lean Lab activities, I led a project to integrate Computer Machine Vision (CMV) technology into the assembly process. The goal was an automated inspection system that detects missing components during assembly. The CMV system was installed at Station 10, with each LEGO component required at the station programmed into it, including its picking and placement sequence.", "After the operator finished the assembly and placed the product under the vision system, the CMV checked whether every required component was present and correctly positioned. It showed an “OK” signal if all components were detected; if any was missing, it showed “NO” and identified the missing part. The project digitalized the traditional Poka-Yoke (mistake-proofing) approach, reduced dependence on manual inspection, enabled real-time defect detection, and showed how Industry 4.0 technologies can strengthen Lean manufacturing.", "Today I work as an industrial consultant, helping manufacturing companies digitalize their quality assurance systems. The CMV project gave me practical experience integrating digital technologies with Lean techniques, and it helps me find opportunities to combine Industry 4.0 with Lean tools to improve quality control, reduce errors and raise operational efficiency in the industries I work with."],
+    bio: ["Dr. Monir Hossain is a Bangladeshi academic and researcher. He completed his Ph.D. in Industrial and Systems Engineering at Auburn University in Spring 2024.", "He is a Professor in the Food Engineering and Tea Technology program at SUST, Bangladesh. Alongside his academic work, he is an industry consultant, helping organizations adopt digital technologies and implement Lean Production principles to improve efficiency and productivity.", "Beyond his academic and professional interests, he enjoys reading literature and travelling."],
+    pics: [
+      { src: 'past-tas/md-monir-hossain-1.jpg', cap: 'Setting up the machine vision inspection at station 10' },
+      { src: 'past-tas/md-monir-hossain-2.jpg', cap: 'The vision system checks a finished sub-assembly: OK' },
+      { src: 'past-tas/md-monir-hossain-3.jpg', cap: 'The Omron vision controller confirming every component' },
+      { src: 'past-tas/md-monir-hossain-4.jpg', cap: 'A station 10 sub-assembly ready for inspection' }
+    ]
+  },
   // from her spotlight form, 2026-12-07
   {
     name: 'Waad Tarman',
